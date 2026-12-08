@@ -1,0 +1,181 @@
+{
+  "author": "B\u00f9i Nh\u1ea5t Phong (bnphongdata)",
+  "pipeline_run_utc": "2026-12-08T04:48:46Z",
+  "bronze": {
+    "source_file": "WA_Fn-UseC_-HR-Employee-Attrition.csv",
+    "bronze_path": "data/bronze/hr_attrition_bronze.parquet",
+    "row_count": 1470,
+    "raw_column_count": 35,
+    "bronze_column_count": 39,
+    "ingested_at_utc": "2026-12-08T04:48:45Z",
+    "batch_id": "ibm_hr_20261208T044845Z",
+    "unique_row_hashes": 1470
+  },
+  "silver": {
+    "silver_path": "data/silver/hr_attrition_silver.parquet",
+    "row_count": 1470,
+    "column_count": 54,
+    "null_counts_nonzero": {},
+    "duplicate_employee_ids": 0,
+    "zero_variance_columns": [
+      {
+        "raw_column": "EmployeeCount",
+        "silver_column": "employee_count",
+        "unique_count": 1,
+        "constant_value": 1,
+        "action": "Retained in Silver for audit completeness; flagged for exclusion in Gold & modeling."
+      },
+      {
+        "raw_column": "Over18",
+        "silver_column": "over_18",
+        "unique_count": 1,
+        "constant_value": "Y",
+        "action": "Retained in Silver for audit completeness; flagged for exclusion in Gold & modeling."
+      },
+      {
+        "raw_column": "StandardHours",
+        "silver_column": "standard_hours",
+        "unique_count": 1,
+        "constant_value": 80,
+        "action": "Retained in Silver for audit completeness; flagged for exclusion in Gold & modeling."
+      }
+    ],
+    "pii_audit": {
+      "direct_pii_columns_detected": [],
+      "regex_pii_value_hits": {},
+      "pseudonymous_identifier": "employee_id (mapped from EmployeeNumber)",
+      "pii_status": "PASS_NO_DIRECT_PII"
+    },
+    "synthetic_rate_trap_audit": {
+      "canonical_pay_measure": "monthly_income",
+      "rationale": "MonthlyIncome exhibits strong monotonic structural validity with JobLevel and TotalWorkingYears, whereas DailyRate, HourlyRate, and MonthlyRate show near-zero correlation with MonthlyIncome and fail standard calendar/hourly arithmetic reconciliation.",
+      "correlations_with_monthly_income": {
+        "daily_rate": 0.0077,
+        "hourly_rate": -0.0158,
+        "monthly_rate": 0.0348,
+        "job_level": 0.9503,
+        "total_working_years": 0.7729
+      },
+      "discrepancy_checks": {
+        "daily_rate_x_21_67_over_monthly_income_median_ratio": 3.0317,
+        "hourly_rate_x_173_33_over_monthly_income_median_ratio": 2.2145,
+        "monthly_rate_over_monthly_income_median_ratio": 2.5201,
+        "daily_rate_over_hourly_rate_x_8_median_ratio": 1.4967,
+        "mean_monthly_income_usd": 6502.93,
+        "mean_monthly_rate_raw": 14313.1,
+        "mean_implied_monthly_from_daily_21_67": 17389.87,
+        "mean_implied_monthly_from_hourly_173_33": 11420.91
+      }
+    },
+    "total_monthly_income_usd": 9559309,
+    "total_annual_income_usd": 114711708,
+    "total_attritions": 237,
+    "attrition_rate_pct": 16.12
+  },
+  "gold": {
+    "duckdb_path": "data/gold/hr_analytics.duckdb",
+    "parquet_exports": {
+      "dim_date": "data/gold/dim_date.parquet",
+      "dim_department": "data/gold/dim_department.parquet",
+      "dim_job_role": "data/gold/dim_job_role.parquet",
+      "dim_education": "data/gold/dim_education.parquet",
+      "dim_employee": "data/gold/dim_employee.parquet",
+      "fact_employee_attrition": "data/gold/fact_employee_attrition.parquet"
+    },
+    "table_row_counts": {
+      "dim_date": 367,
+      "dim_department": 4,
+      "dim_job_role": 10,
+      "dim_education": 31,
+      "dim_employee": 1471,
+      "fact_employee_attrition": 1470
+    },
+    "quality_gates": {
+      "pk_uniqueness": {
+        "dim_date": {
+          "pk_column": "date_sk",
+          "total_rows": 367,
+          "distinct_pks": 367,
+          "unique_pk_pass": true
+        },
+        "dim_department": {
+          "pk_column": "department_sk",
+          "total_rows": 4,
+          "distinct_pks": 4,
+          "unique_pk_pass": true
+        },
+        "dim_job_role": {
+          "pk_column": "job_role_sk",
+          "total_rows": 10,
+          "distinct_pks": 10,
+          "unique_pk_pass": true
+        },
+        "dim_education": {
+          "pk_column": "education_sk",
+          "total_rows": 31,
+          "distinct_pks": 31,
+          "unique_pk_pass": true
+        },
+        "dim_employee": {
+          "pk_column": "employee_sk",
+          "total_rows": 1471,
+          "distinct_pks": 1471,
+          "unique_pk_pass": true
+        },
+        "fact_employee_attrition": {
+          "pk_column": "attrition_fact_sk",
+          "total_rows": 1470,
+          "distinct_pks": 1470,
+          "unique_pk_pass": true
+        }
+      },
+      "unknown_sentinel_rows_present": {
+        "dim_date": true,
+        "dim_department": true,
+        "dim_job_role": true,
+        "dim_education": true,
+        "dim_employee": true
+      },
+      "fk_integrity": {
+        "snapshot_date_sk": {
+          "null_count": 0,
+          "orphan_count": 0
+        },
+        "employee_sk": {
+          "null_count": 0,
+          "orphan_count": 0
+        },
+        "department_sk": {
+          "null_count": 0,
+          "orphan_count": 0
+        },
+        "job_role_sk": {
+          "null_count": 0,
+          "orphan_count": 0
+        },
+        "education_sk": {
+          "null_count": 0,
+          "orphan_count": 0
+        }
+      },
+      "reconciliation": {
+        "silver_rows": 1470,
+        "gold_fact_rows": 1470,
+        "silver_attritions": 237,
+        "gold_attritions": 237,
+        "active_headcount": 1233,
+        "attrition_rate_pct": 16.12,
+        "silver_monthly_income_sum_usd": 9559309.0,
+        "gold_monthly_income_sum_usd": 9559309.0,
+        "silver_annual_income_sum_usd": 114711708.0,
+        "gold_annual_income_sum_usd": 114711708.0,
+        "leaver_annual_income_sum_usd": 13614492.0,
+        "est_replacement_cost_low_0_5x_usd": 6807246.0,
+        "est_replacement_cost_mid_1_0x_usd": 13614492.0,
+        "est_replacement_cost_high_1_5x_usd": 20421738.0,
+        "all_gates_passed": true
+      }
+    }
+  },
+  "data_dictionary_path": "docs/data_dictionary.md"
+}

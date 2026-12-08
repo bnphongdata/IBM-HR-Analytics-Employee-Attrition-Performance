@@ -1,0 +1,302 @@
+/* ============================================================================
+ * IBM HR Analytics: Employee Attrition & Performance — Power BI DAX Semantic Layer
+ * Author: Bùi Nhất Phong (bnphongdata)
+ * Target Model: Gold Kimball Star Schema (data/gold/hr_analytics.duckdb)
+ * Tables:
+ *   - fact_employee_attrition (Grain: 1 row = 1 employee snapshot)
+ *   - dim_date (Marked as Date Table; date_sk -> snapshot_date_sk, date col: full_date)
+ *   - dim_department (department_sk -> department_sk; RLS col: department_name)
+ *   - dim_job_role (job_role_sk -> job_role_sk; SCD Type 2 ready; RLS col: job_role)
+ *   - dim_education (education_sk -> education_sk)
+ *   - dim_employee (employee_sk -> employee_sk; SCD Type 1/3 attributes)
+ *
+ * FOUR BI SEMANTIC MODELING LAWS (MANDATORY):
+ *   1. Auto Date/Time OFF: Disable Power BI Auto Date/Time in Options; mark
+ *      `dim_date[full_date]` as the official Date Table.
+ *   2. Safe Division Everywhere: Use DIVIDE(num, den, 0) for every ratio/rate;
+ *      never use the `/` operator directly in measures.
+ *   3. Strict 1-to-Many Single-Direction Relationships:
+ *      dim_*[sk] (1) ---> (*) fact_employee_attrition[*_sk] (Single filter direction).
+ *      Avoid bi-directional cross-filtering and many-to-many bridges.
+ *   4. RLS-Ready Security Dimensions:
+ *      Apply Row-Level Security (RLS) DAX roles on `dim_department[department_name]`
+ *      and `dim_job_role[job_role]` (e.g., [department_name] = USERPRINCIPALNAME()
+ *      lookup mapping) so filters propagate cleanly downstream to fact rows.
+ * ============================================================================ */
+
+-- ----------------------------------------------------------------------------
+-- 1. CORE HEADCOUNT & ATTRITION MEASURES
+-- ----------------------------------------------------------------------------
+
+Headcount :=
+COUNTROWS(fact_employee_attrition)
+
+Active Headcount :=
+CALCULATE(
+    COUNTROWS(fact_employee_attrition),
+    fact_employee_attrition[attrition_flag] = 0
+)
+
+Leavers :=
+SUM(fact_employee_attrition[attrition_flag])
+
+Retention Count :=
+[Headcount] - [Leavers]
+
+Attrition Rate % :=
+DIVIDE([Leavers], [Headcount], 0)
+
+Retention Rate % :=
+DIVIDE([Retention Count], [Headcount], 0)
+
+-- Company-wide baseline attrition rate ignoring department/role slicers (for benchmarking)
+Company Baseline Attrition Rate % :=
+CALCULATE(
+    [Attrition Rate %],
+    ALL(dim_department),
+    ALL(dim_job_role),
+    ALL(dim_education),
+    ALL(dim_employee)
+)
+
+Attrition Rate vs Company Baseline (pp) :=
+[Attrition Rate %] - [Company Baseline Attrition Rate %]
+
+Attrition Relative Risk Index :=
+DIVIDE([Attrition Rate %], [Company Baseline Attrition Rate %], 0)
+
+
+-- ----------------------------------------------------------------------------
+-- 2. COMPENSATION & PAY EQUITY MEASURES (Canonical Measure: monthly_income)
+--    Note: DailyRate, HourlyRate, MonthlyRate are synthetic non-reconciled fields.
+-- ----------------------------------------------------------------------------
+
+Total Monthly Payroll (USD) :=
+SUM(fact_employee_attrition[monthly_income])
+
+Total Annualized Payroll (USD) :=
+SUM(fact_employee_attrition[annual_income])
+
+Avg Monthly Income (USD) :=
+AVERAGE(fact_employee_attrition[monthly_income])
+
+Median Monthly Income (USD) :=
+MEDIAN(fact_employee_attrition[monthly_income])
+
+Avg Annual Income (USD) :=
+AVERAGE(fact_employee_attrition[annual_income])
+
+Median Annual Income (USD) :=
+MEDIAN(fact_employee_attrition[annual_income])
+
+Leavers Median Monthly Income (USD) :=
+CALCULATE(
+    [Median Monthly Income (USD)],
+    fact_employee_attrition[attrition_flag] = 1
+)
+
+Active Median Monthly Income (USD) :=
+CALCULATE(
+    [Median Monthly Income (USD)],
+    fact_employee_attrition[attrition_flag] = 0
+)
+
+Leaver vs Active Median Pay Gap (USD) :=
+[Leavers Median Monthly Income (USD)] - [Active Median Monthly Income (USD)]
+
+Leaver vs Active Median Pay Gap (%) :=
+DIVIDE([Leaver vs Active Median Pay Gap (USD)], [Active Median Monthly Income (USD)], 0)
+
+
+-- ----------------------------------------------------------------------------
+-- 3. BENCHMARK REPLACEMENT COST EXPOSURE (SHRM/Gallup Benchmark Scenarios)
+--    Important: Benchmark estimates (0.5x / 1.0x / 1.5x Annual Income), NOT ledger actuals.
+-- ----------------------------------------------------------------------------
+
+Est. Replacement Cost Low (0.5x USD) :=
+CALCULATE(
+    SUM(fact_employee_attrition[est_replacement_cost_low_usd]),
+    fact_employee_attrition[attrition_flag] = 1
+)
+
+Est. Replacement Cost Mid (1.0x USD) :=
+CALCULATE(
+    SUM(fact_employee_attrition[est_replacement_cost_mid_usd]),
+    fact_employee_attrition[attrition_flag] = 1
+)
+
+Est. Replacement Cost High (1.5x USD) :=
+CALCULATE(
+    SUM(fact_employee_attrition[est_replacement_cost_high_usd]),
+    fact_employee_attrition[attrition_flag] = 1
+)
+
+-- Dynamic Scenario Simulator Parameter (0.5x to 1.5x via What-If Parameter table)
+-- Create What-If Parameter `Replacement Multiplier` [0.50 .. 1.50, step 0.05, default 1.00]
+Est. Replacement Cost Scenario (USD) :=
+VAR _Multiplier = SELECTEDVALUE('Replacement Multiplier'[Multiplier Value], 1.0)
+RETURN
+CALCULATE(
+    SUMX(
+        fact_employee_attrition,
+        fact_employee_attrition[annual_income] * _Multiplier
+    ),
+    fact_employee_attrition[attrition_flag] = 1
+)
+
+Est. Replacement Cost per Leaver Mid (USD) :=
+DIVIDE([Est. Replacement Cost Mid (1.0x USD)], [Leavers], 0)
+
+Share of Total Replacement Cost Mid % :=
+DIVIDE(
+    [Est. Replacement Cost Mid (1.0x USD)],
+    CALCULATE([Est. Replacement Cost Mid (1.0x USD)], ALL(fact_employee_attrition)),
+    0
+)
+
+
+-- ----------------------------------------------------------------------------
+-- 4. OVERTIME, EARLY-TENURE & WORKFORCE RISK MEASURES
+-- ----------------------------------------------------------------------------
+
+OverTime Headcount :=
+CALCULATE(
+    [Headcount],
+    fact_employee_attrition[over_time_flag] = 1
+)
+
+OverTime Share % :=
+DIVIDE([OverTime Headcount], [Headcount], 0)
+
+OverTime Attrition Rate % :=
+CALCULATE(
+    [Attrition Rate %],
+    fact_employee_attrition[over_time_flag] = 1
+)
+
+Non-OverTime Attrition Rate % :=
+CALCULATE(
+    [Attrition Rate %],
+    fact_employee_attrition[over_time_flag] = 0
+)
+
+OverTime Risk Spread (pp) :=
+[OverTime Attrition Rate %] - [Non-OverTime Attrition Rate %]
+
+Early-Tenure (<2y) Headcount :=
+CALCULATE(
+    [Headcount],
+    fact_employee_attrition[years_at_company] < 2
+)
+
+Early-Tenure (<2y) Share % :=
+DIVIDE([Early-Tenure (<2y) Headcount], [Headcount], 0)
+
+Early-Tenure (<2y) Leavers :=
+CALCULATE(
+    [Leavers],
+    fact_employee_attrition[years_at_company] < 2
+)
+
+Early-Tenure (<2y) Attrition Risk % :=
+DIVIDE([Early-Tenure (<2y) Leavers], [Early-Tenure (<2y) Headcount], 0)
+
+Frequent Travel Attrition Rate % :=
+CALCULATE(
+    [Attrition Rate %],
+    dim_employee[business_travel] = "Travel_Frequently"
+)
+
+Single Marital Status Attrition Rate % :=
+CALCULATE(
+    [Attrition Rate %],
+    dim_employee[marital_status] = "Single"
+)
+
+No Stock Option (Level 0) Attrition Rate % :=
+CALCULATE(
+    [Attrition Rate %],
+    dim_employee[stock_option_level] = 0
+)
+
+Median Tenure (Years) :=
+MEDIAN(fact_employee_attrition[years_at_company])
+
+Avg Job Satisfaction (1-4) :=
+AVERAGE(dim_employee[job_satisfaction])
+
+Avg Work-Life Balance (1-4) :=
+AVERAGE(dim_employee[work_life_balance])
+
+
+-- ----------------------------------------------------------------------------
+-- 5. TIME INTELLIGENCE & BENCHMARK VARIANCE TEMPLATES
+--    Requires Law #1: `dim_date` marked as Date Table on `dim_date[full_date]`.
+--    Note: Current dataset is a single cross-sectional snapshot; templates are
+--    production-ready for multi-period monthly/annual HRIS snapshot loads.
+-- ----------------------------------------------------------------------------
+
+Attrition Rate PY % :=
+CALCULATE(
+    [Attrition Rate %],
+    SAMEPERIODLASTYEAR(dim_date[full_date])
+)
+
+Attrition Rate YoY Change (pp) :=
+VAR _Current = [Attrition Rate %]
+VAR _Prior = [Attrition Rate PY %]
+RETURN
+IF(ISBLANK(_Prior), BLANK(), _Current - _Prior)
+
+Leavers YoY Growth % :=
+VAR _PriorLeavers =
+    CALCULATE(
+        [Leavers],
+        SAMEPERIODLASTYEAR(dim_date[full_date])
+    )
+RETURN
+DIVIDE([Leavers] - _PriorLeavers, _PriorLeavers, 0)
+
+-- Target / SLA Benchmark Variance Template (e.g., 12.0% Annual Target Attrition Cap)
+Target Attrition Benchmark % :=
+0.12
+
+Attrition Variance vs Target (pp) :=
+[Attrition Rate %] - [Target Attrition Benchmark %]
+
+Attrition Target Attainment Ratio :=
+DIVIDE([Attrition Rate %], [Target Attrition Benchmark %], 0)
+
+-- Rolling 12-Month Leavers Template (for longitudinal snapshots)
+Leavers R12M :=
+CALCULATE(
+    [Leavers],
+    DATESINPERIOD(
+        dim_date[full_date],
+        MAX(dim_date[full_date]),
+        -12,
+        MONTH
+    )
+)
+
+
+-- ----------------------------------------------------------------------------
+-- 6. ROW-LEVEL SECURITY (RLS) & DATA QUALITY AUDIT MEASURES
+-- ----------------------------------------------------------------------------
+
+-- Sample RLS Filter Predicate on `dim_department` (configure in Modeling -> Manage Roles):
+-- [department_name] IN VALUES(rls_user_department_map[allowed_department])
+-- Sample RLS Filter Predicate on `dim_job_role`:
+-- [job_role] IN VALUES(rls_user_role_map[allowed_job_role])
+
+Unknown Dimension Records :=
+CALCULATE(
+    [Headcount],
+    dim_department[department_sk] = -1
+        || dim_job_role[job_role_sk] = -1
+        || dim_education[education_sk] = -1
+        || dim_employee[employee_sk] = -1
+)
+
+Sample Size Status Label :=
+IF([Headcount] >= 30, "Sufficient (n >= 30)", "Low n Warning (n < 30)")

@@ -1,0 +1,5675 @@
+{
+  "metadata": {
+    "author": "Bùi Nhất Phong (bnphongdata)",
+    "source_file": "data/silver/hr_attrition_silver.parquet",
+    "generated_at": "2026-12-08T04:48:46.891767+00:00",
+    "row_count": 1470,
+    "attrition_yes_count": 237,
+    "attrition_no_count": 1233,
+    "attrition_rate": 0.16122448979591836,
+    "alpha": 0.05,
+    "fdr_method": "Benjamini-Hochberg",
+    "small_sample_guardrail_n": 30,
+    "censoring_note": "Cross-sectional snapshot survival analysis on years_at_company (attrition_flag=1 as event, active employees right-censored at snapshot tenure), NOT longitudinal cohort tracking.",
+    "causation_discipline_note": "Observational associations (Mann-Whitney, Chi-Square, Logistic Regression, KM Log-Rank) establish statistical correlation/prediction, not causal proof without RCT or DiD."
+  },
+  "distribution_forensics": {
+    "monthly_income": {
+      "overall": {
+        "n": 1470.0,
+        "mean": 6502.931292517007,
+        "std": 4707.956783097994,
+        "median": 4919.0,
+        "p25": 2911.0,
+        "p75": 8379.0,
+        "iqr": 5468.0,
+        "p90": 13775.600000000008,
+        "p99": 19626.31,
+        "skewness": 1.3698166808390662,
+        "winsorized_mean_5pct": 6456.480952380953,
+        "mad_outlier_count": 118,
+        "mad_outlier_pct": 0.08027210884353742,
+        "gini_coefficient": 0.37406903204257236
+      },
+      "attrition_yes": {
+        "n": 237.0,
+        "mean": 4787.0928270042195,
+        "std": 3640.210367103852,
+        "median": 3202.0,
+        "p25": 2373.0,
+        "p75": 5916.0,
+        "iqr": 3543.0,
+        "p90": 10024.0,
+        "p99": 19437.359999999997,
+        "skewness": 1.9211469079285477,
+        "winsorized_mean_5pct": 4606.130801687764,
+        "mad_outlier_count": 34,
+        "mad_outlier_pct": 0.14345991561181434,
+        "gini_coefficient": 0.37136962658074824
+      },
+      "attrition_no": {
+        "n": 1233.0,
+        "mean": 6832.739659367397,
+        "std": 4818.208000784481,
+        "median": 5204.0,
+        "p25": 3211.0,
+        "p75": 8834.0,
+        "iqr": 5623.0,
+        "p90": 15714.999999999984,
+        "p99": 19626.68,
+        "skewness": 1.2862313750013363,
+        "winsorized_mean_5pct": 6793.373884833739,
+        "mad_outlier_count": 82,
+        "mad_outlier_pct": 0.0665044606650446,
+        "gini_coefficient": 0.36736253717698353
+      }
+    },
+    "annual_income": {
+      "overall": {
+        "n": 1470.0,
+        "mean": 78035.17551020408,
+        "std": 56495.48139717593,
+        "median": 59028.0,
+        "p25": 34932.0,
+        "p75": 100548.0,
+        "iqr": 65616.0,
+        "p90": 165307.2000000001,
+        "p99": 235515.72,
+        "skewness": 1.3698166808390666,
+        "winsorized_mean_5pct": 77477.77142857143,
+        "mad_outlier_count": 118,
+        "mad_outlier_pct": 0.08027210884353742,
+        "gini_coefficient": 0.37406903204257236
+      },
+      "attrition_yes": {
+        "n": 237.0,
+        "mean": 57445.11392405063,
+        "std": 43682.52440524623,
+        "median": 38424.0,
+        "p25": 28476.0,
+        "p75": 70992.0,
+        "iqr": 42516.0,
+        "p90": 120288.0,
+        "p99": 233248.31999999995,
+        "skewness": 1.921146907928548,
+        "winsorized_mean_5pct": 55273.56962025316,
+        "mad_outlier_count": 34,
+        "mad_outlier_pct": 0.14345991561181434,
+        "gini_coefficient": 0.37136962658074824
+      },
+      "attrition_no": {
+        "n": 1233.0,
+        "mean": 81992.87591240875,
+        "std": 57818.49600941377,
+        "median": 62448.0,
+        "p25": 38532.0,
+        "p75": 106008.0,
+        "iqr": 67476.0,
+        "p90": 188579.9999999998,
+        "p99": 235520.16,
+        "skewness": 1.2862313750013368,
+        "winsorized_mean_5pct": 81520.48661800487,
+        "mad_outlier_count": 82,
+        "mad_outlier_pct": 0.0665044606650446,
+        "gini_coefficient": 0.36736253717698353
+      }
+    },
+    "years_at_company": {
+      "overall": {
+        "n": 1470.0,
+        "mean": 7.0081632653061225,
+        "std": 6.126525152403569,
+        "median": 5.0,
+        "p25": 3.0,
+        "p75": 9.0,
+        "iqr": 6.0,
+        "p90": 15.0,
+        "p99": 31.0,
+        "skewness": 1.764529454342209,
+        "winsorized_mean_5pct": 6.781632653061225,
+        "mad_outlier_count": 66,
+        "mad_outlier_pct": 0.044897959183673466,
+        "gini_coefficient": 0.4431121623566918
+      },
+      "attrition_yes": {
+        "n": 237.0,
+        "mean": 5.1308016877637135,
+        "std": 5.9499840292049315,
+        "median": 3.0,
+        "p25": 1.0,
+        "p75": 7.0,
+        "iqr": 6.0,
+        "p90": 10.0,
+        "p99": 31.639999999999986,
+        "skewness": 2.682244421278504,
+        "winsorized_mean_5pct": 4.725738396624473,
+        "mad_outlier_count": 16,
+        "mad_outlier_pct": 0.06751054852320675,
+        "gini_coefficient": 0.5324714079502555
+      },
+      "attrition_no": {
+        "n": 1233.0,
+        "mean": 7.369018653690187,
+        "std": 6.096298144398657,
+        "median": 6.0,
+        "p25": 3.0,
+        "p75": 10.0,
+        "iqr": 7.0,
+        "p90": 16.0,
+        "p99": 29.680000000000064,
+        "skewness": 1.6579581677572157,
+        "winsorized_mean_5pct": 7.139497161394972,
+        "mad_outlier_count": 45,
+        "mad_outlier_pct": 0.0364963503649635,
+        "gini_coefficient": 0.4232426954188675
+      }
+    },
+    "total_working_years": {
+      "overall": {
+        "n": 1470.0,
+        "mean": 11.279591836734694,
+        "std": 7.780781675514997,
+        "median": 10.0,
+        "p25": 6.0,
+        "p75": 15.0,
+        "iqr": 9.0,
+        "p90": 23.0,
+        "p99": 35.0,
+        "skewness": 1.1171718528128527,
+        "winsorized_mean_5pct": 11.089115646258504,
+        "mad_outlier_count": 46,
+        "mad_outlier_pct": 0.031292517006802724,
+        "gini_coefficient": 0.3698577627782311
+      },
+      "attrition_yes": {
+        "n": 237.0,
+        "mean": 8.244725738396625,
+        "std": 7.169203767330978,
+        "median": 7.0,
+        "p25": 3.0,
+        "p75": 10.0,
+        "iqr": 7.0,
+        "p90": 18.0,
+        "p99": 33.639999999999986,
+        "skewness": 1.6881575231409114,
+        "winsorized_mean_5pct": 7.9451476793248945,
+        "mad_outlier_count": 13,
+        "mad_outlier_pct": 0.05485232067510549,
+        "gini_coefficient": 0.4441133410206912
+      },
+      "attrition_no": {
+        "n": 1233.0,
+        "mean": 11.862935928629359,
+        "std": 7.7607192402878065,
+        "median": 10.0,
+        "p25": 6.0,
+        "p75": 16.0,
+        "iqr": 10.0,
+        "p90": 23.0,
+        "p99": 35.0,
+        "skewness": 1.0669231941464885,
+        "winsorized_mean_5pct": 11.700729927007298,
+        "mad_outlier_count": 41,
+        "mad_outlier_pct": 0.0332522303325223,
+        "gini_coefficient": 0.3521360662943147
+      }
+    },
+    "distance_from_home": {
+      "overall": {
+        "n": 1470.0,
+        "mean": 9.19251700680272,
+        "std": 8.106864435666074,
+        "median": 7.0,
+        "p25": 2.0,
+        "p75": 14.0,
+        "iqr": 12.0,
+        "p90": 23.0,
+        "p99": 29.0,
+        "skewness": 0.9581179956568272,
+        "winsorized_mean_5pct": 9.097959183673469,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "gini_coefficient": 0.47683671707416053
+      },
+      "attrition_yes": {
+        "n": 237.0,
+        "mean": 10.632911392405063,
+        "std": 8.45252526982503,
+        "median": 9.0,
+        "p25": 3.0,
+        "p75": 17.0,
+        "iqr": 14.0,
+        "p90": 24.0,
+        "p99": 29.0,
+        "skewness": 0.6359033348860407,
+        "winsorized_mean_5pct": 10.540084388185655,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "gini_coefficient": 0.4433293148483022
+      },
+      "attrition_no": {
+        "n": 1233.0,
+        "mean": 8.915652879156529,
+        "std": 8.0126334854975,
+        "median": 7.0,
+        "p25": 2.0,
+        "p75": 13.0,
+        "iqr": 11.0,
+        "p90": 23.0,
+        "p99": 29.0,
+        "skewness": 1.0291055943598109,
+        "winsorized_mean_5pct": 8.820762368207623,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "gini_coefficient": 0.48200266644651624
+      }
+    },
+    "age": {
+      "overall": {
+        "n": 1470.0,
+        "mean": 36.923809523809524,
+        "std": 9.135373489136732,
+        "median": 36.0,
+        "p25": 30.0,
+        "p75": 43.0,
+        "iqr": 13.0,
+        "p90": 50.0,
+        "p99": 58.309999999999945,
+        "skewness": 0.4132863018563339,
+        "winsorized_mean_5pct": 36.94013605442177,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "gini_coefficient": 0.13980743629483183
+      },
+      "attrition_yes": {
+        "n": 237.0,
+        "mean": 33.607594936708864,
+        "std": 9.689349895351624,
+        "median": 32.0,
+        "p25": 28.0,
+        "p75": 39.0,
+        "iqr": 11.0,
+        "p90": 49.0,
+        "p99": 58.0,
+        "skewness": 0.715732388466936,
+        "winsorized_mean_5pct": 33.49789029535865,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "gini_coefficient": 0.15949737909260198
+      },
+      "attrition_no": {
+        "n": 1233.0,
+        "mean": 37.561232765612324,
+        "std": 8.888360024976535,
+        "median": 36.0,
+        "p25": 31.0,
+        "p75": 43.0,
+        "iqr": 12.0,
+        "p90": 51.0,
+        "p99": 59.0,
+        "skewness": 0.40812169355743294,
+        "winsorized_mean_5pct": 37.56285482562855,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "gini_coefficient": 0.13379545214831
+      }
+    },
+    "percent_salary_hike": {
+      "overall": {
+        "n": 1470.0,
+        "mean": 15.209523809523809,
+        "std": 3.6599377165396407,
+        "median": 14.0,
+        "p25": 12.0,
+        "p75": 18.0,
+        "iqr": 6.0,
+        "p90": 21.0,
+        "p99": 25.0,
+        "skewness": 0.8211279755780908,
+        "winsorized_mean_5pct": 15.125170068027211,
+        "mad_outlier_count": 18,
+        "mad_outlier_pct": 0.012244897959183673,
+        "gini_coefficient": 0.13250695393999812
+      },
+      "attrition_yes": {
+        "n": 237.0,
+        "mean": 15.09704641350211,
+        "std": 3.7702942004578572,
+        "median": 14.0,
+        "p25": 12.0,
+        "p75": 17.0,
+        "iqr": 5.0,
+        "p90": 22.0,
+        "p99": 24.0,
+        "skewness": 0.8596967047933123,
+        "winsorized_mean_5pct": 15.063291139240507,
+        "mad_outlier_count": 1,
+        "mad_outlier_pct": 0.004219409282700422,
+        "gini_coefficient": 0.13663904828617457
+      },
+      "attrition_no": {
+        "n": 1233.0,
+        "mean": 15.231143552311435,
+        "std": 3.6395112692350597,
+        "median": 14.0,
+        "p25": 12.0,
+        "p75": 18.0,
+        "iqr": 6.0,
+        "p90": 21.0,
+        "p99": 25.0,
+        "skewness": 0.8153422761194732,
+        "winsorized_mean_5pct": 15.147607461476074,
+        "mad_outlier_count": 17,
+        "mad_outlier_pct": 0.013787510137875101,
+        "gini_coefficient": 0.13164718553585408
+      }
+    }
+  },
+  "hypothesis_testing": {
+    "fdr_summary": {
+      "total_tests": 28,
+      "continuous_test_count": 15,
+      "categorical_test_count": 13,
+      "fdr_alpha": 0.05,
+      "significant_count": 21,
+      "non_significant_count": 7
+    },
+    "continuous_tests": [
+      {
+        "feature": "monthly_income",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 100620.5,
+        "p_value": 2.950830917288873e-14,
+        "cliffs_delta": -0.3113397052231017,
+        "effect_magnitude": "small",
+        "bootstrap_median_diff": {
+          "observed_diff": -2002.0,
+          "ci_low": -2431.0,
+          "ci_high": -1302.9000000000005,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 3202.0,
+        "attrition_yes_iqr": 3543.0,
+        "attrition_no_median": 5204.0,
+        "attrition_no_iqr": 5623.0,
+        "fdr_q_value": 1.3770544280681407e-13,
+        "fdr_significant": true
+      },
+      {
+        "feature": "annual_income",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 100620.5,
+        "p_value": 2.950830917288873e-14,
+        "cliffs_delta": -0.3113397052231017,
+        "effect_magnitude": "small",
+        "bootstrap_median_diff": {
+          "observed_diff": -24024.0,
+          "ci_low": -29172.0,
+          "ci_high": -15634.800000000007,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 38424.0,
+        "attrition_yes_iqr": 42516.0,
+        "attrition_no_median": 62448.0,
+        "attrition_no_iqr": 67476.0,
+        "fdr_q_value": 1.3770544280681407e-13,
+        "fdr_significant": true
+      },
+      {
+        "feature": "years_at_company",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 102582.0,
+        "p_value": 2.916191369956416e-13,
+        "cliffs_delta": -0.2979149342449722,
+        "effect_magnitude": "small",
+        "bootstrap_median_diff": {
+          "observed_diff": -3.0,
+          "ci_low": -3.0,
+          "ci_high": -1.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 3.0,
+        "attrition_yes_iqr": 6.0,
+        "attrition_no_median": 6.0,
+        "attrition_no_iqr": 7.0,
+        "fdr_q_value": 1.1664765479825666e-12,
+        "fdr_significant": true
+      },
+      {
+        "feature": "total_working_years",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 100567.0,
+        "p_value": 2.399569364798952e-14,
+        "cliffs_delta": -0.311705866450392,
+        "effect_magnitude": "small",
+        "bootstrap_median_diff": {
+          "observed_diff": -3.0,
+          "ci_low": -4.0,
+          "ci_high": -2.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 7.0,
+        "attrition_yes_iqr": 7.0,
+        "attrition_no_median": 10.0,
+        "attrition_no_iqr": 10.0,
+        "fdr_q_value": 1.3770544280681407e-13,
+        "fdr_significant": true
+      },
+      {
+        "feature": "years_in_current_role",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 105214.0,
+        "p_value": 4.429559530312778e-12,
+        "cliffs_delta": -0.2799011706893071,
+        "effect_magnitude": "small",
+        "bootstrap_median_diff": {
+          "observed_diff": -1.0,
+          "ci_low": -2.0,
+          "ci_high": -1.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 2.0,
+        "attrition_yes_iqr": 4.0,
+        "attrition_no_median": 3.0,
+        "attrition_no_iqr": 5.0,
+        "fdr_q_value": 1.37808518720842e-11,
+        "fdr_significant": true
+      },
+      {
+        "feature": "years_with_curr_manager",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 106361.5,
+        "p_value": 1.8067542583144407e-11,
+        "cliffs_delta": -0.27204752567406176,
+        "effect_magnitude": "small",
+        "bootstrap_median_diff": {
+          "observed_diff": -1.0,
+          "ci_low": -1.0,
+          "ci_high": -1.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 2.0,
+        "attrition_yes_iqr": 5.0,
+        "attrition_no_median": 3.0,
+        "attrition_no_iqr": 5.0,
+        "fdr_q_value": 5.058911923280434e-11,
+        "fdr_significant": true
+      },
+      {
+        "feature": "years_since_last_promotion",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 134374.0,
+        "p_value": 0.0411791057847264,
+        "cliffs_delta": -0.08032619147836739,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": 0.0,
+          "ci_low": -1.0,
+          "ci_high": 0.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 1.0,
+        "attrition_yes_iqr": 2.0,
+        "attrition_no_median": 1.0,
+        "attrition_no_iqr": 3.0,
+        "fdr_q_value": 0.052409770998742694,
+        "fdr_significant": false
+      },
+      {
+        "feature": "distance_from_home",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 164225.5,
+        "p_value": 0.0023870470273627984,
+        "cliffs_delta": 0.12398150714698808,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": 2.0,
+          "ci_low": 0.0,
+          "ci_high": 3.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 9.0,
+        "attrition_yes_iqr": 14.0,
+        "attrition_no_median": 7.0,
+        "attrition_no_iqr": 11.0,
+        "fdr_q_value": 0.003713184264786575,
+        "fdr_significant": true
+      },
+      {
+        "feature": "age",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 106859.0,
+        "p_value": 5.304342075341702e-11,
+        "cliffs_delta": -0.2686425684670164,
+        "effect_magnitude": "small",
+        "bootstrap_median_diff": {
+          "observed_diff": -4.0,
+          "ci_low": -6.0,
+          "ci_high": -3.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 32.0,
+        "attrition_yes_iqr": 11.0,
+        "attrition_no_median": 36.0,
+        "attrition_no_iqr": 12.0,
+        "fdr_q_value": 1.3501961646324332e-10,
+        "fdr_significant": true
+      },
+      {
+        "feature": "percent_salary_hike",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 140726.5,
+        "p_value": 0.36551461755468617,
+        "cliffs_delta": -0.03684882332207473,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": 0.0,
+          "ci_low": -1.0,
+          "ci_high": 1.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 14.0,
+        "attrition_yes_iqr": 5.0,
+        "attrition_no_median": 14.0,
+        "attrition_no_iqr": 6.0,
+        "fdr_q_value": 0.39363112659735433,
+        "fdr_significant": false
+      },
+      {
+        "feature": "num_companies_worked",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 152929.5,
+        "p_value": 0.24236505088116522,
+        "cliffs_delta": 0.04667015717556233,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": -1.0,
+          "ci_low": -1.0,
+          "ci_high": 1.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 1.0,
+        "attrition_yes_iqr": 4.0,
+        "attrition_no_median": 2.0,
+        "attrition_no_iqr": 3.0,
+        "fdr_q_value": 0.2827592260280261,
+        "fdr_significant": false
+      },
+      {
+        "feature": "training_times_last_year",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 134785.5,
+        "p_value": 0.04729570730410349,
+        "cliffs_delta": -0.07750982988902233,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": -1.0,
+          "ci_low": -1.0,
+          "ci_high": 0.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 2.0,
+        "attrition_yes_iqr": 1.0,
+        "attrition_no_median": 3.0,
+        "attrition_no_iqr": 1.0,
+        "fdr_q_value": 0.05757738280499556,
+        "fdr_significant": false
+      },
+      {
+        "feature": "daily_rate",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 133042.0,
+        "p_value": 0.029004575546528265,
+        "cliffs_delta": -0.08944257941763256,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": -118.0,
+          "ci_low": -202.0,
+          "ci_high": -10.975000000000136,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 699.0,
+        "attrition_yes_iqr": 684.0,
+        "attrition_no_median": 817.0,
+        "attrition_no_iqr": 699.0,
+        "fdr_q_value": 0.03867276739537102,
+        "fdr_significant": true
+      },
+      {
+        "feature": "hourly_rate",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 144575.5,
+        "p_value": 0.7976302912394753,
+        "cliffs_delta": -0.010505747362441475,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": 0.0,
+          "ci_low": -6.0,
+          "ci_high": 4.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 66.0,
+        "attrition_yes_iqr": 34.0,
+        "attrition_no_median": 66.0,
+        "attrition_no_iqr": 35.0,
+        "fdr_q_value": 0.7976302912394753,
+        "fdr_significant": false
+      },
+      {
+        "feature": "monthly_rate",
+        "test_type": "Mann-Whitney U",
+        "u_statistic": 149610.5,
+        "p_value": 0.5587480971526364,
+        "cliffs_delta": 0.023954472813384475,
+        "effect_magnitude": "negligible",
+        "bootstrap_median_diff": {
+          "observed_diff": 498.0,
+          "ci_low": -1426.1,
+          "ci_high": 1980.0,
+          "n_boot": 2000
+        },
+        "attrition_yes_median": 14618.0,
+        "attrition_yes_iqr": 12211.0,
+        "attrition_no_median": 14120.0,
+        "attrition_no_iqr": 12391.0,
+        "fdr_q_value": 0.5794424711212526,
+        "fdr_significant": false
+      }
+    ],
+    "categorical_tests": [
+      {
+        "feature": "over_time",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 87.56429365828768,
+        "dof": 1,
+        "p_value": 8.15842372153832e-21,
+        "cramers_v": 0.24406463632881792,
+        "low_expected_cell_count": 0,
+        "reference_category": "No",
+        "subgroups": [
+          {
+            "category": "Yes",
+            "n": 416,
+            "leavers": 127,
+            "attrition_rate": 0.30528846153846156,
+            "wilson_ci_low": 0.26298155889898983,
+            "wilson_ci_high": 0.35115863111552986,
+            "relative_risk_vs_ref": 2.9252185314685315,
+            "relative_risk_vs_rest": 2.9252185314685315,
+            "small_sample_flag": false
+          },
+          {
+            "category": "No",
+            "n": 1054,
+            "leavers": 110,
+            "attrition_rate": 0.10436432637571158,
+            "wilson_ci_low": 0.08732100777305313,
+            "wilson_ci_high": 0.1242811829519099,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.3418548013566615,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 2.2843586420307297e-19,
+        "fdr_significant": true
+      },
+      {
+        "feature": "business_travel",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 24.182413685655174,
+        "dof": 2,
+        "p_value": 5.608614476449931e-06,
+        "cramers_v": 0.12825997643406717,
+        "low_expected_cell_count": 0,
+        "reference_category": "Non-Travel",
+        "subgroups": [
+          {
+            "category": "Travel_Frequently",
+            "n": 277,
+            "leavers": 69,
+            "attrition_rate": 0.2490974729241877,
+            "wilson_ci_low": 0.20183056415519854,
+            "wilson_ci_high": 0.3032285154113614,
+            "relative_risk_vs_ref": 3.1137184115523464,
+            "relative_risk_vs_rest": 1.7688886023723567,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Travel_Rarely",
+            "n": 1043,
+            "leavers": 156,
+            "attrition_rate": 0.14956855225311602,
+            "wilson_ci_low": 0.12921123853189637,
+            "wilson_ci_high": 0.17249782614417308,
+            "relative_risk_vs_ref": 1.8696069031639502,
+            "relative_risk_vs_rest": 0.788466318667661,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Non-Travel",
+            "n": 150,
+            "leavers": 12,
+            "attrition_rate": 0.08,
+            "wilson_ci_low": 0.0463531819392169,
+            "wilson_ci_high": 0.13462257494318683,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.4693333333333334,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 1.1217228952899861e-05,
+        "fdr_significant": true
+      },
+      {
+        "feature": "department",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 10.79600732241067,
+        "dof": 2,
+        "p_value": 0.004525606574479633,
+        "cramers_v": 0.0856984402909795,
+        "low_expected_cell_count": 0,
+        "reference_category": "Research & Development",
+        "subgroups": [
+          {
+            "category": "Sales",
+            "n": 446,
+            "leavers": 92,
+            "attrition_rate": 0.2062780269058296,
+            "wilson_ci_low": 0.17130963345372482,
+            "wilson_ci_high": 0.24626312993676638,
+            "relative_risk_vs_ref": 1.4904750665902426,
+            "relative_risk_vs_rest": 1.4567496520797898,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Human Resources",
+            "n": 63,
+            "leavers": 12,
+            "attrition_rate": 0.19047619047619047,
+            "wilson_ci_low": 0.1124608184449851,
+            "wilson_ci_high": 0.30407020415172115,
+            "relative_risk_vs_ref": 1.3762978875760832,
+            "relative_risk_vs_rest": 1.191111111111111,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Research & Development",
+            "n": 961,
+            "leavers": 133,
+            "attrition_rate": 0.1383975026014568,
+            "wilson_ci_low": 0.1180003200004316,
+            "wilson_ci_high": 0.16167418822972757,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.6773493156167453,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 0.006669314951864722,
+        "fdr_significant": true
+      },
+      {
+        "feature": "job_role",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 86.19025367670434,
+        "dof": 8,
+        "p_value": 2.752481638050657e-15,
+        "cramers_v": 0.24214215996065436,
+        "low_expected_cell_count": 0,
+        "reference_category": "Research Director",
+        "subgroups": [
+          {
+            "category": "Sales Representative",
+            "n": 83,
+            "leavers": 33,
+            "attrition_rate": 0.39759036144578314,
+            "wilson_ci_low": 0.299087663224007,
+            "wilson_ci_high": 0.5051536220586227,
+            "relative_risk_vs_ref": 15.903614457831324,
+            "relative_risk_vs_rest": 2.70322466335932,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Laboratory Technician",
+            "n": 259,
+            "leavers": 62,
+            "attrition_rate": 0.23938223938223938,
+            "wilson_ci_low": 0.19146414289271535,
+            "wilson_ci_high": 0.2949185301696918,
+            "relative_risk_vs_ref": 9.575289575289574,
+            "relative_risk_vs_rest": 1.6565250965250964,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Human Resources",
+            "n": 52,
+            "leavers": 12,
+            "attrition_rate": 0.23076923076923078,
+            "wilson_ci_low": 0.13724127341871611,
+            "wilson_ci_high": 0.3613404291112973,
+            "relative_risk_vs_ref": 9.23076923076923,
+            "relative_risk_vs_rest": 1.4543589743589744,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Sales Executive",
+            "n": 326,
+            "leavers": 57,
+            "attrition_rate": 0.17484662576687116,
+            "wilson_ci_low": 0.13746704559388212,
+            "wilson_ci_high": 0.21980020025988528,
+            "relative_risk_vs_ref": 6.993865030674846,
+            "relative_risk_vs_rest": 1.111247443762781,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Research Scientist",
+            "n": 292,
+            "leavers": 47,
+            "attrition_rate": 0.16095890410958905,
+            "wilson_ci_low": 0.12325367674090115,
+            "wilson_ci_high": 0.20746925066349364,
+            "relative_risk_vs_ref": 6.438356164383562,
+            "relative_risk_vs_rest": 0.9979452054794521,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Manufacturing Director",
+            "n": 145,
+            "leavers": 10,
+            "attrition_rate": 0.06896551724137931,
+            "wilson_ci_low": 0.03788854361530438,
+            "wilson_ci_high": 0.12229248104446813,
+            "relative_risk_vs_ref": 2.758620689655172,
+            "relative_risk_vs_rest": 0.4025520279507823,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Healthcare Representative",
+            "n": 131,
+            "leavers": 9,
+            "attrition_rate": 0.06870229007633588,
+            "wilson_ci_low": 0.03656213057709769,
+            "wilson_ci_high": 0.12541755521719722,
+            "relative_risk_vs_ref": 2.7480916030534353,
+            "relative_risk_vs_rest": 0.4034752912816393,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Manager",
+            "n": 102,
+            "leavers": 5,
+            "attrition_rate": 0.049019607843137254,
+            "wilson_ci_low": 0.021117285132196968,
+            "wilson_ci_high": 0.1096592715336131,
+            "relative_risk_vs_ref": 1.9607843137254901,
+            "relative_risk_vs_rest": 0.28904665314401623,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Research Director",
+            "n": 80,
+            "leavers": 2,
+            "attrition_rate": 0.025,
+            "wilson_ci_low": 0.006882748898125228,
+            "wilson_ci_high": 0.08664600055322111,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.1478723404255319,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 3.85347429327092e-14,
+        "fdr_significant": true
+      },
+      {
+        "feature": "marital_status",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 46.163676540848705,
+        "dof": 2,
+        "p_value": 9.45551106034083e-11,
+        "cramers_v": 0.1772113472450737,
+        "low_expected_cell_count": 0,
+        "reference_category": "Married",
+        "subgroups": [
+          {
+            "category": "Single",
+            "n": 470,
+            "leavers": 120,
+            "attrition_rate": 0.2553191489361702,
+            "wilson_ci_low": 0.21799133630579437,
+            "wilson_ci_high": 0.2966143884764958,
+            "relative_risk_vs_ref": 2.045592705167173,
+            "relative_risk_vs_rest": 2.1822149481723945,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Married",
+            "n": 673,
+            "leavers": 84,
+            "attrition_rate": 0.12481426448736999,
+            "wilson_ci_low": 0.10195310394551708,
+            "wilson_ci_high": 0.15193436396425677,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.6501762666433587,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Divorced",
+            "n": 327,
+            "leavers": 33,
+            "attrition_rate": 0.10091743119266056,
+            "wilson_ci_low": 0.07276376408079804,
+            "wilson_ci_high": 0.13833907183826416,
+            "relative_risk_vs_ref": 0.8085408475316732,
+            "relative_risk_vs_rest": 0.5654344306529951,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 2.2062859140795272e-10,
+        "fdr_significant": true
+      },
+      {
+        "feature": "job_level",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 72.5290131066739,
+        "dof": 4,
+        "p_value": 6.634684715458957e-15,
+        "cramers_v": 0.22212488536500727,
+        "low_expected_cell_count": 0,
+        "reference_category": "4",
+        "subgroups": [
+          {
+            "category": "1",
+            "n": 543,
+            "leavers": 143,
+            "attrition_rate": 0.26335174953959484,
+            "wilson_ci_low": 0.228060053873667,
+            "wilson_ci_high": 0.3019683858061232,
+            "relative_risk_vs_ref": 5.58305709023941,
+            "relative_risk_vs_rest": 2.597096508757494,
+            "small_sample_flag": false
+          },
+          {
+            "category": "3",
+            "n": 218,
+            "leavers": 32,
+            "attrition_rate": 0.14678899082568808,
+            "wilson_ci_low": 0.10593519136559672,
+            "wilson_ci_high": 0.1998758017033318,
+            "relative_risk_vs_ref": 3.111926605504587,
+            "relative_risk_vs_rest": 0.8964869098232268,
+            "small_sample_flag": false
+          },
+          {
+            "category": "2",
+            "n": 534,
+            "leavers": 52,
+            "attrition_rate": 0.09737827715355805,
+            "wilson_ci_low": 0.07503349911600286,
+            "wilson_ci_high": 0.12547460587252907,
+            "relative_risk_vs_ref": 2.0644194756554306,
+            "relative_risk_vs_rest": 0.4926814454904343,
+            "small_sample_flag": false
+          },
+          {
+            "category": "5",
+            "n": 69,
+            "leavers": 5,
+            "attrition_rate": 0.07246376811594203,
+            "wilson_ci_low": 0.03134730921766905,
+            "wilson_ci_high": 0.15867597418082852,
+            "relative_risk_vs_ref": 1.536231884057971,
+            "relative_risk_vs_rest": 0.43759370314842577,
+            "small_sample_flag": false
+          },
+          {
+            "category": "4",
+            "n": 106,
+            "leavers": 5,
+            "attrition_rate": 0.04716981132075472,
+            "wilson_ci_low": 0.020313773391376265,
+            "wilson_ci_high": 0.10570041431164334,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.2773259596616786,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 6.192372401095026e-14,
+        "fdr_significant": true
+      },
+      {
+        "feature": "stock_option_level",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 60.59830108612225,
+        "dof": 3,
+        "p_value": 4.379390336108354e-13,
+        "cramers_v": 0.2030353025269054,
+        "low_expected_cell_count": 0,
+        "reference_category": "1",
+        "subgroups": [
+          {
+            "category": "0",
+            "n": 631,
+            "leavers": 154,
+            "attrition_rate": 0.24405705229793978,
+            "wilson_ci_low": 0.21215710306071353,
+            "wilson_ci_high": 0.2790545629674736,
+            "relative_risk_vs_ref": 2.5974643423137875,
+            "relative_risk_vs_rest": 2.4670345406984513,
+            "small_sample_flag": false
+          },
+          {
+            "category": "3",
+            "n": 85,
+            "leavers": 15,
+            "attrition_rate": 0.17647058823529413,
+            "wilson_ci_low": 0.10996266956209358,
+            "wilson_ci_high": 0.2709579802235924,
+            "relative_risk_vs_ref": 1.8781512605042017,
+            "relative_risk_vs_rest": 1.1009538950715423,
+            "small_sample_flag": false
+          },
+          {
+            "category": "1",
+            "n": 596,
+            "leavers": 56,
+            "attrition_rate": 0.09395973154362416,
+            "wilson_ci_low": 0.0730660423554535,
+            "wilson_ci_high": 0.12005427474159344,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.45370610701175423,
+            "small_sample_flag": false
+          },
+          {
+            "category": "2",
+            "n": 158,
+            "leavers": 12,
+            "attrition_rate": 0.0759493670886076,
+            "wilson_ci_low": 0.04397701599760389,
+            "wilson_ci_high": 0.12805291944544658,
+            "relative_risk_vs_ref": 0.8083182640144665,
+            "relative_risk_vs_rest": 0.44286919831223626,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 1.532786617637924e-12,
+        "fdr_significant": true
+      },
+      {
+        "feature": "job_satisfaction",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 17.505077010348,
+        "dof": 3,
+        "p_value": 0.0005563004510387556,
+        "cramers_v": 0.1091247710343438,
+        "low_expected_cell_count": 0,
+        "reference_category": "4",
+        "subgroups": [
+          {
+            "category": "1",
+            "n": 289,
+            "leavers": 66,
+            "attrition_rate": 0.22837370242214533,
+            "wilson_ci_low": 0.1837249357469225,
+            "wilson_ci_high": 0.28014904936994617,
+            "relative_risk_vs_ref": 2.015837104072398,
+            "relative_risk_vs_rest": 1.577247617313179,
+            "small_sample_flag": false
+          },
+          {
+            "category": "3",
+            "n": 442,
+            "leavers": 73,
+            "attrition_rate": 0.16515837104072398,
+            "wilson_ci_low": 0.13345483560058327,
+            "wilson_ci_high": 0.20263224106521013,
+            "relative_risk_vs_ref": 1.4578402366863905,
+            "relative_risk_vs_rest": 1.0352610087186844,
+            "small_sample_flag": false
+          },
+          {
+            "category": "2",
+            "n": 280,
+            "leavers": 46,
+            "attrition_rate": 0.16428571428571428,
+            "wilson_ci_low": 0.1254836687034899,
+            "wilson_ci_high": 0.21217508181088154,
+            "relative_risk_vs_ref": 1.4501373626373626,
+            "relative_risk_vs_rest": 1.0235602094240837,
+            "small_sample_flag": false
+          },
+          {
+            "category": "4",
+            "n": 459,
+            "leavers": 52,
+            "attrition_rate": 0.11328976034858387,
+            "wilson_ci_low": 0.08744635253223021,
+            "wilson_ci_high": 0.14555258274065797,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.6191132308779368,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 0.0009735257893178223,
+        "fdr_significant": true
+      },
+      {
+        "feature": "environment_satisfaction",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 22.503881435842295,
+        "dof": 3,
+        "p_value": 5.1234689062894205e-05,
+        "cramers_v": 0.12372858554725893,
+        "low_expected_cell_count": 0,
+        "reference_category": "4",
+        "subgroups": [
+          {
+            "category": "1",
+            "n": 284,
+            "leavers": 72,
+            "attrition_rate": 0.2535211267605634,
+            "wilson_ci_low": 0.20644631167615246,
+            "wilson_ci_high": 0.307175068972093,
+            "relative_risk_vs_ref": 1.884507042253521,
+            "relative_risk_vs_rest": 1.8222791293213827,
+            "small_sample_flag": false
+          },
+          {
+            "category": "2",
+            "n": 287,
+            "leavers": 43,
+            "attrition_rate": 0.14982578397212543,
+            "wilson_ci_low": 0.1131730722125179,
+            "wilson_ci_high": 0.19572909308983225,
+            "relative_risk_vs_ref": 1.113704994192799,
+            "relative_risk_vs_rest": 0.9136283630877545,
+            "small_sample_flag": false
+          },
+          {
+            "category": "3",
+            "n": 453,
+            "leavers": 62,
+            "attrition_rate": 0.1368653421633554,
+            "wilson_ci_low": 0.10825333296323039,
+            "wilson_ci_high": 0.17158458022155834,
+            "relative_risk_vs_ref": 1.017365710080942,
+            "relative_risk_vs_rest": 0.7953831598864711,
+            "small_sample_flag": false
+          },
+          {
+            "category": "4",
+            "n": 446,
+            "leavers": 60,
+            "attrition_rate": 0.13452914798206278,
+            "wilson_ci_low": 0.10596348035375999,
+            "wilson_ci_high": 0.16933698096417946,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.7782929239188264,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 9.563808625073585e-05,
+        "fdr_significant": true
+      },
+      {
+        "feature": "work_life_balance",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 16.3250970916474,
+        "dof": 3,
+        "p_value": 0.0009725698845348824,
+        "cramers_v": 0.10538267516821954,
+        "low_expected_cell_count": 0,
+        "reference_category": "3",
+        "subgroups": [
+          {
+            "category": "1",
+            "n": 80,
+            "leavers": 25,
+            "attrition_rate": 0.3125,
+            "wilson_ci_low": 0.22150258327847644,
+            "wilson_ci_high": 0.4206798178207392,
+            "relative_risk_vs_ref": 2.1973425196850394,
+            "relative_risk_vs_rest": 2.0489386792452833,
+            "small_sample_flag": false
+          },
+          {
+            "category": "4",
+            "n": 153,
+            "leavers": 27,
+            "attrition_rate": 0.17647058823529413,
+            "wilson_ci_low": 0.12420853888153777,
+            "wilson_ci_high": 0.24458137399871854,
+            "relative_risk_vs_ref": 1.2408522464103753,
+            "relative_risk_vs_rest": 1.1067226890756303,
+            "small_sample_flag": false
+          },
+          {
+            "category": "2",
+            "n": 344,
+            "leavers": 58,
+            "attrition_rate": 0.1686046511627907,
+            "wilson_ci_low": 0.13274846139813729,
+            "wilson_ci_high": 0.21178077259802647,
+            "relative_risk_vs_ref": 1.1855429408533236,
+            "relative_risk_vs_rest": 1.0606080291022477,
+            "small_sample_flag": false
+          },
+          {
+            "category": "3",
+            "n": 893,
+            "leavers": 127,
+            "attrition_rate": 0.1422172452407615,
+            "wilson_ci_low": 0.12083918039832285,
+            "wilson_ci_high": 0.1666604181930003,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.7459940954901761,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 0.0016018798098221593,
+        "fdr_significant": true
+      },
+      {
+        "feature": "job_involvement",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 28.492021234659283,
+        "dof": 3,
+        "p_value": 2.8631806367134195e-06,
+        "cramers_v": 0.13922042727457964,
+        "low_expected_cell_count": 0,
+        "reference_category": "4",
+        "subgroups": [
+          {
+            "category": "1",
+            "n": 83,
+            "leavers": 28,
+            "attrition_rate": 0.3373493975903614,
+            "wilson_ci_low": 0.2448415401300969,
+            "wilson_ci_high": 0.44424756002466764,
+            "relative_risk_vs_ref": 3.7367933271547726,
+            "relative_risk_vs_rest": 2.238773274917853,
+            "small_sample_flag": false
+          },
+          {
+            "category": "2",
+            "n": 375,
+            "leavers": 71,
+            "attrition_rate": 0.18933333333333333,
+            "wilson_ci_low": 0.15290667826406287,
+            "wilson_ci_high": 0.23206054814401902,
+            "relative_risk_vs_ref": 2.097230769230769,
+            "relative_risk_vs_rest": 1.2489156626506024,
+            "small_sample_flag": false
+          },
+          {
+            "category": "3",
+            "n": 868,
+            "leavers": 125,
+            "attrition_rate": 0.14400921658986174,
+            "wilson_ci_low": 0.12221913454037689,
+            "wilson_ci_high": 0.16893650657608275,
+            "relative_risk_vs_ref": 1.5951790145338531,
+            "relative_risk_vs_rest": 0.7740495391705069,
+            "small_sample_flag": false
+          },
+          {
+            "category": "4",
+            "n": 144,
+            "leavers": 13,
+            "attrition_rate": 0.09027777777777778,
+            "wilson_ci_low": 0.05351748440390064,
+            "wilson_ci_high": 0.14833098043955342,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.5344122023809523,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 6.166850602151981e-06,
+        "fdr_significant": true
+      },
+      {
+        "feature": "education_field",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 16.024674119585427,
+        "dof": 5,
+        "p_value": 0.006773980139025212,
+        "cramers_v": 0.10440851908182988,
+        "low_expected_cell_count": 1,
+        "reference_category": "Life Sciences",
+        "subgroups": [
+          {
+            "category": "Human Resources",
+            "n": 27,
+            "leavers": 7,
+            "attrition_rate": 0.25925925925925924,
+            "wilson_ci_low": 0.13170208422866778,
+            "wilson_ci_high": 0.4467893040261568,
+            "relative_risk_vs_ref": 1.7652933832709112,
+            "relative_risk_vs_rest": 1.6265700483091787,
+            "small_sample_flag": true
+          },
+          {
+            "category": "Technical Degree",
+            "n": 132,
+            "leavers": 32,
+            "attrition_rate": 0.24242424242424243,
+            "wilson_ci_low": 0.1772735800586854,
+            "wilson_ci_high": 0.3221433879393357,
+            "relative_risk_vs_ref": 1.6506639427987744,
+            "relative_risk_vs_rest": 1.5822616407982262,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Marketing",
+            "n": 159,
+            "leavers": 35,
+            "attrition_rate": 0.22012578616352202,
+            "wilson_ci_low": 0.16274804066231596,
+            "wilson_ci_high": 0.29070856993350236,
+            "relative_risk_vs_ref": 1.4988340046639814,
+            "relative_risk_vs_rest": 1.4286381468335514,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Life Sciences",
+            "n": 606,
+            "leavers": 89,
+            "attrition_rate": 0.14686468646864687,
+            "wilson_ci_low": 0.12090716901451667,
+            "wilson_ci_high": 0.1772712432158068,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.8573722237088574,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Medical",
+            "n": 464,
+            "leavers": 63,
+            "attrition_rate": 0.13577586206896552,
+            "wilson_ci_low": 0.10758220502257677,
+            "wilson_ci_high": 0.16995104554770174,
+            "relative_risk_vs_ref": 0.9244963192561023,
+            "relative_risk_vs_rest": 0.7850029726516053,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Other",
+            "n": 82,
+            "leavers": 11,
+            "attrition_rate": 0.13414634146341464,
+            "wilson_ci_low": 0.07658612768827223,
+            "wilson_ci_high": 0.22445206358495667,
+            "relative_risk_vs_ref": 0.9134009317621267,
+            "relative_risk_vs_rest": 0.8238722210230952,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 0.009483572194635297,
+        "fdr_significant": true
+      },
+      {
+        "feature": "gender",
+        "test_type": "Chi-Square Independence",
+        "chi2_statistic": 1.1169671241970975,
+        "dof": 1,
+        "p_value": 0.29057244902890855,
+        "cramers_v": 0.027565224125453088,
+        "low_expected_cell_count": 0,
+        "reference_category": "Female",
+        "subgroups": [
+          {
+            "category": "Male",
+            "n": 882,
+            "leavers": 150,
+            "attrition_rate": 0.17006802721088435,
+            "wilson_ci_low": 0.14671687113731252,
+            "wilson_ci_high": 0.19628079345644783,
+            "relative_risk_vs_ref": 1.1494252873563218,
+            "relative_risk_vs_rest": 1.1494252873563218,
+            "small_sample_flag": false
+          },
+          {
+            "category": "Female",
+            "n": 588,
+            "leavers": 87,
+            "attrition_rate": 0.14795918367346939,
+            "wilson_ci_low": 0.12154730658851617,
+            "wilson_ci_high": 0.17894120249905052,
+            "relative_risk_vs_ref": 1.0,
+            "relative_risk_vs_rest": 0.87,
+            "small_sample_flag": false
+          }
+        ],
+        "fdr_q_value": 0.32544114291237763,
+        "fdr_significant": false
+      }
+    ]
+  },
+  "interaction_breakdowns": {
+    "tenure_band": [
+      {
+        "category": "0-1 yrs",
+        "n": 215,
+        "leavers": 75,
+        "attrition_rate": 0.3488372093023256,
+        "wilson_ci_low": 0.2882888146091433,
+        "wilson_ci_high": 0.41469270261610097,
+        "relative_risk_vs_ref": 3.3598531211750307,
+        "relative_risk_vs_rest": 2.702411714039621,
+        "small_sample_flag": false
+      },
+      {
+        "category": "2-4 yrs",
+        "n": 365,
+        "leavers": 66,
+        "attrition_rate": 0.18082191780821918,
+        "wilson_ci_low": 0.14472769714566028,
+        "wilson_ci_high": 0.22356481649705243,
+        "relative_risk_vs_ref": 1.741600576784427,
+        "relative_risk_vs_rest": 1.1684691180004807,
+        "small_sample_flag": false
+      },
+      {
+        "category": "5-9 yrs",
+        "n": 524,
+        "leavers": 58,
+        "attrition_rate": 0.11068702290076336,
+        "wilson_ci_low": 0.08660508566032186,
+        "wilson_ci_high": 0.14043575386426282,
+        "relative_risk_vs_ref": 1.0660907995178786,
+        "relative_risk_vs_rest": 0.5849716405816879,
+        "small_sample_flag": false
+      },
+      {
+        "category": "10+ yrs",
+        "n": 366,
+        "leavers": 38,
+        "attrition_rate": 0.10382513661202186,
+        "wilson_ci_low": 0.07658087061270563,
+        "wilson_ci_high": 0.13929965769995578,
+        "relative_risk_vs_ref": 1.0,
+        "relative_risk_vs_rest": 0.575994727737046,
+        "small_sample_flag": false
+      }
+    ],
+    "income_band": [
+      {
+        "category": "< $3,000",
+        "n": 395,
+        "leavers": 113,
+        "attrition_rate": 0.28607594936708863,
+        "wilson_ci_low": 0.24373565540134237,
+        "wilson_ci_high": 0.3325372308773207,
+        "relative_risk_vs_ref": 3.215493670886076,
+        "relative_risk_vs_rest": 2.4800939158840345,
+        "small_sample_flag": false
+      },
+      {
+        "category": "$3,000-$5,999",
+        "n": 519,
+        "leavers": 66,
+        "attrition_rate": 0.12716763005780346,
+        "wilson_ci_low": 0.10121814589669303,
+        "wilson_ci_high": 0.15859591633553943,
+        "relative_risk_vs_ref": 1.4293641618497108,
+        "relative_risk_vs_rest": 0.7072305040056789,
+        "small_sample_flag": false
+      },
+      {
+        "category": "$6,000-$9,999",
+        "n": 275,
+        "leavers": 33,
+        "attrition_rate": 0.12,
+        "wilson_ci_low": 0.08673514390986303,
+        "wilson_ci_high": 0.16373537411901073,
+        "relative_risk_vs_ref": 1.3487999999999998,
+        "relative_risk_vs_rest": 0.7029411764705883,
+        "small_sample_flag": false
+      },
+      {
+        "category": "$10,000+",
+        "n": 281,
+        "leavers": 25,
+        "attrition_rate": 0.08896797153024912,
+        "wilson_ci_low": 0.06098728861373681,
+        "wilson_ci_high": 0.12803566308994693,
+        "relative_risk_vs_ref": 1.0,
+        "relative_risk_vs_rest": 0.49897602900691607,
+        "small_sample_flag": false
+      }
+    ],
+    "age_band": [
+      {
+        "category": "18-25",
+        "n": 123,
+        "leavers": 44,
+        "attrition_rate": 0.35772357723577236,
+        "wilson_ci_low": 0.278503383040199,
+        "wilson_ci_high": 0.4455619078422875,
+        "relative_risk_vs_ref": 3.8933635847986383,
+        "relative_risk_vs_rest": 2.4966510805004427,
+        "small_sample_flag": false
+      },
+      {
+        "category": "26-35",
+        "n": 606,
+        "leavers": 116,
+        "attrition_rate": 0.19141914191419143,
+        "wilson_ci_low": 0.1620775857973116,
+        "wilson_ci_high": 0.22464840993666266,
+        "relative_risk_vs_ref": 2.0833525212986417,
+        "relative_risk_vs_rest": 1.366827591850094,
+        "small_sample_flag": false
+      },
+      {
+        "category": "56+",
+        "n": 47,
+        "leavers": 8,
+        "attrition_rate": 0.1702127659574468,
+        "wilson_ci_low": 0.0888625809126393,
+        "wilson_ci_high": 0.3014005107288512,
+        "relative_risk_vs_ref": 1.8525482434438396,
+        "relative_risk_vs_rest": 1.057697667936449,
+        "small_sample_flag": false
+      },
+      {
+        "category": "46-55",
+        "n": 226,
+        "leavers": 26,
+        "attrition_rate": 0.11504424778761062,
+        "wilson_ci_low": 0.07972861983893587,
+        "wilson_ci_high": 0.16322826873127944,
+        "relative_risk_vs_ref": 1.2521094875488783,
+        "relative_risk_vs_rest": 0.6782703518852493,
+        "small_sample_flag": false
+      },
+      {
+        "category": "36-45",
+        "n": 468,
+        "leavers": 43,
+        "attrition_rate": 0.09188034188034189,
+        "wilson_ci_low": 0.0689282009067052,
+        "wilson_ci_high": 0.12147807102862224,
+        "relative_risk_vs_ref": 1.0,
+        "relative_risk_vs_rest": 0.4745572297118689,
+        "small_sample_flag": false
+      }
+    ],
+    "over_time_x_job_level": [
+      {
+        "over_time": "No",
+        "job_level": "1",
+        "n": 387,
+        "leavers": 61,
+        "attrition_rate": 0.15762273901808785,
+        "wilson_ci_low": 0.12470569802644563,
+        "wilson_ci_high": 0.19727026359074148,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "No",
+        "job_level": "2",
+        "n": 388,
+        "leavers": 26,
+        "attrition_rate": 0.06701030927835051,
+        "wilson_ci_low": 0.046136344357693274,
+        "wilson_ci_high": 0.09637430280177113,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "No",
+        "job_level": "3",
+        "n": 155,
+        "leavers": 19,
+        "attrition_rate": 0.12258064516129032,
+        "wilson_ci_low": 0.07989603756209734,
+        "wilson_ci_high": 0.18352110253218523,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "No",
+        "job_level": "4",
+        "n": 73,
+        "leavers": 2,
+        "attrition_rate": 0.0273972602739726,
+        "wilson_ci_low": 0.007545600452515573,
+        "wilson_ci_high": 0.09450328973196781,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "No",
+        "job_level": "5",
+        "n": 51,
+        "leavers": 2,
+        "attrition_rate": 0.0392156862745098,
+        "wilson_ci_low": 0.010820856268751206,
+        "wilson_ci_high": 0.13216548986265267,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "job_level": "1",
+        "n": 156,
+        "leavers": 82,
+        "attrition_rate": 0.5256410256410257,
+        "wilson_ci_low": 0.44761013238012815,
+        "wilson_ci_high": 0.6024394166734349,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "job_level": "2",
+        "n": 146,
+        "leavers": 26,
+        "attrition_rate": 0.1780821917808219,
+        "wilson_ci_low": 0.12452375102480434,
+        "wilson_ci_high": 0.24814712275123652,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "job_level": "3",
+        "n": 63,
+        "leavers": 13,
+        "attrition_rate": 0.20634920634920634,
+        "wilson_ci_low": 0.1247520251562291,
+        "wilson_ci_high": 0.32170048346115887,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "job_level": "4",
+        "n": 33,
+        "leavers": 3,
+        "attrition_rate": 0.09090909090909091,
+        "wilson_ci_low": 0.03140337104926305,
+        "wilson_ci_high": 0.23572943534351032,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "job_level": "5",
+        "n": 18,
+        "leavers": 3,
+        "attrition_rate": 0.16666666666666666,
+        "wilson_ci_low": 0.05836470400465757,
+        "wilson_ci_high": 0.39222499638359243,
+        "small_sample_flag": true
+      }
+    ],
+    "over_time_x_tenure_band": [
+      {
+        "over_time": "No",
+        "tenure_band": "0-1 yrs",
+        "n": 146,
+        "leavers": 37,
+        "attrition_rate": 0.2534246575342466,
+        "wilson_ci_low": 0.18981318912677853,
+        "wilson_ci_high": 0.3296793950421039,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "No",
+        "tenure_band": "10+ yrs",
+        "n": 269,
+        "leavers": 21,
+        "attrition_rate": 0.07806691449814127,
+        "wilson_ci_low": 0.05162465122184356,
+        "wilson_ci_high": 0.11639078337464026,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "No",
+        "tenure_band": "2-4 yrs",
+        "n": 260,
+        "leavers": 29,
+        "attrition_rate": 0.11153846153846154,
+        "wilson_ci_low": 0.0787904202913072,
+        "wilson_ci_high": 0.15559869802816934,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "No",
+        "tenure_band": "5-9 yrs",
+        "n": 379,
+        "leavers": 23,
+        "attrition_rate": 0.06068601583113457,
+        "wilson_ci_low": 0.040774989664935646,
+        "wilson_ci_high": 0.0894135791844266,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "tenure_band": "0-1 yrs",
+        "n": 69,
+        "leavers": 38,
+        "attrition_rate": 0.5507246376811594,
+        "wilson_ci_low": 0.43378559191253313,
+        "wilson_ci_high": 0.6623133405656112,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "tenure_band": "10+ yrs",
+        "n": 97,
+        "leavers": 17,
+        "attrition_rate": 0.17525773195876287,
+        "wilson_ci_low": 0.11239961612750933,
+        "wilson_ci_high": 0.2628582139743534,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "tenure_band": "2-4 yrs",
+        "n": 105,
+        "leavers": 37,
+        "attrition_rate": 0.3523809523809524,
+        "wilson_ci_low": 0.2676921334923939,
+        "wilson_ci_high": 0.44749029675486446,
+        "small_sample_flag": false
+      },
+      {
+        "over_time": "Yes",
+        "tenure_band": "5-9 yrs",
+        "n": 145,
+        "leavers": 35,
+        "attrition_rate": 0.2413793103448276,
+        "wilson_ci_low": 0.17898361610507632,
+        "wilson_ci_high": 0.31712499869078725,
+        "small_sample_flag": false
+      }
+    ]
+  },
+  "kitagawa_confounding": {
+    "comparisons": [
+      {
+        "id": "department_by_job_level",
+        "group_variable": "department",
+        "group_0": "Research & Development",
+        "group_1": "Sales",
+        "stratifier": "job_level",
+        "agg_period_0": 0.1383975026014568,
+        "agg_period_1": 0.2062780269058296,
+        "total_change": 0.0678805243043728,
+        "pure_rate_effect": 0.12836712403916328,
+        "mix_shift_effect": -0.060486599734790474,
+        "pure_rate_share_of_total": 1.8910744334202791,
+        "mix_shift_share_of_total": -0.891074433420279,
+        "simpsons_paradox_detected": false,
+        "confounding_type": "suppression_attenuation",
+        "excluded_disjoint_strata_count": 0,
+        "interpretation": "Confounding suppression (no sign reversal): job_level mix-shift (-6.05%) opposes and masks part of the larger pure rate gap (+12.84%), leaving aggregate gap at +6.79%.",
+        "strata": [
+          {
+            "stratum": "1",
+            "n_group_0": 434,
+            "rate_group_0": 0.23271889400921658,
+            "n_group_1": 76,
+            "rate_group_1": 0.42105263157894735,
+            "rate_diff_1_minus_0": 0.18833373756973076,
+            "overlap_present": true
+          },
+          {
+            "stratum": "2",
+            "n_group_0": 281,
+            "rate_group_0": 0.05338078291814947,
+            "n_group_1": 240,
+            "rate_group_1": 0.15416666666666667,
+            "rate_diff_1_minus_0": 0.10078588374851721,
+            "overlap_present": true
+          },
+          {
+            "stratum": "3",
+            "n_group_0": 129,
+            "rate_group_0": 0.10077519379844961,
+            "n_group_1": 83,
+            "rate_group_1": 0.20481927710843373,
+            "rate_diff_1_minus_0": 0.10404408330998412,
+            "overlap_present": true
+          },
+          {
+            "stratum": "4",
+            "n_group_0": 68,
+            "rate_group_0": 0.014705882352941176,
+            "n_group_1": 34,
+            "rate_group_1": 0.11764705882352941,
+            "rate_diff_1_minus_0": 0.10294117647058823,
+            "overlap_present": true
+          },
+          {
+            "stratum": "5",
+            "n_group_0": 49,
+            "rate_group_0": 0.061224489795918366,
+            "n_group_1": 13,
+            "rate_group_1": 0.15384615384615385,
+            "rate_diff_1_minus_0": 0.09262166405023549,
+            "overlap_present": true
+          }
+        ]
+      },
+      {
+        "id": "department_by_job_role",
+        "group_variable": "department",
+        "group_0": "Research & Development",
+        "group_1": "Sales",
+        "stratifier": "job_role",
+        "agg_period_0": 0.1383975026014568,
+        "agg_period_1": 0.20627802690582958,
+        "total_change": 0.06788052430437277,
+        "pure_rate_effect": 0.03315451597615168,
+        "mix_shift_effect": 0.034726008328221064,
+        "pure_rate_share_of_total": 0.48842457119936994,
+        "mix_shift_share_of_total": 0.5115754288006297,
+        "simpsons_paradox_detected": false,
+        "confounding_type": "disjoint_roles_non_comparable",
+        "excluded_disjoint_strata_count": 7,
+        "interpretation": "Sales and Research & Development share only 1 overlapping job_role stratum(s); stratify by job_level for valid mix-shift adjustment.",
+        "strata": [
+          {
+            "stratum": "Healthcare Representative",
+            "n_group_0": 131,
+            "rate_group_0": 0.06870229007633588,
+            "n_group_1": 0,
+            "rate_group_1": null,
+            "rate_diff_1_minus_0": null,
+            "overlap_present": false
+          },
+          {
+            "stratum": "Laboratory Technician",
+            "n_group_0": 259,
+            "rate_group_0": 0.23938223938223938,
+            "n_group_1": 0,
+            "rate_group_1": null,
+            "rate_diff_1_minus_0": null,
+            "overlap_present": false
+          },
+          {
+            "stratum": "Manager",
+            "n_group_0": 54,
+            "rate_group_0": 0.05555555555555555,
+            "n_group_1": 37,
+            "rate_group_1": 0.05405405405405406,
+            "rate_diff_1_minus_0": -0.0015015015015014954,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Manufacturing Director",
+            "n_group_0": 145,
+            "rate_group_0": 0.06896551724137931,
+            "n_group_1": 0,
+            "rate_group_1": null,
+            "rate_diff_1_minus_0": null,
+            "overlap_present": false
+          },
+          {
+            "stratum": "Research Director",
+            "n_group_0": 80,
+            "rate_group_0": 0.025,
+            "n_group_1": 0,
+            "rate_group_1": null,
+            "rate_diff_1_minus_0": null,
+            "overlap_present": false
+          },
+          {
+            "stratum": "Research Scientist",
+            "n_group_0": 292,
+            "rate_group_0": 0.16095890410958905,
+            "n_group_1": 0,
+            "rate_group_1": null,
+            "rate_diff_1_minus_0": null,
+            "overlap_present": false
+          },
+          {
+            "stratum": "Sales Executive",
+            "n_group_0": 0,
+            "rate_group_0": null,
+            "n_group_1": 326,
+            "rate_group_1": 0.17484662576687116,
+            "rate_diff_1_minus_0": null,
+            "overlap_present": false
+          },
+          {
+            "stratum": "Sales Representative",
+            "n_group_0": 0,
+            "rate_group_0": null,
+            "n_group_1": 83,
+            "rate_group_1": 0.39759036144578314,
+            "rate_diff_1_minus_0": null,
+            "overlap_present": false
+          }
+        ]
+      },
+      {
+        "id": "gender_by_job_level",
+        "group_variable": "gender",
+        "group_0": "Female",
+        "group_1": "Male",
+        "stratifier": "job_level",
+        "agg_period_0": 0.14795918367346939,
+        "agg_period_1": 0.17006802721088438,
+        "total_change": 0.02210884353741499,
+        "pure_rate_effect": 0.013260639459601275,
+        "mix_shift_effect": 0.008848204077813712,
+        "pure_rate_share_of_total": 0.599788923249657,
+        "mix_shift_share_of_total": 0.40021107675034284,
+        "simpsons_paradox_detected": false,
+        "confounding_type": "amplification",
+        "excluded_disjoint_strata_count": 0,
+        "interpretation": "job_level mix-shift (+0.88%) reinforces the pure rate gap (+1.33%).",
+        "strata": [
+          {
+            "stratum": "1",
+            "n_group_0": 199,
+            "rate_group_0": 0.2663316582914573,
+            "n_group_1": 344,
+            "rate_group_1": 0.2616279069767442,
+            "rate_diff_1_minus_0": -0.004703751314713067,
+            "overlap_present": true
+          },
+          {
+            "stratum": "2",
+            "n_group_0": 220,
+            "rate_group_0": 0.08181818181818182,
+            "n_group_1": 314,
+            "rate_group_1": 0.10828025477707007,
+            "rate_diff_1_minus_0": 0.02646207295888825,
+            "overlap_present": true
+          },
+          {
+            "stratum": "3",
+            "n_group_0": 94,
+            "rate_group_0": 0.1276595744680851,
+            "n_group_1": 124,
+            "rate_group_1": 0.16129032258064516,
+            "rate_diff_1_minus_0": 0.03363074811256006,
+            "overlap_present": true
+          },
+          {
+            "stratum": "4",
+            "n_group_0": 51,
+            "rate_group_0": 0.0196078431372549,
+            "n_group_1": 55,
+            "rate_group_1": 0.07272727272727272,
+            "rate_diff_1_minus_0": 0.05311942959001782,
+            "overlap_present": true
+          },
+          {
+            "stratum": "5",
+            "n_group_0": 24,
+            "rate_group_0": 0.125,
+            "n_group_1": 45,
+            "rate_group_1": 0.044444444444444446,
+            "rate_diff_1_minus_0": -0.08055555555555555,
+            "overlap_present": true
+          }
+        ]
+      },
+      {
+        "id": "gender_by_job_role",
+        "group_variable": "gender",
+        "group_0": "Female",
+        "group_1": "Male",
+        "stratifier": "job_role",
+        "agg_period_0": 0.14795918367346939,
+        "agg_period_1": 0.17006802721088435,
+        "total_change": 0.022108843537414963,
+        "pure_rate_effect": 0.014808520498004454,
+        "mix_shift_effect": 0.007300323039410512,
+        "pure_rate_share_of_total": 0.6698007732943554,
+        "mix_shift_share_of_total": 0.3301992267056448,
+        "simpsons_paradox_detected": false,
+        "confounding_type": "amplification",
+        "excluded_disjoint_strata_count": 0,
+        "interpretation": "job_role mix-shift (+0.73%) reinforces the pure rate gap (+1.48%).",
+        "strata": [
+          {
+            "stratum": "Healthcare Representative",
+            "n_group_0": 51,
+            "rate_group_0": 0.09803921568627451,
+            "n_group_1": 80,
+            "rate_group_1": 0.05,
+            "rate_diff_1_minus_0": -0.048039215686274506,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Human Resources",
+            "n_group_0": 16,
+            "rate_group_0": 0.375,
+            "n_group_1": 36,
+            "rate_group_1": 0.16666666666666666,
+            "rate_diff_1_minus_0": -0.20833333333333334,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Laboratory Technician",
+            "n_group_0": 85,
+            "rate_group_0": 0.18823529411764706,
+            "n_group_1": 174,
+            "rate_group_1": 0.26436781609195403,
+            "rate_diff_1_minus_0": 0.07613252197430698,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Manager",
+            "n_group_0": 47,
+            "rate_group_0": 0.0425531914893617,
+            "n_group_1": 55,
+            "rate_group_1": 0.05454545454545454,
+            "rate_diff_1_minus_0": 0.011992263056092842,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Manufacturing Director",
+            "n_group_0": 72,
+            "rate_group_0": 0.05555555555555555,
+            "n_group_1": 73,
+            "rate_group_1": 0.0821917808219178,
+            "rate_diff_1_minus_0": 0.02663622526636225,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Research Director",
+            "n_group_0": 33,
+            "rate_group_0": 0.030303030303030304,
+            "n_group_1": 47,
+            "rate_group_1": 0.02127659574468085,
+            "rate_diff_1_minus_0": -0.009026434558349453,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Research Scientist",
+            "n_group_0": 114,
+            "rate_group_0": 0.14912280701754385,
+            "n_group_1": 178,
+            "rate_group_1": 0.16853932584269662,
+            "rate_diff_1_minus_0": 0.019416518825152773,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Sales Executive",
+            "n_group_0": 132,
+            "rate_group_0": 0.15151515151515152,
+            "n_group_1": 194,
+            "rate_group_1": 0.19072164948453607,
+            "rate_diff_1_minus_0": 0.03920649796938455,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Sales Representative",
+            "n_group_0": 38,
+            "rate_group_0": 0.42105263157894735,
+            "n_group_1": 45,
+            "rate_group_1": 0.37777777777777777,
+            "rate_diff_1_minus_0": -0.04327485380116958,
+            "overlap_present": true
+          }
+        ]
+      },
+      {
+        "id": "over_time_by_job_level",
+        "group_variable": "over_time",
+        "group_0": "No",
+        "group_1": "Yes",
+        "stratifier": "job_level",
+        "agg_period_0": 0.10436432637571157,
+        "agg_period_1": 0.3052884615384615,
+        "total_change": 0.20092413516274993,
+        "pure_rate_effect": 0.19956337045793257,
+        "mix_shift_effect": 0.001360764704817356,
+        "pure_rate_share_of_total": 0.9932274701408313,
+        "mix_shift_share_of_total": 0.006772529859168622,
+        "simpsons_paradox_detected": false,
+        "confounding_type": "minimal_confounding",
+        "excluded_disjoint_strata_count": 0,
+        "interpretation": "Aggregate gap (+20.09%) is primarily driven by pure rate effect (+19.96%) rather than job_level composition (+0.14%).",
+        "strata": [
+          {
+            "stratum": "1",
+            "n_group_0": 387,
+            "rate_group_0": 0.15762273901808785,
+            "n_group_1": 156,
+            "rate_group_1": 0.5256410256410257,
+            "rate_diff_1_minus_0": 0.3680182866229378,
+            "overlap_present": true
+          },
+          {
+            "stratum": "2",
+            "n_group_0": 388,
+            "rate_group_0": 0.06701030927835051,
+            "n_group_1": 146,
+            "rate_group_1": 0.1780821917808219,
+            "rate_diff_1_minus_0": 0.1110718825024714,
+            "overlap_present": true
+          },
+          {
+            "stratum": "3",
+            "n_group_0": 155,
+            "rate_group_0": 0.12258064516129032,
+            "n_group_1": 63,
+            "rate_group_1": 0.20634920634920634,
+            "rate_diff_1_minus_0": 0.08376856118791602,
+            "overlap_present": true
+          },
+          {
+            "stratum": "4",
+            "n_group_0": 73,
+            "rate_group_0": 0.0273972602739726,
+            "n_group_1": 33,
+            "rate_group_1": 0.09090909090909091,
+            "rate_diff_1_minus_0": 0.06351183063511831,
+            "overlap_present": true
+          },
+          {
+            "stratum": "5",
+            "n_group_0": 51,
+            "rate_group_0": 0.0392156862745098,
+            "n_group_1": 18,
+            "rate_group_1": 0.16666666666666666,
+            "rate_diff_1_minus_0": 0.12745098039215685,
+            "overlap_present": true
+          }
+        ]
+      },
+      {
+        "id": "over_time_by_job_role",
+        "group_variable": "over_time",
+        "group_0": "No",
+        "group_1": "Yes",
+        "stratifier": "job_role",
+        "agg_period_0": 0.10436432637571157,
+        "agg_period_1": 0.30528846153846156,
+        "total_change": 0.20092413516274998,
+        "pure_rate_effect": 0.20398697010440658,
+        "mix_shift_effect": -0.003062834941656641,
+        "pure_rate_share_of_total": 1.0152437383352462,
+        "mix_shift_share_of_total": -0.0152437383352464,
+        "simpsons_paradox_detected": false,
+        "confounding_type": "minimal_confounding",
+        "excluded_disjoint_strata_count": 0,
+        "interpretation": "Aggregate gap (+20.09%) is primarily driven by pure rate effect (+20.40%) rather than job_role composition (-0.31%).",
+        "strata": [
+          {
+            "stratum": "Healthcare Representative",
+            "n_group_0": 94,
+            "rate_group_0": 0.07446808510638298,
+            "n_group_1": 37,
+            "rate_group_1": 0.05405405405405406,
+            "rate_diff_1_minus_0": -0.020414031052328918,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Human Resources",
+            "n_group_0": 39,
+            "rate_group_0": 0.1794871794871795,
+            "n_group_1": 13,
+            "rate_group_1": 0.38461538461538464,
+            "rate_diff_1_minus_0": 0.20512820512820515,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Laboratory Technician",
+            "n_group_0": 197,
+            "rate_group_0": 0.15736040609137056,
+            "n_group_1": 62,
+            "rate_group_1": 0.5,
+            "rate_diff_1_minus_0": 0.3426395939086294,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Manager",
+            "n_group_0": 75,
+            "rate_group_0": 0.013333333333333334,
+            "n_group_1": 27,
+            "rate_group_1": 0.14814814814814814,
+            "rate_diff_1_minus_0": 0.1348148148148148,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Manufacturing Director",
+            "n_group_0": 106,
+            "rate_group_0": 0.05660377358490566,
+            "n_group_1": 39,
+            "rate_group_1": 0.10256410256410256,
+            "rate_diff_1_minus_0": 0.0459603289791969,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Research Director",
+            "n_group_0": 57,
+            "rate_group_0": 0.017543859649122806,
+            "n_group_1": 23,
+            "rate_group_1": 0.043478260869565216,
+            "rate_diff_1_minus_0": 0.02593440122044241,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Research Scientist",
+            "n_group_0": 195,
+            "rate_group_0": 0.07179487179487179,
+            "n_group_1": 97,
+            "rate_group_1": 0.3402061855670103,
+            "rate_diff_1_minus_0": 0.26841131377213856,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Sales Executive",
+            "n_group_0": 232,
+            "rate_group_0": 0.11206896551724138,
+            "n_group_1": 94,
+            "rate_group_1": 0.32978723404255317,
+            "rate_diff_1_minus_0": 0.2177182685253118,
+            "overlap_present": true
+          },
+          {
+            "stratum": "Sales Representative",
+            "n_group_0": 59,
+            "rate_group_0": 0.288135593220339,
+            "n_group_1": 24,
+            "rate_group_1": 0.6666666666666666,
+            "rate_diff_1_minus_0": 0.37853107344632764,
+            "overlap_present": true
+          }
+        ]
+      }
+    ]
+  },
+  "survival_analysis": {
+    "censoring_note": "Cross-sectional snapshot survival analysis on years_at_company (attrition_flag=1 as event, active employees right-censored at snapshot tenure), NOT longitudinal cohort tracking.",
+    "overall": {
+      "n": 1470,
+      "events": 237,
+      "median_survival_years": 40.0,
+      "retention_at_years": {
+        "1": 0.9481915066166715,
+        "3": 0.9113419516959127,
+        "5": 0.8729314483812332,
+        "10": 0.7768151969011052,
+        "15": 0.749353556548477,
+        "20": 0.7168835471282682
+      },
+      "curve": [
+        {
+          "time": 0.0,
+          "survival": 0.9891156462585035,
+          "ci_low": 0.9822946281747235,
+          "ci_high": 0.9933177854429046,
+          "at_risk": 1470
+        },
+        {
+          "time": 1.0,
+          "survival": 0.9481915066166715,
+          "ci_low": 0.9354632854022805,
+          "ci_high": 0.9584652829750897,
+          "at_risk": 1426
+        },
+        {
+          "time": 2.0,
+          "survival": 0.9277921674304962,
+          "ci_low": 0.9129886520422898,
+          "ci_high": 0.9401600574479727,
+          "at_risk": 1255
+        },
+        {
+          "time": 3.0,
+          "survival": 0.9113419516959127,
+          "ci_low": 0.8949833492105865,
+          "ci_high": 0.9252594858878214,
+          "at_risk": 1128
+        },
+        {
+          "time": 4.0,
+          "survival": 0.8940264546136909,
+          "ci_low": 0.876056952862227,
+          "ci_high": 0.9095264458006884,
+          "at_risk": 1000
+        },
+        {
+          "time": 5.0,
+          "survival": 0.8729314483812332,
+          "ci_low": 0.853059814838526,
+          "ci_high": 0.8902905443659114,
+          "at_risk": 890
+        },
+        {
+          "time": 6.0,
+          "survival": 0.8616110117307562,
+          "ci_low": 0.8405268752843268,
+          "ci_high": 0.8801089834996755,
+          "at_risk": 694
+        },
+        {
+          "time": 7.0,
+          "survival": 0.8462748933989793,
+          "ci_low": 0.8235111695487001,
+          "ci_high": 0.8663443207436742,
+          "at_risk": 618
+        },
+        {
+          "time": 8.0,
+          "survival": 0.8318497531705875,
+          "ci_low": 0.8074068556833421,
+          "ci_high": 0.8534766012578815,
+          "at_risk": 528
+        },
+        {
+          "time": 9.0,
+          "survival": 0.8169952932925412,
+          "ci_low": 0.7906922635951632,
+          "ci_high": 0.8403326750337106,
+          "at_risk": 448
+        },
+        {
+          "time": 10.0,
+          "survival": 0.7768151969011052,
+          "ci_low": 0.7453899954528261,
+          "ci_high": 0.8048807672118902,
+          "at_risk": 366
+        },
+        {
+          "time": 11.0,
+          "survival": 0.7704996261945927,
+          "ci_low": 0.7379982333680228,
+          "ci_high": 0.7995293537428698,
+          "at_risk": 246
+        },
+        {
+          "time": 12.0,
+          "survival": 0.7704996261945927,
+          "ci_low": 0.7379982333680228,
+          "ci_high": 0.7995293537428698,
+          "at_risk": 214
+        },
+        {
+          "time": 13.0,
+          "survival": 0.7627946299326469,
+          "ci_low": 0.7287037495595768,
+          "ci_high": 0.7932236513278937,
+          "at_risk": 200
+        },
+        {
+          "time": 14.0,
+          "survival": 0.7541265091379581,
+          "ci_low": 0.7181181546948965,
+          "ci_high": 0.7862359323586078,
+          "at_risk": 176
+        },
+        {
+          "time": 15.0,
+          "survival": 0.749353556548477,
+          "ci_low": 0.7122276245661632,
+          "ci_high": 0.7824388572910282,
+          "at_risk": 158
+        },
+        {
+          "time": 16.0,
+          "survival": 0.7439234583126183,
+          "ci_low": 0.7053777111167544,
+          "ci_high": 0.7782379902032394,
+          "at_risk": 138
+        },
+        {
+          "time": 17.0,
+          "survival": 0.7380193038815661,
+          "ci_low": 0.6978576062504085,
+          "ci_high": 0.7737288706879739,
+          "at_risk": 126
+        },
+        {
+          "time": 18.0,
+          "survival": 0.7317114465834328,
+          "ci_low": 0.6897890739110024,
+          "ci_high": 0.7689401043231257,
+          "at_risk": 117
+        },
+        {
+          "time": 19.0,
+          "survival": 0.7246757595970539,
+          "ci_low": 0.6806523102400527,
+          "ci_high": 0.763709071978608,
+          "at_risk": 104
+        },
+        {
+          "time": 20.0,
+          "survival": 0.7168835471282682,
+          "ci_low": 0.6704131110512721,
+          "ci_high": 0.7580124790200198,
+          "at_risk": 93
+        },
+        {
+          "time": 21.0,
+          "survival": 0.7060216752020824,
+          "ci_low": 0.6549456086007396,
+          "ci_high": 0.7510069798390483,
+          "at_risk": 66
+        },
+        {
+          "time": 22.0,
+          "survival": 0.6924443352943499,
+          "ci_low": 0.6348736736195623,
+          "ci_high": 0.7428140590601843,
+          "at_risk": 52
+        },
+        {
+          "time": 23.0,
+          "survival": 0.6737296235296377,
+          "ci_low": 0.6054001497081027,
+          "ci_high": 0.7328793842437425,
+          "at_risk": 37
+        },
+        {
+          "time": 24.0,
+          "survival": 0.6544802057145054,
+          "ci_low": 0.5769492598941242,
+          "ci_high": 0.7212768690451524,
+          "at_risk": 35
+        },
+        {
+          "time": 25.0,
+          "survival": 0.6544802057145054,
+          "ci_low": 0.5769492598941242,
+          "ci_high": 0.7212768690451524,
+          "at_risk": 29
+        },
+        {
+          "time": 26.0,
+          "survival": 0.6544802057145054,
+          "ci_low": 0.5769492598941242,
+          "ci_high": 0.7212768690451524,
+          "at_risk": 25
+        },
+        {
+          "time": 27.0,
+          "survival": 0.6544802057145054,
+          "ci_low": 0.5769492598941242,
+          "ci_high": 0.7212768690451524,
+          "at_risk": 21
+        },
+        {
+          "time": 29.0,
+          "survival": 0.6544802057145054,
+          "ci_low": 0.5769492598941242,
+          "ci_high": 0.7212768690451524,
+          "at_risk": 19
+        },
+        {
+          "time": 30.0,
+          "survival": 0.6544802057145054,
+          "ci_low": 0.5769492598941242,
+          "ci_high": 0.7212768690451524,
+          "at_risk": 17
+        },
+        {
+          "time": 31.0,
+          "survival": 0.6135751928573489,
+          "ci_low": 0.5021679434864682,
+          "ci_high": 0.7072517928650576,
+          "at_risk": 16
+        },
+        {
+          "time": 32.0,
+          "survival": 0.5663771010990913,
+          "ci_low": 0.42668501402914427,
+          "ci_high": 0.6842330618043658,
+          "at_risk": 13
+        },
+        {
+          "time": 33.0,
+          "survival": 0.5097393909891822,
+          "ci_low": 0.3444040601728539,
+          "ci_high": 0.6531217582520116,
+          "at_risk": 10
+        },
+        {
+          "time": 34.0,
+          "survival": 0.5097393909891822,
+          "ci_low": 0.3444040601728539,
+          "ci_high": 0.6531217582520116,
+          "at_risk": 5
+        },
+        {
+          "time": 36.0,
+          "survival": 0.5097393909891822,
+          "ci_low": 0.3444040601728539,
+          "ci_high": 0.6531217582520116,
+          "at_risk": 4
+        },
+        {
+          "time": 37.0,
+          "survival": 0.5097393909891822,
+          "ci_low": 0.3444040601728539,
+          "ci_high": 0.6531217582520116,
+          "at_risk": 2
+        },
+        {
+          "time": 40.0,
+          "survival": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "at_risk": 1
+        }
+      ]
+    },
+    "by_over_time": {
+      "logrank_test": {
+        "test_statistic": 81.70681651712027,
+        "p_value": 1.5784813385310894e-19,
+        "dof": 1
+      },
+      "groups": {
+        "Yes": {
+          "n": 416,
+          "events": 127,
+          "median_survival_years": 24.0,
+          "retention_at_years": {
+            "1": 0.9079841178721777,
+            "3": 0.8297524263448767,
+            "5": 0.7587575663367584,
+            "10": 0.591889327982865,
+            "15": 0.5711276715551582,
+            "20": 0.5404129566604768
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.9759615384615383,
+              "ci_low": 0.9557842745763472,
+              "ci_high": 0.9869935236755535,
+              "at_risk": 416
+            },
+            {
+              "time": 1.0,
+              "survival": 0.9079841178721777,
+              "ci_low": 0.8757452676115217,
+              "ci_high": 0.9321821159160605,
+              "at_risk": 402
+            },
+            {
+              "time": 2.0,
+              "survival": 0.8687340839583944,
+              "ci_low": 0.8316637228487487,
+              "ci_high": 0.8981425456290754,
+              "at_risk": 347
+            },
+            {
+              "time": 3.0,
+              "survival": 0.8297524263448767,
+              "ci_low": 0.7886230979625901,
+              "ci_high": 0.8635762794574895,
+              "at_risk": 312
+            },
+            {
+              "time": 4.0,
+              "survival": 0.8053479432170857,
+              "ci_low": 0.7617880168888261,
+              "ci_high": 0.84177802335818,
+              "at_risk": 272
+            },
+            {
+              "time": 5.0,
+              "survival": 0.7587575663367584,
+              "ci_low": 0.7108790128376942,
+              "ci_high": 0.7998409102037861,
+              "at_risk": 242
+            },
+            {
+              "time": 6.0,
+              "survival": 0.7382506050844139,
+              "ci_low": 0.6881147179576274,
+              "ci_high": 0.7816284042944615,
+              "at_risk": 185
+            },
+            {
+              "time": 7.0,
+              "survival": 0.7015673452044429,
+              "ci_low": 0.6473809587986076,
+              "ci_high": 0.7490751066240577,
+              "at_risk": 161
+            },
+            {
+              "time": 8.0,
+              "survival": 0.6715001732671096,
+              "ci_low": 0.6142026013249974,
+              "ci_high": 0.722259094156214,
+              "at_risk": 140
+            },
+            {
+              "time": 9.0,
+              "survival": 0.6599225840728494,
+              "ci_low": 0.601253686055193,
+              "ci_high": 0.7120788190938581,
+              "at_risk": 116
+            },
+            {
+              "time": 10.0,
+              "survival": 0.591889327982865,
+              "ci_low": 0.5251591893642752,
+              "ci_high": 0.6524415541998451,
+              "at_risk": 97
+            },
+            {
+              "time": 11.0,
+              "survival": 0.58278333832159,
+              "ci_low": 0.5146103739289747,
+              "ci_high": 0.6447900272309618,
+              "at_risk": 65
+            },
+            {
+              "time": 12.0,
+              "survival": 0.58278333832159,
+              "ci_low": 0.5146103739289747,
+              "ci_high": 0.6447900272309618,
+              "at_risk": 57
+            },
+            {
+              "time": 13.0,
+              "survival": 0.58278333832159,
+              "ci_low": 0.5146103739289747,
+              "ci_high": 0.6447900272309618,
+              "at_risk": 54
+            },
+            {
+              "time": 15.0,
+              "survival": 0.5711276715551582,
+              "ci_low": 0.5003644982174682,
+              "ci_high": 0.6356317779996352,
+              "at_risk": 50
+            },
+            {
+              "time": 16.0,
+              "survival": 0.5578456326817826,
+              "ci_low": 0.4838232635108483,
+              "ci_high": 0.6254867323784835,
+              "at_risk": 43
+            },
+            {
+              "time": 17.0,
+              "survival": 0.5578456326817826,
+              "ci_low": 0.4838232635108483,
+              "ci_high": 0.6254867323784835,
+              "at_risk": 37
+            },
+            {
+              "time": 18.0,
+              "survival": 0.5578456326817826,
+              "ci_low": 0.4838232635108483,
+              "ci_high": 0.6254867323784835,
+              "at_risk": 35
+            },
+            {
+              "time": 19.0,
+              "survival": 0.5404129566604768,
+              "ci_low": 0.46076802015943913,
+              "ci_high": 0.6133683060352987,
+              "at_risk": 32
+            },
+            {
+              "time": 20.0,
+              "survival": 0.5404129566604768,
+              "ci_low": 0.46076802015943913,
+              "ci_high": 0.6133683060352987,
+              "at_risk": 28
+            },
+            {
+              "time": 21.0,
+              "survival": 0.5158487313577278,
+              "ci_low": 0.4257427805325373,
+              "ci_high": 0.5986225383254739,
+              "at_risk": 22
+            },
+            {
+              "time": 22.0,
+              "survival": 0.5158487313577278,
+              "ci_low": 0.4257427805325373,
+              "ci_high": 0.5986225383254739,
+              "at_risk": 17
+            },
+            {
+              "time": 24.0,
+              "survival": 0.4761680597148257,
+              "ci_low": 0.36347818236892154,
+              "ci_high": 0.5804257614260964,
+              "at_risk": 13
+            },
+            {
+              "time": 25.0,
+              "survival": 0.4761680597148257,
+              "ci_low": 0.36347818236892154,
+              "ci_high": 0.5804257614260964,
+              "at_risk": 12
+            },
+            {
+              "time": 26.0,
+              "survival": 0.4761680597148257,
+              "ci_low": 0.36347818236892154,
+              "ci_high": 0.5804257614260964,
+              "at_risk": 11
+            },
+            {
+              "time": 27.0,
+              "survival": 0.4761680597148257,
+              "ci_low": 0.36347818236892154,
+              "ci_high": 0.5804257614260964,
+              "at_risk": 10
+            },
+            {
+              "time": 29.0,
+              "survival": 0.4761680597148257,
+              "ci_low": 0.36347818236892154,
+              "ci_high": 0.5804257614260964,
+              "at_risk": 9
+            },
+            {
+              "time": 30.0,
+              "survival": 0.4761680597148257,
+              "ci_low": 0.36347818236892154,
+              "ci_high": 0.5804257614260964,
+              "at_risk": 8
+            },
+            {
+              "time": 31.0,
+              "survival": 0.4081440511841363,
+              "ci_low": 0.25420413164878364,
+              "ci_high": 0.5563612636258839,
+              "at_risk": 7
+            },
+            {
+              "time": 32.0,
+              "survival": 0.4081440511841363,
+              "ci_low": 0.25420413164878364,
+              "ci_high": 0.5563612636258839,
+              "at_risk": 5
+            },
+            {
+              "time": 33.0,
+              "survival": 0.4081440511841363,
+              "ci_low": 0.25420413164878364,
+              "ci_high": 0.5563612636258839,
+              "at_risk": 4
+            },
+            {
+              "time": 36.0,
+              "survival": 0.4081440511841363,
+              "ci_low": 0.25420413164878364,
+              "ci_high": 0.5563612636258839,
+              "at_risk": 1
+            }
+          ]
+        },
+        "No": {
+          "n": 1054,
+          "events": 110,
+          "median_survival_years": 40.0,
+          "retention_at_years": {
+            "1": 0.9642062974383302,
+            "3": 0.9444674279131603,
+            "5": 0.9201482084914798,
+            "10": 0.8573690088070036,
+            "15": 0.8276038220614903,
+            "20": 0.7958897965593853
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.9943074003795064,
+              "ci_low": 0.9873731408180715,
+              "ci_high": 0.9974385206775125,
+              "at_risk": 1054
+            },
+            {
+              "time": 1.0,
+              "survival": 0.9642062974383302,
+              "ci_low": 0.9509345374222251,
+              "ci_high": 0.9739373514730267,
+              "at_risk": 1024
+            },
+            {
+              "time": 2.0,
+              "survival": 0.9514634829347394,
+              "ci_low": 0.936263997359579,
+              "ci_high": 0.9631097346847728,
+              "at_risk": 908
+            },
+            {
+              "time": 3.0,
+              "survival": 0.9444674279131603,
+              "ci_low": 0.9282239457934767,
+              "ci_high": 0.9571199208153149,
+              "at_risk": 816
+            },
+            {
+              "time": 4.0,
+              "survival": 0.9301966288650216,
+              "ci_low": 0.9118224941290713,
+              "ci_high": 0.9448581174689432,
+              "at_risk": 728
+            },
+            {
+              "time": 5.0,
+              "survival": 0.9201482084914798,
+              "ci_low": 0.900296981985781,
+              "ci_high": 0.9361875794151348,
+              "at_risk": 648
+            },
+            {
+              "time": 6.0,
+              "survival": 0.9129171813127654,
+              "ci_low": 0.89177039769357,
+              "ci_high": 0.9300947699884328,
+              "at_risk": 509
+            },
+            {
+              "time": 7.0,
+              "survival": 0.9069242895317188,
+              "ci_low": 0.8846566813991412,
+              "ci_high": 0.9250759199806684,
+              "at_risk": 457
+            },
+            {
+              "time": 8.0,
+              "survival": 0.8999119883239995,
+              "ci_low": 0.8761741215820378,
+              "ci_high": 0.9193098338328717,
+              "at_risk": 388
+            },
+            {
+              "time": 9.0,
+              "survival": 0.8836485186554939,
+              "ci_low": 0.8563785184932103,
+              "ci_high": 0.9060264487727879,
+              "at_risk": 332
+            },
+            {
+              "time": 10.0,
+              "survival": 0.8573690088070036,
+              "ci_low": 0.824426392066339,
+              "ci_high": 0.8845665637648124,
+              "at_risk": 269
+            },
+            {
+              "time": 11.0,
+              "survival": 0.8526321634544786,
+              "ci_low": 0.8183114337180898,
+              "ci_high": 0.8809448677266449,
+              "at_risk": 181
+            },
+            {
+              "time": 12.0,
+              "survival": 0.8526321634544786,
+              "ci_low": 0.8183114337180898,
+              "ci_high": 0.8809448677266449,
+              "at_risk": 157
+            },
+            {
+              "time": 13.0,
+              "survival": 0.8409522708044174,
+              "ci_low": 0.8026807635838946,
+              "ci_high": 0.872395033442561,
+              "at_risk": 146
+            },
+            {
+              "time": 14.0,
+              "survival": 0.8276038220614903,
+              "ci_low": 0.7847735410795396,
+              "ci_high": 0.8626617834664178,
+              "at_risk": 126
+            },
+            {
+              "time": 15.0,
+              "survival": 0.8276038220614903,
+              "ci_low": 0.7847735410795396,
+              "ci_high": 0.8626617834664178,
+              "at_risk": 108
+            },
+            {
+              "time": 16.0,
+              "survival": 0.8276038220614903,
+              "ci_low": 0.7847735410795396,
+              "ci_high": 0.8626617834664178,
+              "at_risk": 95
+            },
+            {
+              "time": 17.0,
+              "survival": 0.8183049027124852,
+              "ci_low": 0.7713332592360458,
+              "ci_high": 0.8565306619536918,
+              "at_risk": 89
+            },
+            {
+              "time": 18.0,
+              "survival": 0.8083255746306258,
+              "ci_low": 0.7570646666798068,
+              "ci_high": 0.8498483821584392,
+              "at_risk": 82
+            },
+            {
+              "time": 19.0,
+              "survival": 0.8083255746306258,
+              "ci_low": 0.7570646666798068,
+              "ci_high": 0.8498483821584392,
+              "at_risk": 72
+            },
+            {
+              "time": 20.0,
+              "survival": 0.7958897965593853,
+              "ci_low": 0.7385327251987458,
+              "ci_high": 0.8420154420681578,
+              "at_risk": 65
+            },
+            {
+              "time": 21.0,
+              "survival": 0.7958897965593853,
+              "ci_low": 0.7385327251987458,
+              "ci_high": 0.8420154420681578,
+              "at_risk": 44
+            },
+            {
+              "time": 22.0,
+              "survival": 0.7731500880862603,
+              "ci_low": 0.6979939349314466,
+              "ci_high": 0.8318483061886857,
+              "at_risk": 35
+            },
+            {
+              "time": 23.0,
+              "survival": 0.740935501082666,
+              "ci_low": 0.6393919012890775,
+              "ci_high": 0.8178936572699774,
+              "at_risk": 24
+            },
+            {
+              "time": 24.0,
+              "survival": 0.740935501082666,
+              "ci_low": 0.6393919012890775,
+              "ci_high": 0.8178936572699774,
+              "at_risk": 22
+            },
+            {
+              "time": 25.0,
+              "survival": 0.740935501082666,
+              "ci_low": 0.6393919012890775,
+              "ci_high": 0.8178936572699774,
+              "at_risk": 17
+            },
+            {
+              "time": 26.0,
+              "survival": 0.740935501082666,
+              "ci_low": 0.6393919012890775,
+              "ci_high": 0.8178936572699774,
+              "at_risk": 14
+            },
+            {
+              "time": 27.0,
+              "survival": 0.740935501082666,
+              "ci_low": 0.6393919012890775,
+              "ci_high": 0.8178936572699774,
+              "at_risk": 11
+            },
+            {
+              "time": 29.0,
+              "survival": 0.740935501082666,
+              "ci_low": 0.6393919012890775,
+              "ci_high": 0.8178936572699774,
+              "at_risk": 10
+            },
+            {
+              "time": 31.0,
+              "survival": 0.740935501082666,
+              "ci_low": 0.6393919012890775,
+              "ci_high": 0.8178936572699774,
+              "at_risk": 9
+            },
+            {
+              "time": 32.0,
+              "survival": 0.6483185634473329,
+              "ci_low": 0.43067404511969093,
+              "ci_high": 0.8001564502246583,
+              "at_risk": 8
+            },
+            {
+              "time": 33.0,
+              "survival": 0.540265469539444,
+              "ci_low": 0.27298220406634865,
+              "ci_high": 0.7467903411215577,
+              "at_risk": 6
+            },
+            {
+              "time": 34.0,
+              "survival": 0.540265469539444,
+              "ci_low": 0.27298220406634865,
+              "ci_high": 0.7467903411215577,
+              "at_risk": 4
+            },
+            {
+              "time": 36.0,
+              "survival": 0.540265469539444,
+              "ci_low": 0.27298220406634865,
+              "ci_high": 0.7467903411215577,
+              "at_risk": 3
+            },
+            {
+              "time": 37.0,
+              "survival": 0.540265469539444,
+              "ci_low": 0.27298220406634865,
+              "ci_high": 0.7467903411215577,
+              "at_risk": 2
+            },
+            {
+              "time": 40.0,
+              "survival": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "at_risk": 1
+            }
+          ]
+        }
+      }
+    },
+    "by_job_level": {
+      "multivariate_logrank_test": {
+        "test_statistic": 189.28514834424064,
+        "p_value": 7.54924535356008e-40,
+        "dof": 4
+      },
+      "groups": {
+        "1": {
+          "n": 543,
+          "events": 143,
+          "median_survival_years": 10.0,
+          "retention_at_years": {
+            "1": 0.8871543392293745,
+            "3": 0.80706217095173,
+            "5": 0.7172266211031854,
+            "10": 0.48030039492662036,
+            "15": 0.48030039492662036,
+            "20": 0.38424031594129626
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.976058931860037,
+              "ci_low": 0.9591256597749213,
+              "ci_high": 0.9860280671298497,
+              "at_risk": 543
+            },
+            {
+              "time": 1.0,
+              "survival": 0.8871543392293745,
+              "ci_low": 0.8570605280584302,
+              "ci_high": 0.9112417194962222,
+              "at_risk": 516
+            },
+            {
+              "time": 2.0,
+              "survival": 0.8457392717960627,
+              "ci_low": 0.8112632617150841,
+              "ci_high": 0.8744092494406973,
+              "at_risk": 407
+            },
+            {
+              "time": 3.0,
+              "survival": 0.80706217095173,
+              "ci_low": 0.7685157998779766,
+              "ci_high": 0.8398671153806506,
+              "at_risk": 328
+            },
+            {
+              "time": 4.0,
+              "survival": 0.7695243955586261,
+              "ci_low": 0.7268064934053932,
+              "ci_high": 0.8064669605416637,
+              "at_risk": 258
+            },
+            {
+              "time": 5.0,
+              "survival": 0.7172266211031854,
+              "ci_low": 0.6687768441032459,
+              "ci_high": 0.7598901156676109,
+              "at_risk": 206
+            },
+            {
+              "time": 6.0,
+              "survival": 0.6931181632509773,
+              "ci_low": 0.6402854582907755,
+              "ci_high": 0.7398052297602757,
+              "at_risk": 119
+            },
+            {
+              "time": 7.0,
+              "survival": 0.6398013814624406,
+              "ci_low": 0.576876784326947,
+              "ci_high": 0.6958983435754168,
+              "at_risk": 91
+            },
+            {
+              "time": 8.0,
+              "survival": 0.6201151851097503,
+              "ci_low": 0.5529913706456195,
+              "ci_high": 0.6801501150790963,
+              "at_risk": 65
+            },
+            {
+              "time": 9.0,
+              "survival": 0.5796728904286795,
+              "ci_low": 0.5018249394739964,
+              "ci_high": 0.6497020793732677,
+              "at_risk": 46
+            },
+            {
+              "time": 10.0,
+              "survival": 0.48030039492662036,
+              "ci_low": 0.38280062845536555,
+              "ci_high": 0.5711746748380526,
+              "at_risk": 35
+            },
+            {
+              "time": 11.0,
+              "survival": 0.48030039492662036,
+              "ci_low": 0.38280062845536555,
+              "ci_high": 0.5711746748380526,
+              "at_risk": 17
+            },
+            {
+              "time": 12.0,
+              "survival": 0.48030039492662036,
+              "ci_low": 0.38280062845536555,
+              "ci_high": 0.5711746748380526,
+              "at_risk": 10
+            },
+            {
+              "time": 14.0,
+              "survival": 0.48030039492662036,
+              "ci_low": 0.38280062845536555,
+              "ci_high": 0.5711746748380526,
+              "at_risk": 8
+            },
+            {
+              "time": 15.0,
+              "survival": 0.48030039492662036,
+              "ci_low": 0.38280062845536555,
+              "ci_high": 0.5711746748380526,
+              "at_risk": 6
+            },
+            {
+              "time": 17.0,
+              "survival": 0.38424031594129626,
+              "ci_low": 0.20573328383076953,
+              "ci_high": 0.5606828097853184,
+              "at_risk": 5
+            },
+            {
+              "time": 18.0,
+              "survival": 0.38424031594129626,
+              "ci_low": 0.20573328383076953,
+              "ci_high": 0.5606828097853184,
+              "at_risk": 3
+            },
+            {
+              "time": 20.0,
+              "survival": 0.38424031594129626,
+              "ci_low": 0.20573328383076953,
+              "ci_high": 0.5606828097853184,
+              "at_risk": 1
+            }
+          ]
+        },
+        "2": {
+          "n": 534,
+          "events": 52,
+          "median_survival_years": null,
+          "retention_at_years": {
+            "1": 0.982869302048064,
+            "3": 0.9622825668600645,
+            "5": 0.9355223153482752,
+            "10": 0.8429880652054929,
+            "15": 0.7891944465487347,
+            "20": 0.7891944465487347
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.99625468164794,
+              "ci_low": 0.9851084423677017,
+              "ci_high": 0.9990619871385861,
+              "at_risk": 534
+            },
+            {
+              "time": 1.0,
+              "survival": 0.982869302048064,
+              "ci_low": 0.9673346945499225,
+              "ci_high": 0.9910501771270542,
+              "at_risk": 521
+            },
+            {
+              "time": 2.0,
+              "survival": 0.9686835595442779,
+              "ci_low": 0.9493705553962531,
+              "ci_high": 0.9807040732932963,
+              "at_risk": 485
+            },
+            {
+              "time": 3.0,
+              "survival": 0.9622825668600645,
+              "ci_low": 0.941467646852144,
+              "ci_high": 0.9757902781190636,
+              "at_risk": 454
+            },
+            {
+              "time": 4.0,
+              "survival": 0.9483026748475688,
+              "ci_low": 0.9243215603963858,
+              "ci_high": 0.9648288181599939,
+              "at_risk": 413
+            },
+            {
+              "time": 5.0,
+              "survival": 0.9355223153482752,
+              "ci_low": 0.908819207819663,
+              "ci_high": 0.9546001361857617,
+              "at_risk": 371
+            },
+            {
+              "time": 6.0,
+              "survival": 0.9195577707177585,
+              "ci_low": 0.8890092662606182,
+              "ci_high": 0.9419723144915525,
+              "at_risk": 293
+            },
+            {
+              "time": 7.0,
+              "survival": 0.912259693172379,
+              "ci_low": 0.8798956914821248,
+              "ci_high": 0.9362184517453879,
+              "at_risk": 252
+            },
+            {
+              "time": 8.0,
+              "survival": 0.8992274118413449,
+              "ci_low": 0.8632627316885826,
+              "ci_high": 0.9261370065268149,
+              "at_risk": 210
+            },
+            {
+              "time": 9.0,
+              "survival": 0.8834514923353559,
+              "ci_low": 0.8427979446536904,
+              "ci_high": 0.9141269544985844,
+              "at_risk": 171
+            },
+            {
+              "time": 10.0,
+              "survival": 0.8429880652054929,
+              "ci_low": 0.7902568490430006,
+              "ci_high": 0.8834390370023131,
+              "at_risk": 131
+            },
+            {
+              "time": 11.0,
+              "survival": 0.8309453785597001,
+              "ci_low": 0.7723625565075866,
+              "ci_high": 0.8756626233689546,
+              "at_risk": 70
+            },
+            {
+              "time": 12.0,
+              "survival": 0.8309453785597001,
+              "ci_low": 0.7723625565075866,
+              "ci_high": 0.8756626233689546,
+              "at_risk": 56
+            },
+            {
+              "time": 13.0,
+              "survival": 0.8146523319212745,
+              "ci_low": 0.7464454476236352,
+              "ci_high": 0.8661478769107789,
+              "at_risk": 51
+            },
+            {
+              "time": 14.0,
+              "survival": 0.8146523319212745,
+              "ci_low": 0.7464454476236352,
+              "ci_high": 0.8661478769107789,
+              "at_risk": 38
+            },
+            {
+              "time": 15.0,
+              "survival": 0.7891944465487347,
+              "ci_low": 0.7013037007139535,
+              "ci_high": 0.8538825585094992,
+              "at_risk": 32
+            },
+            {
+              "time": 16.0,
+              "survival": 0.7891944465487347,
+              "ci_low": 0.7013037007139535,
+              "ci_high": 0.8538825585094992,
+              "at_risk": 18
+            },
+            {
+              "time": 17.0,
+              "survival": 0.7891944465487347,
+              "ci_low": 0.7013037007139535,
+              "ci_high": 0.8538825585094992,
+              "at_risk": 13
+            },
+            {
+              "time": 18.0,
+              "survival": 0.7891944465487347,
+              "ci_low": 0.7013037007139535,
+              "ci_high": 0.8538825585094992,
+              "at_risk": 11
+            },
+            {
+              "time": 19.0,
+              "survival": 0.7891944465487347,
+              "ci_low": 0.7013037007139535,
+              "ci_high": 0.8538825585094992,
+              "at_risk": 9
+            },
+            {
+              "time": 20.0,
+              "survival": 0.7891944465487347,
+              "ci_low": 0.7013037007139535,
+              "ci_high": 0.8538825585094992,
+              "at_risk": 7
+            }
+          ]
+        },
+        "3": {
+          "n": 218,
+          "events": 32,
+          "median_survival_years": 33.0,
+          "retention_at_years": {
+            "1": 0.9768935353104339,
+            "3": 0.9618309622136321,
+            "5": 0.951013572436544,
+            "10": 0.841837806645469,
+            "15": 0.7728043889466453,
+            "20": 0.6944555568875386
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.9954128440366976,
+              "ci_low": 0.9678873983348193,
+              "ci_high": 0.9993525614073325,
+              "at_risk": 218
+            },
+            {
+              "time": 1.0,
+              "survival": 0.9768935353104339,
+              "ci_low": 0.9453805805376432,
+              "ci_high": 0.9903171722705886,
+              "at_risk": 215
+            },
+            {
+              "time": 2.0,
+              "survival": 0.972009067633882,
+              "ci_low": 0.9387437115559663,
+              "ci_high": 0.9873303512281503,
+              "at_risk": 200
+            },
+            {
+              "time": 3.0,
+              "survival": 0.9618309622136321,
+              "ci_low": 0.9250631529892996,
+              "ci_high": 0.9807445481662158,
+              "at_risk": 191
+            },
+            {
+              "time": 4.0,
+              "survival": 0.9565750553162893,
+              "ci_low": 0.9181124368882807,
+              "ci_high": 0.9771939410943514,
+              "at_risk": 183
+            },
+            {
+              "time": 5.0,
+              "survival": 0.951013572436544,
+              "ci_low": 0.9107093279771289,
+              "ci_high": 0.9733883470374171,
+              "at_risk": 172
+            },
+            {
+              "time": 6.0,
+              "survival": 0.951013572436544,
+              "ci_low": 0.9107093279771289,
+              "ci_high": 0.9733883470374171,
+              "at_risk": 157
+            },
+            {
+              "time": 7.0,
+              "survival": 0.9385002359571156,
+              "ci_low": 0.8937624286345615,
+              "ci_high": 0.9647659839970365,
+              "at_risk": 152
+            },
+            {
+              "time": 8.0,
+              "survival": 0.9116859435011987,
+              "ci_low": 0.8588858573936917,
+              "ci_high": 0.945351935262742,
+              "at_risk": 140
+            },
+            {
+              "time": 9.0,
+              "survival": 0.8967402722962607,
+              "ci_low": 0.8397138236754368,
+              "ci_high": 0.9342636639111048,
+              "at_risk": 122
+            },
+            {
+              "time": 10.0,
+              "survival": 0.841837806645469,
+              "ci_low": 0.7697157090214563,
+              "ci_high": 0.8929260025296135,
+              "at_risk": 98
+            },
+            {
+              "time": 11.0,
+              "survival": 0.8286840909166338,
+              "ci_low": 0.7518129753843349,
+              "ci_high": 0.8835677336168928,
+              "at_risk": 64
+            },
+            {
+              "time": 12.0,
+              "survival": 0.8286840909166338,
+              "ci_low": 0.7518129753843349,
+              "ci_high": 0.8835677336168928,
+              "at_risk": 54
+            },
+            {
+              "time": 13.0,
+              "survival": 0.8124353832516017,
+              "ci_low": 0.7286493954064108,
+              "ci_high": 0.8725817637663582,
+              "at_risk": 51
+            },
+            {
+              "time": 14.0,
+              "survival": 0.7728043889466453,
+              "ci_low": 0.6720248237259161,
+              "ci_high": 0.8460961880244818,
+              "at_risk": 41
+            },
+            {
+              "time": 15.0,
+              "survival": 0.7728043889466453,
+              "ci_low": 0.6720248237259161,
+              "ci_high": 0.8460961880244818,
+              "at_risk": 35
+            },
+            {
+              "time": 16.0,
+              "survival": 0.7478752151096568,
+              "ci_low": 0.6359494295226997,
+              "ci_high": 0.8298865890721892,
+              "at_risk": 31
+            },
+            {
+              "time": 17.0,
+              "survival": 0.7478752151096568,
+              "ci_low": 0.6359494295226997,
+              "ci_high": 0.8298865890721892,
+              "at_risk": 26
+            },
+            {
+              "time": 18.0,
+              "survival": 0.7478752151096568,
+              "ci_low": 0.6359494295226997,
+              "ci_high": 0.8298865890721892,
+              "at_risk": 23
+            },
+            {
+              "time": 19.0,
+              "survival": 0.7478752151096568,
+              "ci_low": 0.6359494295226997,
+              "ci_high": 0.8298865890721892,
+              "at_risk": 17
+            },
+            {
+              "time": 20.0,
+              "survival": 0.6944555568875386,
+              "ci_low": 0.5373865202082727,
+              "ci_high": 0.8072822567335493,
+              "at_risk": 14
+            },
+            {
+              "time": 21.0,
+              "survival": 0.6944555568875386,
+              "ci_low": 0.5373865202082727,
+              "ci_high": 0.8072822567335493,
+              "at_risk": 12
+            },
+            {
+              "time": 22.0,
+              "survival": 0.6944555568875386,
+              "ci_low": 0.5373865202082727,
+              "ci_high": 0.8072822567335493,
+              "at_risk": 9
+            },
+            {
+              "time": 23.0,
+              "survival": 0.6944555568875386,
+              "ci_low": 0.5373865202082727,
+              "ci_high": 0.8072822567335493,
+              "at_risk": 6
+            },
+            {
+              "time": 24.0,
+              "survival": 0.6944555568875386,
+              "ci_low": 0.5373865202082727,
+              "ci_high": 0.8072822567335493,
+              "at_risk": 5
+            },
+            {
+              "time": 26.0,
+              "survival": 0.6944555568875386,
+              "ci_low": 0.5373865202082727,
+              "ci_high": 0.8072822567335493,
+              "at_risk": 3
+            },
+            {
+              "time": 33.0,
+              "survival": 0.3472277784437693,
+              "ci_low": 0.018843111208658746,
+              "ci_high": 0.7544839456500496,
+              "at_risk": 2
+            },
+            {
+              "time": 40.0,
+              "survival": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "at_risk": 1
+            }
+          ]
+        },
+        "4": {
+          "n": 106,
+          "events": 5,
+          "median_survival_years": null,
+          "retention_at_years": {
+            "1": 0.990566037735849,
+            "3": 0.990566037735849,
+            "5": 0.990566037735849,
+            "10": 0.990566037735849,
+            "15": 0.990566037735849,
+            "20": 0.9460289600702063
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "at_risk": 106
+            },
+            {
+              "time": 1.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 106
+            },
+            {
+              "time": 2.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 101
+            },
+            {
+              "time": 3.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 97
+            },
+            {
+              "time": 4.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 91
+            },
+            {
+              "time": 5.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 88
+            },
+            {
+              "time": 6.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 77
+            },
+            {
+              "time": 7.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 76
+            },
+            {
+              "time": 8.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 69
+            },
+            {
+              "time": 9.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 68
+            },
+            {
+              "time": 10.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 62
+            },
+            {
+              "time": 12.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 57
+            },
+            {
+              "time": 13.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 53
+            },
+            {
+              "time": 14.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 52
+            },
+            {
+              "time": 15.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 49
+            },
+            {
+              "time": 16.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 48
+            },
+            {
+              "time": 17.0,
+              "survival": 0.990566037735849,
+              "ci_low": 0.9349233106991514,
+              "ci_high": 0.9986656917856572,
+              "at_risk": 47
+            },
+            {
+              "time": 18.0,
+              "survival": 0.9685534591194968,
+              "ci_low": 0.8670595400711361,
+              "ci_high": 0.9928687199146135,
+              "at_risk": 45
+            },
+            {
+              "time": 19.0,
+              "survival": 0.9460289600702063,
+              "ci_low": 0.8321860347844793,
+              "ci_high": 0.9833825396873858,
+              "at_risk": 43
+            },
+            {
+              "time": 20.0,
+              "survival": 0.9460289600702063,
+              "ci_low": 0.8321860347844793,
+              "ci_high": 0.9833825396873858,
+              "at_risk": 38
+            },
+            {
+              "time": 21.0,
+              "survival": 0.9081878016673983,
+              "ci_low": 0.7531112276306396,
+              "ci_high": 0.9678198423789388,
+              "at_risk": 25
+            },
+            {
+              "time": 22.0,
+              "survival": 0.9081878016673983,
+              "ci_low": 0.7531112276306396,
+              "ci_high": 0.9678198423789388,
+              "at_risk": 20
+            },
+            {
+              "time": 23.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 15
+            },
+            {
+              "time": 25.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 14
+            },
+            {
+              "time": 26.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 11
+            },
+            {
+              "time": 27.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 8
+            },
+            {
+              "time": 30.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 7
+            },
+            {
+              "time": 31.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 6
+            },
+            {
+              "time": 32.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 5
+            },
+            {
+              "time": 33.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 4
+            },
+            {
+              "time": 34.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 2
+            },
+            {
+              "time": 37.0,
+              "survival": 0.847641948222905,
+              "ci_low": 0.6287649445688842,
+              "ci_high": 0.9428140157921114,
+              "at_risk": 1
+            }
+          ]
+        },
+        "5": {
+          "n": 69,
+          "events": 5,
+          "median_survival_years": null,
+          "retention_at_years": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.9811320754716981,
+            "10": 0.9811320754716981,
+            "15": 0.9811320754716981,
+            "20": 0.9811320754716981
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "at_risk": 69
+            },
+            {
+              "time": 1.0,
+              "survival": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "at_risk": 68
+            },
+            {
+              "time": 2.0,
+              "survival": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "at_risk": 62
+            },
+            {
+              "time": 3.0,
+              "survival": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "at_risk": 58
+            },
+            {
+              "time": 4.0,
+              "survival": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "at_risk": 55
+            },
+            {
+              "time": 5.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 53
+            },
+            {
+              "time": 6.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 48
+            },
+            {
+              "time": 7.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 47
+            },
+            {
+              "time": 8.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 44
+            },
+            {
+              "time": 9.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 41
+            },
+            {
+              "time": 10.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 40
+            },
+            {
+              "time": 11.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 38
+            },
+            {
+              "time": 14.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 37
+            },
+            {
+              "time": 16.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 36
+            },
+            {
+              "time": 18.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 35
+            },
+            {
+              "time": 19.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 34
+            },
+            {
+              "time": 20.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 33
+            },
+            {
+              "time": 21.0,
+              "survival": 0.9811320754716981,
+              "ci_low": 0.8735162880201807,
+              "ci_high": 0.9973204805428737,
+              "at_risk": 29
+            },
+            {
+              "time": 22.0,
+              "survival": 0.938474159146842,
+              "ci_low": 0.7538623128974304,
+              "ci_high": 0.9858302180456744,
+              "at_risk": 23
+            },
+            {
+              "time": 24.0,
+              "survival": 0.8798195242001644,
+              "ci_low": 0.6439667771076555,
+              "ci_high": 0.963435632336549,
+              "at_risk": 16
+            },
+            {
+              "time": 25.0,
+              "survival": 0.8798195242001644,
+              "ci_low": 0.6439667771076555,
+              "ci_high": 0.963435632336549,
+              "at_risk": 12
+            },
+            {
+              "time": 27.0,
+              "survival": 0.8798195242001644,
+              "ci_low": 0.6439667771076555,
+              "ci_high": 0.963435632336549,
+              "at_risk": 11
+            },
+            {
+              "time": 29.0,
+              "survival": 0.8798195242001644,
+              "ci_low": 0.6439667771076555,
+              "ci_high": 0.963435632336549,
+              "at_risk": 10
+            },
+            {
+              "time": 31.0,
+              "survival": 0.769842083675144,
+              "ci_low": 0.43067066823222105,
+              "ci_high": 0.9219928798935565,
+              "at_risk": 8
+            },
+            {
+              "time": 32.0,
+              "survival": 0.6415350697292865,
+              "ci_low": 0.27748615661357484,
+              "ci_high": 0.857530162079097,
+              "at_risk": 6
+            },
+            {
+              "time": 33.0,
+              "survival": 0.6415350697292865,
+              "ci_low": 0.27748615661357484,
+              "ci_high": 0.857530162079097,
+              "at_risk": 4
+            },
+            {
+              "time": 36.0,
+              "survival": 0.6415350697292865,
+              "ci_low": 0.27748615661357484,
+              "ci_high": 0.857530162079097,
+              "at_risk": 2
+            }
+          ]
+        }
+      }
+    },
+    "by_stock_option_level": {
+      "multivariate_logrank_test": {
+        "test_statistic": 65.37139292534555,
+        "p_value": 4.177473295733832e-14,
+        "dof": 3
+      },
+      "groups": {
+        "0": {
+          "n": 631,
+          "events": 154,
+          "median_survival_years": 24.0,
+          "retention_at_years": {
+            "1": 0.9144663061848787,
+            "3": 0.8613821281290228,
+            "5": 0.8007771130850417,
+            "10": 0.6747345755559291,
+            "15": 0.6226368042669841,
+            "20": 0.5965548703984027
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.9778129952456425,
+              "ci_low": 0.9628243037555687,
+              "ci_high": 0.9867997721802568,
+              "at_risk": 631
+            },
+            {
+              "time": 1.0,
+              "survival": 0.9144663061848787,
+              "ci_low": 0.8895338542773745,
+              "ci_high": 0.9339807250175083,
+              "at_risk": 602
+            },
+            {
+              "time": 2.0,
+              "survival": 0.8844548637039078,
+              "ci_low": 0.8561636328679512,
+              "ci_high": 0.9074837407903763,
+              "at_risk": 518
+            },
+            {
+              "time": 3.0,
+              "survival": 0.8613821281290228,
+              "ci_low": 0.8306775844695824,
+              "ci_high": 0.8869008166751684,
+              "at_risk": 460
+            },
+            {
+              "time": 4.0,
+              "survival": 0.8357965203628136,
+              "ci_low": 0.8024473330074827,
+              "ci_high": 0.8639981961832983,
+              "at_risk": 404
+            },
+            {
+              "time": 5.0,
+              "survival": 0.8007771130850417,
+              "ci_low": 0.7640316694508325,
+              "ci_high": 0.8324372964847003,
+              "at_risk": 358
+            },
+            {
+              "time": 6.0,
+              "survival": 0.7831776160941618,
+              "ci_low": 0.744367931685932,
+              "ci_high": 0.8168323522388358,
+              "at_risk": 273
+            },
+            {
+              "time": 7.0,
+              "survival": 0.7667243048316789,
+              "ci_low": 0.7258714224864669,
+              "ci_high": 0.802333198588219,
+              "at_risk": 238
+            },
+            {
+              "time": 8.0,
+              "survival": 0.7407964297890616,
+              "ci_low": 0.6966239345405606,
+              "ci_high": 0.7795761589956272,
+              "at_risk": 207
+            },
+            {
+              "time": 9.0,
+              "survival": 0.719386128350071,
+              "ci_low": 0.6723086985811125,
+              "ci_high": 0.7609303086480912,
+              "at_risk": 173
+            },
+            {
+              "time": 10.0,
+              "survival": 0.6747345755559291,
+              "ci_low": 0.6216428442881465,
+              "ci_high": 0.7220864371513286,
+              "at_risk": 145
+            },
+            {
+              "time": 11.0,
+              "survival": 0.6679872298003694,
+              "ci_low": 0.6136491217379502,
+              "ci_high": 0.7164963805193523,
+              "at_risk": 100
+            },
+            {
+              "time": 12.0,
+              "survival": 0.6679872298003694,
+              "ci_low": 0.6136491217379502,
+              "ci_high": 0.7164963805193523,
+              "at_risk": 85
+            },
+            {
+              "time": 13.0,
+              "survival": 0.6512875490553603,
+              "ci_low": 0.5931215076175713,
+              "ci_high": 0.7032752945848262,
+              "at_risk": 80
+            },
+            {
+              "time": 14.0,
+              "survival": 0.6326793333680643,
+              "ci_low": 0.5702153391227722,
+              "ci_high": 0.6886117209187692,
+              "at_risk": 70
+            },
+            {
+              "time": 15.0,
+              "survival": 0.6226368042669841,
+              "ci_low": 0.5578686322568345,
+              "ci_high": 0.6807065490450278,
+              "at_risk": 63
+            },
+            {
+              "time": 16.0,
+              "survival": 0.6226368042669841,
+              "ci_low": 0.5578686322568345,
+              "ci_high": 0.6807065490450278,
+              "at_risk": 56
+            },
+            {
+              "time": 17.0,
+              "survival": 0.6104282394774353,
+              "ci_low": 0.5422610867221985,
+              "ci_high": 0.6716000144608034,
+              "at_risk": 51
+            },
+            {
+              "time": 18.0,
+              "survival": 0.6104282394774353,
+              "ci_low": 0.5422610867221985,
+              "ci_high": 0.6716000144608034,
+              "at_risk": 47
+            },
+            {
+              "time": 19.0,
+              "survival": 0.5965548703984027,
+              "ci_low": 0.5242572295769783,
+              "ci_high": 0.6615035791800628,
+              "at_risk": 44
+            },
+            {
+              "time": 20.0,
+              "survival": 0.5965548703984027,
+              "ci_low": 0.5242572295769783,
+              "ci_high": 0.6615035791800628,
+              "at_risk": 39
+            },
+            {
+              "time": 21.0,
+              "survival": 0.5736104523061564,
+              "ci_low": 0.4900752983480075,
+              "ci_high": 0.6484650400373928,
+              "at_risk": 26
+            },
+            {
+              "time": 22.0,
+              "survival": 0.5417432049558144,
+              "ci_low": 0.44052619955363403,
+              "ci_high": 0.6323452197083849,
+              "at_risk": 18
+            },
+            {
+              "time": 23.0,
+              "survival": 0.5000706507284441,
+              "ci_low": 0.3767350062551943,
+              "ci_high": 0.6114272628338245,
+              "at_risk": 13
+            },
+            {
+              "time": 24.0,
+              "survival": 0.4583980965010738,
+              "ci_low": 0.3215075213147982,
+              "ci_high": 0.584975991010748,
+              "at_risk": 12
+            },
+            {
+              "time": 25.0,
+              "survival": 0.4583980965010738,
+              "ci_low": 0.3215075213147982,
+              "ci_high": 0.584975991010748,
+              "at_risk": 10
+            },
+            {
+              "time": 26.0,
+              "survival": 0.4583980965010738,
+              "ci_low": 0.3215075213147982,
+              "ci_high": 0.584975991010748,
+              "at_risk": 9
+            },
+            {
+              "time": 29.0,
+              "survival": 0.4583980965010738,
+              "ci_low": 0.3215075213147982,
+              "ci_high": 0.584975991010748,
+              "at_risk": 7
+            },
+            {
+              "time": 31.0,
+              "survival": 0.3819984137508948,
+              "ci_low": 0.21108492498789427,
+              "ci_high": 0.5513581328678586,
+              "at_risk": 6
+            },
+            {
+              "time": 32.0,
+              "survival": 0.3819984137508948,
+              "ci_low": 0.21108492498789427,
+              "ci_high": 0.5513581328678586,
+              "at_risk": 5
+            },
+            {
+              "time": 33.0,
+              "survival": 0.3819984137508948,
+              "ci_low": 0.21108492498789427,
+              "ci_high": 0.5513581328678586,
+              "at_risk": 4
+            },
+            {
+              "time": 34.0,
+              "survival": 0.3819984137508948,
+              "ci_low": 0.21108492498789427,
+              "ci_high": 0.5513581328678586,
+              "at_risk": 3
+            },
+            {
+              "time": 36.0,
+              "survival": 0.3819984137508948,
+              "ci_low": 0.21108492498789427,
+              "ci_high": 0.5513581328678586,
+              "at_risk": 2
+            },
+            {
+              "time": 37.0,
+              "survival": 0.3819984137508948,
+              "ci_low": 0.21108492498789427,
+              "ci_high": 0.5513581328678586,
+              "at_risk": 1
+            }
+          ]
+        },
+        "1": {
+          "n": 596,
+          "events": 56,
+          "median_survival_years": 40.0,
+          "retention_at_years": {
+            "1": 0.9746331475372548,
+            "3": 0.9513192584134148,
+            "5": 0.9304335217200156,
+            "10": 0.8683930771312733,
+            "15": 0.860775593998543,
+            "20": 0.8294949753976872
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.9983221476510068,
+              "ci_low": 0.9881495758357992,
+              "ci_high": 0.9997634813842491,
+              "at_risk": 596
+            },
+            {
+              "time": 1.0,
+              "survival": 0.9746331475372548,
+              "ci_low": 0.9582747249825694,
+              "ci_high": 0.9846295160451239,
+              "at_risk": 590
+            },
+            {
+              "time": 2.0,
+              "survival": 0.9635156591623049,
+              "ci_low": 0.9445606746112174,
+              "ci_high": 0.97607171490509,
+              "at_risk": 526
+            },
+            {
+              "time": 3.0,
+              "survival": 0.9513192584134148,
+              "ci_low": 0.9297085431358847,
+              "ci_high": 0.9664056839984629,
+              "at_risk": 474
+            },
+            {
+              "time": 4.0,
+              "survival": 0.9378571934358666,
+              "ci_low": 0.9134688787694638,
+              "ci_high": 0.9555388776800111,
+              "at_risk": 424
+            },
+            {
+              "time": 5.0,
+              "survival": 0.9304335217200156,
+              "ci_low": 0.904517626906543,
+              "ci_high": 0.9495114677481595,
+              "at_risk": 379
+            },
+            {
+              "time": 6.0,
+              "survival": 0.9273320766476161,
+              "ci_low": 0.9006016048630112,
+              "ci_high": 0.9470851538267676,
+              "at_risk": 300
+            },
+            {
+              "time": 7.0,
+              "survival": 0.9104714934358411,
+              "ci_low": 0.879461140592334,
+              "ci_high": 0.9338041876317591,
+              "at_risk": 275
+            },
+            {
+              "time": 8.0,
+              "survival": 0.9065638904597219,
+              "ci_low": 0.874500922174773,
+              "ci_high": 0.9307595708038644,
+              "at_risk": 233
+            },
+            {
+              "time": 9.0,
+              "survival": 0.9020082930202259,
+              "ci_low": 0.8685286116397802,
+              "ci_high": 0.9273189655766825,
+              "at_risk": 199
+            },
+            {
+              "time": 10.0,
+              "survival": 0.8683930771312733,
+              "ci_low": 0.8243638575877484,
+              "ci_high": 0.9020405472127359,
+              "at_risk": 161
+            },
+            {
+              "time": 11.0,
+              "survival": 0.860775593998543,
+              "ci_low": 0.8139445222790485,
+              "ci_high": 0.8965676747241751,
+              "at_risk": 114
+            },
+            {
+              "time": 12.0,
+              "survival": 0.860775593998543,
+              "ci_low": 0.8139445222790485,
+              "ci_high": 0.8965676747241751,
+              "at_risk": 102
+            },
+            {
+              "time": 13.0,
+              "survival": 0.860775593998543,
+              "ci_low": 0.8139445222790485,
+              "ci_high": 0.8965676747241751,
+              "at_risk": 96
+            },
+            {
+              "time": 14.0,
+              "survival": 0.860775593998543,
+              "ci_low": 0.8139445222790485,
+              "ci_high": 0.8965676747241751,
+              "at_risk": 86
+            },
+            {
+              "time": 15.0,
+              "survival": 0.860775593998543,
+              "ci_low": 0.8139445222790485,
+              "ci_high": 0.8965676747241751,
+              "at_risk": 79
+            },
+            {
+              "time": 16.0,
+              "survival": 0.8479281970731916,
+              "ci_low": 0.7933049988441587,
+              "ci_high": 0.8891222951015287,
+              "at_risk": 67
+            },
+            {
+              "time": 17.0,
+              "survival": 0.8479281970731916,
+              "ci_low": 0.7933049988441587,
+              "ci_high": 0.8891222951015287,
+              "at_risk": 62
+            },
+            {
+              "time": 18.0,
+              "survival": 0.8479281970731916,
+              "ci_low": 0.7933049988441587,
+              "ci_high": 0.8891222951015287,
+              "at_risk": 58
+            },
+            {
+              "time": 19.0,
+              "survival": 0.8479281970731916,
+              "ci_low": 0.7933049988441587,
+              "ci_high": 0.8891222951015287,
+              "at_risk": 51
+            },
+            {
+              "time": 20.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 46
+            },
+            {
+              "time": 21.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 34
+            },
+            {
+              "time": 22.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 30
+            },
+            {
+              "time": 23.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 21
+            },
+            {
+              "time": 24.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 20
+            },
+            {
+              "time": 25.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 17
+            },
+            {
+              "time": 26.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 16
+            },
+            {
+              "time": 27.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 14
+            },
+            {
+              "time": 29.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 12
+            },
+            {
+              "time": 30.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 11
+            },
+            {
+              "time": 31.0,
+              "survival": 0.8294949753976872,
+              "ci_low": 0.7613049589255607,
+              "ci_high": 0.8797321518789851,
+              "at_risk": 10
+            },
+            {
+              "time": 32.0,
+              "survival": 0.7258081034729764,
+              "ci_low": 0.4737263838665085,
+              "ci_high": 0.8715681351580619,
+              "at_risk": 8
+            },
+            {
+              "time": 33.0,
+              "survival": 0.6048400862274803,
+              "ci_low": 0.29283697271921827,
+              "ci_high": 0.813964103696387,
+              "at_risk": 6
+            },
+            {
+              "time": 36.0,
+              "survival": 0.6048400862274803,
+              "ci_low": 0.29283697271921827,
+              "ci_high": 0.813964103696387,
+              "at_risk": 2
+            },
+            {
+              "time": 40.0,
+              "survival": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "at_risk": 1
+            }
+          ]
+        },
+        "2": {
+          "n": 158,
+          "events": 12,
+          "median_survival_years": null,
+          "retention_at_years": {
+            "1": 0.974058960692871,
+            "3": 0.967101396687922,
+            "5": 0.9580630658777547,
+            "10": 0.8651084655737493,
+            "15": 0.8651084655737493,
+            "20": 0.8651084655737493
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 0.9936708860759489,
+              "ci_low": 0.9559269615375993,
+              "ci_high": 0.9991060283797337,
+              "at_risk": 158
+            },
+            {
+              "time": 1.0,
+              "survival": 0.974058960692871,
+              "ci_low": 0.9323530445796915,
+              "ci_high": 0.9901857906351724,
+              "at_risk": 152
+            },
+            {
+              "time": 2.0,
+              "survival": 0.967101396687922,
+              "ci_low": 0.9227238239476205,
+              "ci_high": 0.986182425063036,
+              "at_risk": 140
+            },
+            {
+              "time": 3.0,
+              "survival": 0.967101396687922,
+              "ci_low": 0.9227238239476205,
+              "ci_high": 0.986182425063036,
+              "at_risk": 129
+            },
+            {
+              "time": 4.0,
+              "survival": 0.967101396687922,
+              "ci_low": 0.9227238239476205,
+              "ci_high": 0.986182425063036,
+              "at_risk": 118
+            },
+            {
+              "time": 5.0,
+              "survival": 0.9580630658777547,
+              "ci_low": 0.9083174608779631,
+              "ci_high": 0.9810942329691142,
+              "at_risk": 107
+            },
+            {
+              "time": 6.0,
+              "survival": 0.9360386275817146,
+              "ci_low": 0.8735150582683198,
+              "ci_high": 0.9682082683993817,
+              "at_risk": 87
+            },
+            {
+              "time": 7.0,
+              "survival": 0.9233894569387179,
+              "ci_low": 0.8542332808390727,
+              "ci_high": 0.9604801905943146,
+              "at_risk": 74
+            },
+            {
+              "time": 8.0,
+              "survival": 0.9233894569387179,
+              "ci_low": 0.8542332808390727,
+              "ci_high": 0.9604801905943146,
+              "at_risk": 61
+            },
+            {
+              "time": 9.0,
+              "survival": 0.8878744778256901,
+              "ci_low": 0.7969771784341924,
+              "ci_high": 0.9395784382855658,
+              "at_risk": 52
+            },
+            {
+              "time": 10.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 39
+            },
+            {
+              "time": 11.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 18
+            },
+            {
+              "time": 12.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 16
+            },
+            {
+              "time": 13.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 14
+            },
+            {
+              "time": 14.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 11
+            },
+            {
+              "time": 15.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 9
+            },
+            {
+              "time": 16.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 8
+            },
+            {
+              "time": 18.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 7
+            },
+            {
+              "time": 19.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 6
+            },
+            {
+              "time": 20.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 5
+            },
+            {
+              "time": 21.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 4
+            },
+            {
+              "time": 22.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 3
+            },
+            {
+              "time": 25.0,
+              "survival": 0.8651084655737493,
+              "ci_low": 0.7605257190925252,
+              "ci_high": 0.9261681574368757,
+              "at_risk": 2
+            }
+          ]
+        },
+        "3": {
+          "n": 85,
+          "events": 15,
+          "median_survival_years": null,
+          "retention_at_years": {
+            "1": 0.9634146341463412,
+            "3": 0.8943159897471132,
+            "5": 0.8395913398108968,
+            "10": 0.7314958057611692,
+            "15": 0.7314958057611692,
+            "20": 0.5851966446089354
+          },
+          "curve": [
+            {
+              "time": 0.0,
+              "survival": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "at_risk": 85
+            },
+            {
+              "time": 1.0,
+              "survival": 0.9634146341463412,
+              "ci_low": 0.8908581108258722,
+              "ci_high": 0.9880519162968251,
+              "at_risk": 82
+            },
+            {
+              "time": 2.0,
+              "survival": 0.9227069735486088,
+              "ci_low": 0.8357272544435284,
+              "ci_high": 0.9645819151597416,
+              "at_risk": 71
+            },
+            {
+              "time": 3.0,
+              "survival": 0.8943159897471132,
+              "ci_low": 0.7993054957097498,
+              "ci_high": 0.9458289651095957,
+              "at_risk": 65
+            },
+            {
+              "time": 4.0,
+              "survival": 0.8777545825295741,
+              "ci_low": 0.7772176803047641,
+              "ci_high": 0.9347694666541742,
+              "at_risk": 54
+            },
+            {
+              "time": 5.0,
+              "survival": 0.8395913398108968,
+              "ci_low": 0.7260760180504031,
+              "ci_high": 0.9089199972522451,
+              "at_risk": 46
+            },
+            {
+              "time": 6.0,
+              "survival": 0.8395913398108968,
+              "ci_low": 0.7260760180504031,
+              "ci_high": 0.9089199972522451,
+              "at_risk": 34
+            },
+            {
+              "time": 7.0,
+              "survival": 0.8395913398108968,
+              "ci_low": 0.7260760180504031,
+              "ci_high": 0.9089199972522451,
+              "at_risk": 31
+            },
+            {
+              "time": 8.0,
+              "survival": 0.8084953642623451,
+              "ci_low": 0.6770010080707923,
+              "ci_high": 0.8906103144564744,
+              "at_risk": 27
+            },
+            {
+              "time": 9.0,
+              "survival": 0.8084953642623451,
+              "ci_low": 0.6770010080707923,
+              "ci_high": 0.8906103144564744,
+              "at_risk": 24
+            },
+            {
+              "time": 10.0,
+              "survival": 0.7314958057611692,
+              "ci_low": 0.5637327980555652,
+              "ci_high": 0.8431955333195681,
+              "at_risk": 21
+            },
+            {
+              "time": 11.0,
+              "survival": 0.7314958057611692,
+              "ci_low": 0.5637327980555652,
+              "ci_high": 0.8431955333195681,
+              "at_risk": 14
+            },
+            {
+              "time": 12.0,
+              "survival": 0.7314958057611692,
+              "ci_low": 0.5637327980555652,
+              "ci_high": 0.8431955333195681,
+              "at_risk": 11
+            },
+            {
+              "time": 13.0,
+              "survival": 0.7314958057611692,
+              "ci_low": 0.5637327980555652,
+              "ci_high": 0.8431955333195681,
+              "at_risk": 10
+            },
+            {
+              "time": 14.0,
+              "survival": 0.7314958057611692,
+              "ci_low": 0.5637327980555652,
+              "ci_high": 0.8431955333195681,
+              "at_risk": 9
+            },
+            {
+              "time": 16.0,
+              "survival": 0.7314958057611692,
+              "ci_low": 0.5637327980555652,
+              "ci_high": 0.8431955333195681,
+              "at_risk": 7
+            },
+            {
+              "time": 17.0,
+              "survival": 0.7314958057611692,
+              "ci_low": 0.5637327980555652,
+              "ci_high": 0.8431955333195681,
+              "at_risk": 6
+            },
+            {
+              "time": 18.0,
+              "survival": 0.5851966446089354,
+              "ci_low": 0.2708380955833329,
+              "ci_high": 0.8026920620314683,
+              "at_risk": 5
+            },
+            {
+              "time": 20.0,
+              "survival": 0.5851966446089354,
+              "ci_low": 0.2708380955833329,
+              "ci_high": 0.8026920620314683,
+              "at_risk": 3
+            },
+            {
+              "time": 21.0,
+              "survival": 0.5851966446089354,
+              "ci_low": 0.2708380955833329,
+              "ci_high": 0.8026920620314683,
+              "at_risk": 2
+            },
+            {
+              "time": 24.0,
+              "survival": 0.5851966446089354,
+              "ci_low": 0.2708380955833329,
+              "ci_high": 0.8026920620314683,
+              "at_risk": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "multivariate_modeling": {
+    "vif_analysis": {
+      "target_threshold": 5.0,
+      "initial_vif": [
+        {
+          "feature": "job_level",
+          "vif": 11.648466253351934
+        },
+        {
+          "feature": "monthly_income",
+          "vif": 10.977450482265384
+        },
+        {
+          "feature": "total_working_years",
+          "vif": 4.820880597705354
+        },
+        {
+          "feature": "years_at_company",
+          "vif": 4.573526816579257
+        },
+        {
+          "feature": "years_with_curr_manager",
+          "vif": 2.7765277350815394
+        },
+        {
+          "feature": "years_in_current_role",
+          "vif": 2.714616255257896
+        },
+        {
+          "feature": "age",
+          "vif": 2.0188742378656963
+        },
+        {
+          "feature": "is_single",
+          "vif": 1.7442781633924593
+        },
+        {
+          "feature": "stock_option_level",
+          "vif": 1.7149789118375554
+        },
+        {
+          "feature": "years_since_last_promotion",
+          "vif": 1.6725068356504316
+        },
+        {
+          "feature": "num_companies_worked",
+          "vif": 1.2573913658575278
+        },
+        {
+          "feature": "is_sales_dept",
+          "vif": 1.0674423951292065
+        },
+        {
+          "feature": "over_time_flag",
+          "vif": 1.0252447798405473
+        },
+        {
+          "feature": "relationship_satisfaction",
+          "vif": 1.0195630646743954
+        },
+        {
+          "feature": "training_times_last_year",
+          "vif": 1.0193725150168382
+        },
+        {
+          "feature": "work_life_balance",
+          "vif": 1.0155092280749736
+        },
+        {
+          "feature": "is_male",
+          "vif": 1.0137192935825345
+        },
+        {
+          "feature": "distance_from_home",
+          "vif": 1.0135918476132568
+        },
+        {
+          "feature": "job_involvement",
+          "vif": 1.0135461206439582
+        },
+        {
+          "feature": "job_satisfaction",
+          "vif": 1.0123267387878438
+        },
+        {
+          "feature": "environment_satisfaction",
+          "vif": 1.0115723471240663
+        },
+        {
+          "feature": "percent_salary_hike",
+          "vif": 1.0103038985768926
+        },
+        {
+          "feature": "is_travel_frequently",
+          "vif": 1.0087055080503216
+        }
+      ],
+      "pruned_features": [
+        {
+          "feature": "job_level",
+          "vif_at_removal": 11.648466253351934
+        }
+      ],
+      "final_vif": [
+        {
+          "feature": "total_working_years",
+          "vif": 4.692797336683887
+        },
+        {
+          "feature": "years_at_company",
+          "vif": 4.573169394967972
+        },
+        {
+          "feature": "years_with_curr_manager",
+          "vif": 2.7705726642068043
+        },
+        {
+          "feature": "years_in_current_role",
+          "vif": 2.713928135978345
+        },
+        {
+          "feature": "monthly_income",
+          "vif": 2.5767050189902854
+        },
+        {
+          "feature": "age",
+          "vif": 2.0167137215238027
+        },
+        {
+          "feature": "is_single",
+          "vif": 1.743752356273022
+        },
+        {
+          "feature": "stock_option_level",
+          "vif": 1.7134589812364074
+        },
+        {
+          "feature": "years_since_last_promotion",
+          "vif": 1.6720189053753658
+        },
+        {
+          "feature": "num_companies_worked",
+          "vif": 1.2567817181450542
+        },
+        {
+          "feature": "is_sales_dept",
+          "vif": 1.0257156544635702
+        },
+        {
+          "feature": "over_time_flag",
+          "vif": 1.0247099132185684
+        },
+        {
+          "feature": "relationship_satisfaction",
+          "vif": 1.0194892336989472
+        },
+        {
+          "feature": "training_times_last_year",
+          "vif": 1.0193248020042531
+        },
+        {
+          "feature": "work_life_balance",
+          "vif": 1.0147055391422977
+        },
+        {
+          "feature": "job_involvement",
+          "vif": 1.0135122043457596
+        },
+        {
+          "feature": "is_male",
+          "vif": 1.0134946467802193
+        },
+        {
+          "feature": "job_satisfaction",
+          "vif": 1.01190948248675
+        },
+        {
+          "feature": "environment_satisfaction",
+          "vif": 1.010684884693487
+        },
+        {
+          "feature": "distance_from_home",
+          "vif": 1.0096531051705986
+        },
+        {
+          "feature": "percent_salary_hike",
+          "vif": 1.0094317272330637
+        },
+        {
+          "feature": "is_travel_frequently",
+          "vif": 1.0082420553129448
+        }
+      ],
+      "max_final_vif": 4.692797336683887
+    },
+    "statsmodels_logit_hc3": {
+      "n_obs": 1470,
+      "cov_type": "HC3",
+      "intercept_beta": -3.9197894098206625,
+      "pseudo_r2_mcfadden": 0.2963769158599632,
+      "aic": 959.7127650273567,
+      "bic": 1081.4521716621307,
+      "log_likelihood": -456.85638251367834,
+      "ll_null": -649.2913504565374,
+      "llr_pvalue": 5.403549126869124e-68,
+      "coefficients": [
+        {
+          "feature": "over_time_flag",
+          "unit": "binary (1 vs 0)",
+          "beta": 1.8197064941481806,
+          "robust_se_hc3": 0.18925700073995513,
+          "z_stat": 9.615002282787481,
+          "p_value": 6.910781785098373e-22,
+          "odds_ratio": 6.170047239125392,
+          "or_ci_low": 4.257872357311626,
+          "or_ci_high": 8.94096387545904
+        },
+        {
+          "feature": "is_travel_frequently",
+          "unit": "binary (1 vs 0)",
+          "beta": 0.9645953631147482,
+          "robust_se_hc3": 0.19469045938855584,
+          "z_stat": 4.95450761246418,
+          "p_value": 7.2513677892214e-07,
+          "odds_ratio": 2.6237257854233977,
+          "or_ci_low": 1.7914208475758224,
+          "or_ci_high": 3.842724620745077
+        },
+        {
+          "feature": "is_single",
+          "unit": "binary (1 vs 0)",
+          "beta": 0.7985946760273607,
+          "robust_se_hc3": 0.24290594252053074,
+          "z_stat": 3.28767039513602,
+          "p_value": 0.001010200353673611,
+          "odds_ratio": 2.2224155190943162,
+          "or_ci_low": 1.3805856277100645,
+          "or_ci_high": 3.5775620435102216
+        },
+        {
+          "feature": "is_sales_dept",
+          "unit": "binary (1 vs 0)",
+          "beta": 0.7026561503873765,
+          "robust_se_hc3": 0.17704520667509982,
+          "z_stat": 3.9687951093577967,
+          "p_value": 7.223695830214585e-05,
+          "odds_ratio": 2.0191086474466196,
+          "or_ci_low": 1.4271135697084014,
+          "or_ci_high": 2.8566750514654
+        },
+        {
+          "feature": "years_since_last_promotion",
+          "unit": "per +1 SD",
+          "beta": 0.5570606076531556,
+          "robust_se_hc3": 0.15228830713155686,
+          "z_stat": 3.6579342048364176,
+          "p_value": 0.0002542562918249812,
+          "odds_ratio": 1.7455341424713613,
+          "or_ci_low": 1.2950910614595788,
+          "or_ci_high": 2.352644947683725
+        },
+        {
+          "feature": "monthly_income",
+          "unit": "per +1 SD",
+          "beta": -0.5254395904040229,
+          "robust_se_hc3": 0.2036068896533303,
+          "z_stat": -2.580657222840831,
+          "p_value": 0.009861244160900092,
+          "odds_ratio": 0.5912953794528145,
+          "or_ci_low": 0.3967290356676855,
+          "or_ci_high": 0.8812821707738848
+        },
+        {
+          "feature": "years_with_curr_manager",
+          "unit": "per +1 SD",
+          "beta": -0.5075506118494226,
+          "robust_se_hc3": 0.17874141164293447,
+          "z_stat": -2.8395804149926875,
+          "p_value": 0.004517290778962582,
+          "odds_ratio": 0.6019682283764154,
+          "or_ci_low": 0.424061265020493,
+          "or_ci_high": 0.8545127269691294
+        },
+        {
+          "feature": "years_at_company",
+          "unit": "per +1 SD",
+          "beta": 0.5067327481632666,
+          "robust_se_hc3": 0.31111668830548056,
+          "z_stat": 1.6287546351924194,
+          "p_value": 0.10336497167192435,
+          "odds_ratio": 1.6598591479954194,
+          "or_ci_low": 0.9020865988760373,
+          "or_ci_high": 3.0541772759032906
+        },
+        {
+          "feature": "years_in_current_role",
+          "unit": "per +1 SD",
+          "beta": -0.4703251138274605,
+          "robust_se_hc3": 0.16110825219691347,
+          "z_stat": -2.919311130336197,
+          "p_value": 0.003508059005272104,
+          "odds_ratio": 0.6247991044305662,
+          "or_ci_low": 0.4556221252311066,
+          "or_ci_high": 0.8567931609976732
+        },
+        {
+          "feature": "job_satisfaction",
+          "unit": "per +1 SD",
+          "beta": -0.4627349154066845,
+          "robust_se_hc3": 0.08670983596924987,
+          "z_stat": -5.336590828874193,
+          "p_value": 9.471043825483277e-08,
+          "odds_ratio": 0.6295594969138015,
+          "or_ci_low": 0.5311647347007229,
+          "or_ci_high": 0.7461812395690648
+        },
+        {
+          "feature": "num_companies_worked",
+          "unit": "per +1 SD",
+          "beta": 0.44376884671960565,
+          "robust_se_hc3": 0.08672019707887738,
+          "z_stat": 5.117249056940801,
+          "p_value": 3.1002412890882205e-07,
+          "odds_ratio": 1.5585701753713095,
+          "or_ci_low": 1.3149522901447348,
+          "or_ci_high": 1.8473225300741387
+        },
+        {
+          "feature": "total_working_years",
+          "unit": "per +1 SD",
+          "beta": -0.43690424146761486,
+          "robust_se_hc3": 0.23740790210093002,
+          "z_stat": -1.8403104429180808,
+          "p_value": 0.0657226730835754,
+          "odds_ratio": 0.6460332916486347,
+          "or_ci_low": 0.4056700318609012,
+          "or_ci_high": 1.0288140141973232
+        },
+        {
+          "feature": "environment_satisfaction",
+          "unit": "per +1 SD",
+          "beta": -0.43577486636086915,
+          "robust_se_hc3": 0.08688884799440588,
+          "z_stat": -5.015314121657194,
+          "p_value": 5.294689045114452e-07,
+          "odds_ratio": 0.6467633177253957,
+          "or_ci_low": 0.5454883234906887,
+          "or_ci_high": 0.7668409590848035
+        },
+        {
+          "feature": "is_male",
+          "unit": "binary (1 vs 0)",
+          "beta": 0.40652149462288906,
+          "robust_se_hc3": 0.17566587897568958,
+          "z_stat": 2.3141744827926862,
+          "p_value": 0.0206581530807203,
+          "odds_ratio": 1.5015854170312355,
+          "or_ci_low": 1.0641993139507437,
+          "or_ci_high": 2.1187372845320502
+        },
+        {
+          "feature": "job_involvement",
+          "unit": "per +1 SD",
+          "beta": -0.37528932150836347,
+          "robust_se_hc3": 0.0806794644600442,
+          "z_stat": -4.651608981542289,
+          "p_value": 3.293551394780425e-06,
+          "odds_ratio": 0.6870904599828159,
+          "or_ci_low": 0.5865964547743908,
+          "or_ci_high": 0.8048008070232339
+        },
+        {
+          "feature": "distance_from_home",
+          "unit": "per +1 SD",
+          "beta": 0.3129233913950213,
+          "robust_se_hc3": 0.07777453551298576,
+          "z_stat": 4.023468469866637,
+          "p_value": 5.73472647325575e-05,
+          "odds_ratio": 1.3674167711236411,
+          "or_ci_low": 1.1740838048360176,
+          "or_ci_high": 1.5925853148203168
+        },
+        {
+          "feature": "age",
+          "unit": "per +1 SD",
+          "beta": -0.29369597466088604,
+          "robust_se_hc3": 0.1299819411675599,
+          "z_stat": -2.2595136833837723,
+          "p_value": 0.023851450117048856,
+          "odds_ratio": 0.7455031088283014,
+          "or_ci_low": 0.5778413678931499,
+          "or_ci_high": 0.9618122137898442
+        },
+        {
+          "feature": "relationship_satisfaction",
+          "unit": "per +1 SD",
+          "beta": -0.27137894056237294,
+          "robust_se_hc3": 0.08757239099212405,
+          "z_stat": -3.0989097989431373,
+          "p_value": 0.0019423414542616168,
+          "odds_ratio": 0.7623275648284473,
+          "or_ci_low": 0.6420958592614338,
+          "or_ci_high": 0.9050725179348245
+        },
+        {
+          "feature": "work_life_balance",
+          "unit": "per +1 SD",
+          "beta": -0.218377653148456,
+          "robust_se_hc3": 0.08634645484152666,
+          "z_stat": -2.5290864986784785,
+          "p_value": 0.011435983929316206,
+          "odds_ratio": 0.8038218184974922,
+          "or_ci_low": 0.6786745359535945,
+          "or_ci_high": 0.9520462042748505
+        },
+        {
+          "feature": "stock_option_level",
+          "unit": "per +1 SD",
+          "beta": -0.21295571539070318,
+          "robust_se_hc3": 0.1294956437409853,
+          "z_stat": -1.644500998169893,
+          "p_value": 0.10007275828758887,
+          "odds_ratio": 0.8081919268877358,
+          "or_ci_low": 0.6270289837896216,
+          "or_ci_high": 1.0416969670825644
+        },
+        {
+          "feature": "training_times_last_year",
+          "unit": "per +1 SD",
+          "beta": -0.21244731884271142,
+          "robust_se_hc3": 0.09023864918554432,
+          "z_stat": -2.354283012436141,
+          "p_value": 0.01855847531664608,
+          "odds_ratio": 0.8086029133366741,
+          "or_ci_low": 0.677522971005476,
+          "or_ci_high": 0.9650428095245678
+        },
+        {
+          "feature": "percent_salary_hike",
+          "unit": "per +1 SD",
+          "beta": -0.07302686206318496,
+          "robust_se_hc3": 0.08121484244573628,
+          "z_stat": -0.899181231706235,
+          "p_value": 0.3685561355571313,
+          "odds_ratio": 0.929575859364943,
+          "or_ci_low": 0.7927835636024956,
+          "or_ci_high": 1.0899712329900684
+        }
+      ]
+    },
+    "sklearn_stratified_5fold_cv": {
+      "n_splits": 5,
+      "roc_auc_mean": 0.830799744544521,
+      "roc_auc_std": 0.018045632442959297,
+      "roc_auc_oof": 0.8301388332802914,
+      "pr_auc_mean": 0.6127082121865713,
+      "pr_auc_std": 0.06432343902885221,
+      "pr_auc_oof": 0.6063676139401427,
+      "brier_score_mean": 0.09512189357140129,
+      "brier_score_std": 0.008579346459069376,
+      "brier_score_oof": 0.09512189357140126,
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "n_test": 294,
+          "roc_auc": 0.8135162601626017,
+          "pr_auc": 0.5270141027080376,
+          "brier_score": 0.10769568101581307
+        },
+        {
+          "fold": 2,
+          "n_test": 294,
+          "roc_auc": 0.82079945799458,
+          "pr_auc": 0.6218801442339495,
+          "brier_score": 0.09585347831205343
+        },
+        {
+          "fold": 3,
+          "n_test": 294,
+          "roc_auc": 0.8532173313808252,
+          "pr_auc": 0.6673401579362747,
+          "brier_score": 0.08801852775161015
+        },
+        {
+          "fold": 4,
+          "n_test": 294,
+          "roc_auc": 0.84718752691877,
+          "pr_auc": 0.6779588244307964,
+          "brier_score": 0.08627218843607316
+        },
+        {
+          "fold": 5,
+          "n_test": 294,
+          "roc_auc": 0.8192781462658283,
+          "pr_auc": 0.5693478316237985,
+          "brier_score": 0.0977695923414566
+        }
+      ]
+    }
+  },
+  "workforce_segmentation": {
+    "features_used": [
+      "age",
+      "monthly_income",
+      "total_working_years",
+      "years_at_company",
+      "job_level",
+      "stock_option_level",
+      "job_satisfaction",
+      "work_life_balance",
+      "over_time_flag"
+    ],
+    "stability_target_ari": 0.8,
+    "bootstrap_iterations": 30,
+    "bootstrap_subsample_fraction": 0.8,
+    "k_evaluations": [
+      {
+        "k": 2,
+        "silhouette": 0.3327907174346465,
+        "calinski_harabasz": 544.3758239650838,
+        "davies_bouldin": 1.3229447934774963,
+        "bootstrap_ari_mean": 0.9749338004323225,
+        "bootstrap_ari_std": 0.01225346287383086,
+        "meets_stability_target": true
+      },
+      {
+        "k": 3,
+        "silhouette": 0.20845449428089588,
+        "calinski_harabasz": 416.38082163373105,
+        "davies_bouldin": 1.7253486869677148,
+        "bootstrap_ari_mean": 0.9426796835140508,
+        "bootstrap_ari_std": 0.1908252418801914,
+        "meets_stability_target": true
+      },
+      {
+        "k": 4,
+        "silhouette": 0.15208791509185635,
+        "calinski_harabasz": 346.4563837135637,
+        "davies_bouldin": 1.908689187208564,
+        "bootstrap_ari_mean": 0.8768859435475188,
+        "bootstrap_ari_std": 0.15370098585393993,
+        "meets_stability_target": true
+      },
+      {
+        "k": 5,
+        "silhouette": 0.1567285356700953,
+        "calinski_harabasz": 308.73029610865126,
+        "davies_bouldin": 1.77187033610854,
+        "bootstrap_ari_mean": 0.8459546853837324,
+        "bootstrap_ari_std": 0.14322368606747066,
+        "meets_stability_target": true
+      },
+      {
+        "k": 6,
+        "silhouette": 0.15152845765422196,
+        "calinski_harabasz": 282.0892308917281,
+        "davies_bouldin": 1.6190721301482205,
+        "bootstrap_ari_mean": 0.7119603586615149,
+        "bootstrap_ari_std": 0.14595686626999574,
+        "meets_stability_target": false
+      }
+    ],
+    "best_k_by_silhouette": 2,
+    "best_k_by_ari": 2,
+    "selected_k": 2,
+    "stability_honesty_note": "Bootstrap ARI exceeds 0.80 for k=2..5 (best k=2, ARI=0.975), but Silhouette stays modest (0.333 at k=2, <0.21 for k>=3). Employees lie along a continuous seniority/pay gradient rather than isolated islands, so explicit rule-based segments (OverTime x Tenure/JobLevel) are preferred for pilot targeting.",
+    "cluster_profiles": [
+      {
+        "cluster_id": 0,
+        "n": 1186,
+        "share_pct": 0.8068027210884354,
+        "leavers": 213,
+        "attrition_rate": 0.17959527824620575,
+        "wilson_ci_low": 0.15879436708208372,
+        "wilson_ci_high": 0.20246514847023855,
+        "median_monthly_income": 4252.5,
+        "median_age": 34.0,
+        "median_years_at_company": 5.0,
+        "median_total_working_years": 8.0,
+        "over_time_pct": 0.28161888701517707
+      },
+      {
+        "cluster_id": 1,
+        "n": 284,
+        "share_pct": 0.19319727891156463,
+        "leavers": 24,
+        "attrition_rate": 0.08450704225352113,
+        "wilson_ci_low": 0.05744419371681523,
+        "wilson_ci_high": 0.12266041937594135,
+        "median_monthly_income": 13999.5,
+        "median_age": 46.5,
+        "median_years_at_company": 13.0,
+        "median_total_working_years": 23.0,
+        "over_time_pct": 0.2887323943661972
+      }
+    ]
+  },
+  "retention_pilot_experiment": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "target_segment": {
+      "segment_name": "OverTime=Yes & JobLevel=1",
+      "n": 156,
+      "leavers": 82,
+      "baseline_attrition_rate": 0.5256410256410257,
+      "wilson_ci_low": 0.44761013238012815,
+      "wilson_ci_high": 0.6024394166734349
+    },
+    "broad_segment": {
+      "segment_name": "OverTime=Yes (All Levels)",
+      "n": 416,
+      "leavers": 127,
+      "baseline_attrition_rate": 0.30528846153846156,
+      "wilson_ci_low": 0.26298155889898983,
+      "wilson_ci_high": 0.35115863111552986
+    },
+    "all_high_risk_segments": [
+      {
+        "segment_name": "OverTime=Yes & Early Tenure (0-1 yrs)",
+        "n": 69,
+        "leavers": 38,
+        "baseline_attrition_rate": 0.5507246376811594,
+        "wilson_ci_low": 0.43378559191253313,
+        "wilson_ci_high": 0.6623133405656112
+      },
+      {
+        "segment_name": "OverTime=Yes & JobLevel=1",
+        "n": 156,
+        "leavers": 82,
+        "baseline_attrition_rate": 0.5256410256410257,
+        "wilson_ci_low": 0.44761013238012815,
+        "wilson_ci_high": 0.6024394166734349
+      },
+      {
+        "segment_name": "OverTime=Yes (All Levels)",
+        "n": 416,
+        "leavers": 127,
+        "baseline_attrition_rate": 0.30528846153846156,
+        "wilson_ci_low": 0.26298155889898983,
+        "wilson_ci_high": 0.35115863111552986
+      },
+      {
+        "segment_name": "Sales Representative",
+        "n": 83,
+        "leavers": 33,
+        "baseline_attrition_rate": 0.39759036144578314,
+        "wilson_ci_low": 0.299087663224007,
+        "wilson_ci_high": 0.5051536220586227
+      }
+    ],
+    "sample_size_scenarios": [
+      {
+        "segment_name": "OverTime=Yes & JobLevel=1",
+        "segment_n": 156,
+        "baseline_rate": 0.5256410256410257,
+        "relative_reduction_target": 0.25,
+        "target_treatment_rate": 0.3942307692307693,
+        "abs_reduction_pp": 0.1314102564102564,
+        "required_n_per_arm_50_50": 225,
+        "required_total_n_50_50": 450,
+        "feasible_within_current_headcount": false
+      },
+      {
+        "segment_name": "OverTime=Yes & JobLevel=1",
+        "segment_n": 156,
+        "baseline_rate": 0.5256410256410257,
+        "relative_reduction_target": 0.3,
+        "target_treatment_rate": 0.3679487179487179,
+        "abs_reduction_pp": 0.15769230769230774,
+        "required_n_per_arm_50_50": 155,
+        "required_total_n_50_50": 310,
+        "feasible_within_current_headcount": false
+      },
+      {
+        "segment_name": "OverTime=Yes & JobLevel=1",
+        "segment_n": 156,
+        "baseline_rate": 0.5256410256410257,
+        "relative_reduction_target": 0.4,
+        "target_treatment_rate": 0.3153846153846154,
+        "abs_reduction_pp": 0.2102564102564103,
+        "required_n_per_arm_50_50": 86,
+        "required_total_n_50_50": 172,
+        "feasible_within_current_headcount": false
+      },
+      {
+        "segment_name": "OverTime=Yes (All Levels)",
+        "segment_n": 416,
+        "baseline_rate": 0.30528846153846156,
+        "relative_reduction_target": 0.25,
+        "target_treatment_rate": 0.22896634615384617,
+        "abs_reduction_pp": 0.07632211538461539,
+        "required_n_per_arm_50_50": 526,
+        "required_total_n_50_50": 1052,
+        "feasible_within_current_headcount": false
+      },
+      {
+        "segment_name": "OverTime=Yes (All Levels)",
+        "segment_n": 416,
+        "baseline_rate": 0.30528846153846156,
+        "relative_reduction_target": 0.3,
+        "target_treatment_rate": 0.2137019230769231,
+        "abs_reduction_pp": 0.09158653846153847,
+        "required_n_per_arm_50_50": 358,
+        "required_total_n_50_50": 716,
+        "feasible_within_current_headcount": false
+      },
+      {
+        "segment_name": "OverTime=Yes (All Levels)",
+        "segment_n": 416,
+        "baseline_rate": 0.30528846153846156,
+        "relative_reduction_target": 0.4,
+        "target_treatment_rate": 0.18317307692307694,
+        "abs_reduction_pp": 0.12211538461538463,
+        "required_n_per_arm_50_50": 192,
+        "required_total_n_50_50": 384,
+        "feasible_within_current_headcount": true
+      }
+    ],
+    "holdout_10_15_pct_mde": [
+      {
+        "segment_name": "OverTime=Yes & JobLevel=1",
+        "segment_n": 156,
+        "baseline_rate": 0.5256410256410257,
+        "control_holdout_pct": 0.1,
+        "n_control": 16,
+        "n_treatment": 140,
+        "mde_abs_pp": 0.343149364926875,
+        "mde_relative_pct": 0.6528207430316157
+      },
+      {
+        "segment_name": "OverTime=Yes & JobLevel=1",
+        "segment_n": 156,
+        "baseline_rate": 0.5256410256410257,
+        "control_holdout_pct": 0.15,
+        "n_control": 23,
+        "n_treatment": 133,
+        "mde_abs_pp": 0.30022296195322623,
+        "mde_relative_pct": 0.571155878837845
+      },
+      {
+        "segment_name": "OverTime=Yes & JobLevel=1",
+        "segment_n": 156,
+        "baseline_rate": 0.5256410256410257,
+        "control_holdout_pct": 0.5,
+        "n_control": 78,
+        "n_treatment": 78,
+        "mde_abs_pp": 0.2191095719360962,
+        "mde_relative_pct": 0.4168426002686708
+      },
+      {
+        "segment_name": "OverTime=Yes (All Levels)",
+        "segment_n": 416,
+        "baseline_rate": 0.30528846153846156,
+        "control_holdout_pct": 0.1,
+        "n_control": 42,
+        "n_treatment": 374,
+        "mde_abs_pp": 0.18287767360339074,
+        "mde_relative_pct": 0.5990323796772484
+      },
+      {
+        "segment_name": "OverTime=Yes (All Levels)",
+        "segment_n": 416,
+        "baseline_rate": 0.30528846153846156,
+        "control_holdout_pct": 0.15,
+        "n_control": 62,
+        "n_treatment": 354,
+        "mde_abs_pp": 0.15895211118406755,
+        "mde_relative_pct": 0.5206620334848197
+      },
+      {
+        "segment_name": "OverTime=Yes (All Levels)",
+        "segment_n": 416,
+        "baseline_rate": 0.30528846153846156,
+        "control_holdout_pct": 0.5,
+        "n_control": 208,
+        "n_treatment": 208,
+        "mde_abs_pp": 0.11762980328555758,
+        "mde_relative_pct": 0.3853070721794642
+      }
+    ],
+    "recommended_design": "Within OverTime=Yes & JobLevel=1 (n=156, baseline=52.6%), a 15% holdout (n_ctrl=23, n_treat=133) yields an MDE of 30.0% (57.1% relative). Expanding to OverTime=Yes (All Levels) (n=416, baseline=30.5%), a 15% holdout (n_ctrl=62) lowers MDE to 15.9%, while a 50/50 split (n=208 per arm) achieves MDE=11.8% (feasible for a 40% relative reduction requiring 384 total). To detect subtler 25-30% relative reductions (-7.6 to -9.2 pp) at 80% power, use a stepped-wedge rollout across quarters/teams."
+  }
+}

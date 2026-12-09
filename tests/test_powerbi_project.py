@@ -81,6 +81,11 @@ def test_powerbi_project_structure_and_csvs() -> None:
     actual_csvs = {p.name for p in (PBI_ROOT / "data").glob("*.csv")}
     assert expected_csvs.issubset(actual_csvs)
 
+    tmdl_names = [p.stem for p in (SM_DIR / "definition" / "tables").glob("*.tmdl")]
+    assert not any(
+        n.startswith(("DateTableTemplate_", "LocalDateTable_")) for n in tmdl_names
+    ), f"Auto Date/Time tables found (violates Law #1): {tmdl_names}"
+
 
 def test_pbir_visuals_tmdl_bindings_and_viewport() -> None:
     """Verify every PBIR visual fits 1280x720, avoids nested $schema, and binds to TMDL."""

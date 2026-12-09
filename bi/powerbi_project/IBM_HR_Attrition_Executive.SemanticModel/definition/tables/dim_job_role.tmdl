@@ -29,11 +29,6 @@ table dim_job_role
 		summarizeBy: none
 		sourceColumn: effective_from
 
-		variation Variation
-			isDefault
-			relationship: 7255cd81-004a-41d0-91b7-d896f507b464
-			defaultHierarchy: LocalDateTable_7f035eeb-3da7-440c-80d9-849d154e91cf.'Date Hierarchy'
-
 		annotation UnderlyingDateTimeDataType = Date
 
 	column effective_to
@@ -42,11 +37,6 @@ table dim_job_role
 		lineageTag: a5131c8e-d1dd-42a3-a082-02c2dc983401
 		summarizeBy: none
 		sourceColumn: effective_to
-
-		variation Variation
-			isDefault
-			relationship: 0b1f7c16-4f7f-4e14-9fa3-36501a9adb78
-			defaultHierarchy: LocalDateTable_11c5e490-f835-4b77-a00d-a6e27d0112e6.'Date Hierarchy'
 
 		annotation UnderlyingDateTimeDataType = Date
 

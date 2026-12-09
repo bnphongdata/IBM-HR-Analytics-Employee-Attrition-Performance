@@ -1,0 +1,54 @@
+/// Conformed Education dimension (SCD Type 1, includes sk=-1 sentinel).
+table dim_education
+	lineageTag: 9631dea4-2379-4f77-b6a9-c86d9c996b7e
+
+	column education_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: d9723c32-ec2e-4d2c-9035-4ffb2d8a4226
+		summarizeBy: none
+		sourceColumn: education_sk
+
+	column education_level
+		dataType: int64
+		lineageTag: 22b1bcb6-35e5-4480-a985-430593520719
+		summarizeBy: none
+		sourceColumn: education_level
+
+	column education_label
+		dataType: string
+		lineageTag: 63c65a6d-35de-4f72-b457-8a57bd0bdba4
+		summarizeBy: none
+		sourceColumn: education_label
+		sortByColumn: education_level
+
+	column education_field
+		dataType: string
+		lineageTag: 313910c7-59e2-4d49-bc47-891c34a4639f
+		summarizeBy: none
+		sourceColumn: education_field
+
+	column is_stem_field
+		dataType: boolean
+		lineageTag: 5b8bef35-d529-40b4-b90b-7c8df85817ff
+		summarizeBy: none
+		sourceColumn: is_stem_field
+
+	column scd_type
+		dataType: string
+		isHidden
+		lineageTag: f72a1d15-2358-4681-a5f6-e15dd1103d55
+		summarizeBy: none
+		sourceColumn: scd_type
+
+	partition dim_education = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_education.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"education_sk", Int64.Type}, {"education_level", Int64.Type}, {"education_label", type text}, {"education_field", type text}, {"is_stem_field", type logical}, {"scd_type", type text}}, "en-US")
+				in
+				    ChangedTypes
+

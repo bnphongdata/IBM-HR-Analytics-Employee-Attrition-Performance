@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_overview",
+    "p2_drivers_equity",
+    "p3_scorecard_scenarios"
+  ],
+  "activePageName": "p1_overview"
+}

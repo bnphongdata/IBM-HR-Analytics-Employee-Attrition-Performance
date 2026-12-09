@@ -18,6 +18,10 @@ Thumbs.db
 ~$*
 *.tmp
 
+# Power BI Desktop local user caches
+.pbi/
+**/.pbi/
+
 # Heavy intermediate / binary data artifacts (reproducible via pipeline)
 data/bronze/
 data/silver/

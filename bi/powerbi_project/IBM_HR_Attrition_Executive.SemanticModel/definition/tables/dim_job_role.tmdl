@@ -1,0 +1,75 @@
+/// Conformed Job Role dimension (SCD Type 2, RLS-ready, includes sk=-1 sentinel).
+table dim_job_role
+	lineageTag: 68282c2f-9b57-47a2-81bf-b1aad00a34f9
+
+	column job_role_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 4a899414-fc83-4e21-976d-fad2d643bde1
+		summarizeBy: none
+		sourceColumn: job_role_sk
+
+	column job_role
+		dataType: string
+		lineageTag: c3bc4a3d-0d44-4308-8637-31ab99265e19
+		summarizeBy: none
+		sourceColumn: job_role
+
+	column role_family
+		dataType: string
+		lineageTag: de1e8cf2-74be-4481-9396-d9b94d36c9b4
+		summarizeBy: none
+		sourceColumn: role_family
+
+	column effective_from
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 59de4165-9362-4bf3-90d1-de7ca2350fd3
+		summarizeBy: none
+		sourceColumn: effective_from
+
+		variation Variation
+			isDefault
+			relationship: 7255cd81-004a-41d0-91b7-d896f507b464
+			defaultHierarchy: LocalDateTable_7f035eeb-3da7-440c-80d9-849d154e91cf.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column effective_to
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a5131c8e-d1dd-42a3-a082-02c2dc983401
+		summarizeBy: none
+		sourceColumn: effective_to
+
+		variation Variation
+			isDefault
+			relationship: 0b1f7c16-4f7f-4e14-9fa3-36501a9adb78
+			defaultHierarchy: LocalDateTable_11c5e490-f835-4b77-a00d-a6e27d0112e6.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: boolean
+		lineageTag: fbdcabc4-75b4-488a-b4e4-bca4fc079629
+		summarizeBy: none
+		sourceColumn: is_current
+
+	column scd_type
+		dataType: string
+		isHidden
+		lineageTag: aacde293-aa82-404e-8cbc-4afc6e5732ea
+		summarizeBy: none
+		sourceColumn: scd_type
+
+	partition dim_job_role = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_job_role.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"job_role_sk", Int64.Type}, {"job_role", type text}, {"role_family", type text}, {"effective_from", type date}, {"effective_to", type date}, {"is_current", type logical}, {"scd_type", type text}}, "en-US")
+				in
+				    ChangedTypes
+

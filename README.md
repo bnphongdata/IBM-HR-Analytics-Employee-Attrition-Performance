@@ -183,6 +183,7 @@ Full governance specs live in [docs/kpi_framework.md](docs/kpi_framework.md), [d
   - English CEO / CHRO / CFO Report: [reports/IBM_HR_Attrition_Executive_Report_EN.docx](reports/IBM_HR_Attrition_Executive_Report_EN.docx)
   - Vietnamese CEO / Board Report: [reports/IBM_HR_Attrition_Executive_Report_CEO.docx](reports/IBM_HR_Attrition_Executive_Report_CEO.docx)
 - **BI Semantic Layer:**
+  - Power BI Project (`.pbip` + TMDL + 3-Page PBIR): [bi/powerbi_project/IBM_HR_Attrition_Executive.pbip](bi/powerbi_project/IBM_HR_Attrition_Executive.pbip) *(open directly in Power BI Desktop — pre-wired with portable Gold CSVs & `ExecutiveTheme.json`)*
   - Power BI DAX Measures: [bi/powerbi_dax_measures.dax](bi/powerbi_dax_measures.dax) (Auto Date/Time OFF, `DIVIDE(..., 0)` everywhere, 1:M single-direction, RLS-ready)
   - Tableau Calculated Fields & LODs: [bi/tableau_calculated_fields.md](bi/tableau_calculated_fields.md)
   - Interactive Streamlit + Plotly App: [app/dashboard.py](app/dashboard.py)

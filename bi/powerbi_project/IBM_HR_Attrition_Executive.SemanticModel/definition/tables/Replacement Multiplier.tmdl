@@ -1,0 +1,19 @@
+/// What-If Parameter table (0.50x to 1.50x in 0.05x steps) for CFO replacement cost sensitivity simulation.
+table 'Replacement Multiplier'
+	lineageTag: 6a319db2-0160-4a59-8cd5-d1834c4f9c03
+
+	column 'Multiplier Value'
+		dataType: double
+		formatString: 0.00"x"
+		lineageTag: 0c41623d-a3b5-411d-9e56-2a47712e2c85
+		summarizeBy: none
+		sourceColumn: Multiplier Value
+
+	partition 'Replacement Multiplier' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Multiplier Value" = number], List.Transform({10..30}, each {Number.Round(_ / 20, 2)}))
+				in
+				    Source
+

@@ -1,0 +1,11 @@
+job_role_sk,job_role,role_family,effective_from,effective_to,is_current,scd_type
+-1,Unknown,Unknown,1900-01-01,9999-12-31,True,SCD Type 2
+1,Healthcare Representative,Technical & Specialist,2020-01-01,9999-12-31,True,SCD Type 2
+2,Human Resources,People & Operations,2020-01-01,9999-12-31,True,SCD Type 2
+3,Laboratory Technician,Technical & Specialist,2020-01-01,9999-12-31,True,SCD Type 2
+4,Manager,Management & Leadership,2020-01-01,9999-12-31,True,SCD Type 2
+5,Manufacturing Director,Management & Leadership,2020-01-01,9999-12-31,True,SCD Type 2
+6,Research Director,Management & Leadership,2020-01-01,9999-12-31,True,SCD Type 2
+7,Research Scientist,Technical & Specialist,2020-01-01,9999-12-31,True,SCD Type 2
+8,Sales Executive,Sales & Commercial,2020-01-01,9999-12-31,True,SCD Type 2
+9,Sales Representative,Sales & Commercial,2020-01-01,9999-12-31,True,SCD Type 2

@@ -1,0 +1,46 @@
+{
+  "name": "FinexyExecutiveHR",
+  "dataColors": [
+    "#1A1A1A",
+    "#F05A28",
+    "#10B981",
+    "#F59E0B",
+    "#3B82F6",
+    "#8B5CF6",
+    "#6B7280",
+    "#9CA3AF"
+  ],
+  "background": "#F4F4F5",
+  "foreground": "#111827",
+  "tableAccent": "#F05A28",
+  "good": "#10B981",
+  "neutral": "#F59E0B",
+  "bad": "#F05A28",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E5E7EB"
+              }
+            },
+            "radius": 12
+          }
+        ]
+      }
+    }
+  }
+}

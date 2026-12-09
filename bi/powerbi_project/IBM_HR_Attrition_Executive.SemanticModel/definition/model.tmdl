@@ -1,0 +1,27 @@
+/// IBM HR Employee Attrition & Performance Gold Star Schema (Bùi Nhất Phong / bnphongdata)
+model IBM_HR_Attrition_Executive
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["dim_date","dim_department","dim_job_role","dim_education","dim_employee","fact_employee_attrition","Replacement Multiplier","DataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table dim_date
+ref table dim_department
+ref table dim_job_role
+ref table dim_education
+ref table dim_employee
+ref table fact_employee_attrition
+ref table 'Replacement Multiplier'
+ref table DateTableTemplate_cf0d715d-ae77-467a-80e2-d5c96cb2c4c8
+ref table LocalDateTable_7f035eeb-3da7-440c-80d9-849d154e91cf
+ref table LocalDateTable_11c5e490-f835-4b77-a00d-a6e27d0112e6
+

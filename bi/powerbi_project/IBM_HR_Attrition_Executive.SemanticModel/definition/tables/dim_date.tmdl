@@ -1,0 +1,101 @@
+/// Contiguous 2024 calendar date dimension marked as official Date Table.
+table dim_date
+	lineageTag: 29ad6f9f-a77a-4df1-b98c-0e92c5e7892b
+	dataCategory: Time
+
+	column date_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 0e5fe075-5a33-4b0e-968d-bb352e53d547
+		summarizeBy: none
+		sourceColumn: date_sk
+
+	column full_date
+		dataType: dateTime
+		isUnique
+		formatString: yyyy-MM-dd
+		lineageTag: 320361d1-bb07-4330-bb3c-fee011fff59a
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 3e93dedb-d7af-4ef5-be72-f23eebbe11da
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		lineageTag: 1d92fbc2-fab4-461e-a34f-17fbbc831223
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_name
+		dataType: string
+		lineageTag: 951a5011-5542-4d87-8b2a-2d0bcaf050d7
+		summarizeBy: none
+		sourceColumn: quarter_name
+		sortByColumn: quarter
+
+	column month_num
+		dataType: int64
+		lineageTag: dea1c5f3-248d-4bb4-b1ad-42fd4888d18f
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: b102db8e-1e46-467f-a940-2064ae2d6007
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+	column day_of_month
+		dataType: int64
+		lineageTag: 306fc73a-6923-49fb-94ca-3bf3438d332a
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week
+		dataType: string
+		lineageTag: e8251c16-3036-4802-8c9c-11d41fd04337
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: ab0d0c1f-bfb1-4ac9-b312-180f376efb38
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_snapshot_date
+		dataType: boolean
+		lineageTag: b054e8d3-a289-4dc0-ab2e-82b2a11c42ee
+		summarizeBy: none
+		sourceColumn: is_snapshot_date
+
+	column fiscal_year
+		dataType: int64
+		lineageTag: 6a7bb857-2107-4c8d-ae92-badd3884f66a
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: 9bcc0ed0-e8ef-4e8f-8d22-ba983fe1511e
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"date_sk", Int64.Type}, {"full_date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"quarter_name", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"day_of_month", Int64.Type}, {"day_of_week", type text}, {"is_weekend", type logical}, {"is_snapshot_date", type logical}, {"fiscal_year", Int64.Type}, {"fiscal_quarter", type text}}, "en-US")
+				in
+				    ChangedTypes
+

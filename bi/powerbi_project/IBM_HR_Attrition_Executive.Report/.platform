@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "IBM_HR_Attrition_Executive"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a58ad7dc-45d9-4f9e-94a9-65d6135799fb"
+  }
+}

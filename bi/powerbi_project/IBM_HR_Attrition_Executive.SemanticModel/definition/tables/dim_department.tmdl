@@ -1,0 +1,47 @@
+/// Conformed Department dimension (SCD Type 1, RLS-ready, includes sk=-1 sentinel).
+table dim_department
+	lineageTag: 3fe57162-50bd-435a-aa73-77f0bea8cac3
+
+	column department_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 18572b6e-4797-4478-8900-59bbd4a55c42
+		summarizeBy: none
+		sourceColumn: department_sk
+
+	column department_name
+		dataType: string
+		lineageTag: 993e8838-906f-4eb0-8390-70fe1106f6b5
+		summarizeBy: none
+		sourceColumn: department_name
+
+	column department_code
+		dataType: string
+		lineageTag: 40053137-ba22-49e0-aa42-259de8fcb289
+		summarizeBy: none
+		sourceColumn: department_code
+
+	column cost_center_category
+		dataType: string
+		lineageTag: c2be5c9a-01c3-4abe-bcb1-e7e3b703c0f8
+		summarizeBy: none
+		sourceColumn: cost_center_category
+
+	column scd_type
+		dataType: string
+		isHidden
+		lineageTag: 985af6e7-6220-4c10-b377-8532e86607e8
+		summarizeBy: none
+		sourceColumn: scd_type
+
+	partition dim_department = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_department.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"department_sk", Int64.Type}, {"department_name", type text}, {"department_code", type text}, {"cost_center_category", type text}, {"scd_type", type text}}, "en-US")
+				in
+				    ChangedTypes
+

@@ -1,0 +1,6 @@
+/// Portable path to Gold Star Schema CSV exports (en-US UTF-8).
+expression DataFolder = "D:\Data Analyst\IBM HR Analytics Employee Attrition & Performance\bi\powerbi_project\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 023b829f-ebe7-4c43-bdc6-a1698b9c02df
+
+	annotation PBI_ResultType = Text
+

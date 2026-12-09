@@ -1,0 +1,32 @@
+education_sk,education_level,education_label,education_field,is_stem_field,scd_type
+-1,-1,Unknown,Unknown,False,SCD Type 1
+1,1,Below College,Human Resources,False,SCD Type 1
+2,1,Below College,Life Sciences,True,SCD Type 1
+3,1,Below College,Marketing,False,SCD Type 1
+4,1,Below College,Medical,True,SCD Type 1
+5,1,Below College,Other,False,SCD Type 1
+6,1,Below College,Technical Degree,True,SCD Type 1
+7,2,College,Human Resources,False,SCD Type 1
+8,2,College,Life Sciences,True,SCD Type 1
+9,2,College,Marketing,False,SCD Type 1
+10,2,College,Medical,True,SCD Type 1
+11,2,College,Other,False,SCD Type 1
+12,2,College,Technical Degree,True,SCD Type 1
+13,3,Bachelor,Human Resources,False,SCD Type 1
+14,3,Bachelor,Life Sciences,True,SCD Type 1
+15,3,Bachelor,Marketing,False,SCD Type 1
+16,3,Bachelor,Medical,True,SCD Type 1
+17,3,Bachelor,Other,False,SCD Type 1
+18,3,Bachelor,Technical Degree,True,SCD Type 1
+19,4,Master,Human Resources,False,SCD Type 1
+20,4,Master,Life Sciences,True,SCD Type 1
+21,4,Master,Marketing,False,SCD Type 1
+22,4,Master,Medical,True,SCD Type 1
+23,4,Master,Other,False,SCD Type 1
+24,4,Master,Technical Degree,True,SCD Type 1
+25,5,Doctor,Human Resources,False,SCD Type 1
+26,5,Doctor,Life Sciences,True,SCD Type 1
+27,5,Doctor,Marketing,False,SCD Type 1
+28,5,Doctor,Medical,True,SCD Type 1
+29,5,Doctor,Other,False,SCD Type 1
+30,5,Doctor,Technical Degree,True,SCD Type 1

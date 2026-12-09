@@ -1,0 +1,4 @@
+/// IBM HR Employee Attrition & Performance Gold Kimball Star Schema Semantic Model (Bùi Nhất Phong / bnphongdata)
+database
+	compatibilityLevel: 1600
+

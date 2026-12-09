@@ -1,0 +1,231 @@
+/// Conformed Employee profile dimension (SCD Type 1/3 hybrid, includes sk=-1 sentinel).
+table dim_employee
+	lineageTag: 00d9cf80-5ae9-47e1-b115-9a8573f1fe51
+
+	column employee_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 85a5b283-f7df-4399-86e2-dc01fba547aa
+		summarizeBy: none
+		sourceColumn: employee_sk
+
+	column employee_id
+		dataType: int64
+		lineageTag: f136cd01-4c01-40bb-8b23-11faf02e75e0
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column age
+		dataType: int64
+		lineageTag: ef1c8b4c-4bc6-4186-a2dc-68e574883157
+		summarizeBy: none
+		sourceColumn: age
+
+	column age_band
+		dataType: string
+		lineageTag: 01b1dc92-c2ce-40e7-98fa-631a44f1cb7a
+		summarizeBy: none
+		sourceColumn: age_band
+		sortByColumn: age_band_sort
+
+	column gender
+		dataType: string
+		lineageTag: 895c1e03-237b-480f-9b43-505ff7438b72
+		summarizeBy: none
+		sourceColumn: gender
+
+	column marital_status
+		dataType: string
+		lineageTag: 7c155416-950e-42bc-9cc8-a04534fd95af
+		summarizeBy: none
+		sourceColumn: marital_status
+
+	column business_travel
+		dataType: string
+		lineageTag: 60cdd231-676c-43da-8911-f8d520d21036
+		summarizeBy: none
+		sourceColumn: business_travel
+
+	column over_time
+		dataType: string
+		lineageTag: 0c30ba44-ce2d-48d6-8612-e8c43aeb6345
+		summarizeBy: none
+		sourceColumn: over_time
+
+	column over_time_flag
+		dataType: int64
+		isHidden
+		lineageTag: 7fde10ce-fe24-40f0-a181-a1d249742914
+		summarizeBy: none
+		sourceColumn: over_time_flag
+
+	column job_level
+		dataType: int64
+		lineageTag: 92a922f0-f9bc-46d6-95fb-93e1ca4b7be1
+		summarizeBy: none
+		sourceColumn: job_level
+
+	column prior_job_level
+		dataType: int64
+		isHidden
+		lineageTag: 6737fee3-e54f-4521-a36a-7904fd160f72
+		summarizeBy: none
+		sourceColumn: prior_job_level
+
+	column job_level_label
+		dataType: string
+		lineageTag: 2efa295b-7e64-4164-a4b1-ad9941f0304e
+		summarizeBy: none
+		sourceColumn: job_level_label
+		sortByColumn: job_level_sort
+
+	column stock_option_level
+		dataType: int64
+		lineageTag: 1a4c3107-4bb7-421d-b165-e755708577fa
+		summarizeBy: none
+		sourceColumn: stock_option_level
+
+	column distance_from_home
+		dataType: int64
+		lineageTag: ec639918-a9e1-4ad2-a77d-cb50b8fde2af
+		summarizeBy: none
+		sourceColumn: distance_from_home
+
+	column num_companies_worked
+		dataType: int64
+		lineageTag: cf5716e1-4705-4675-b6f9-d46672401c84
+		summarizeBy: none
+		sourceColumn: num_companies_worked
+
+	column total_working_years
+		dataType: int64
+		lineageTag: 3c357bb9-1bcc-48ee-aade-172b828dfc8c
+		summarizeBy: none
+		sourceColumn: total_working_years
+
+	column training_times_last_year
+		dataType: int64
+		lineageTag: 187bff40-d3b8-41e8-9b54-02c6154f9ab2
+		summarizeBy: none
+		sourceColumn: training_times_last_year
+
+	column years_at_company
+		dataType: int64
+		lineageTag: baf91e4a-33dd-49a0-b761-8fae2558ede6
+		summarizeBy: none
+		sourceColumn: years_at_company
+
+	column tenure_band
+		dataType: string
+		lineageTag: 2645aadc-f49d-4a9b-9cdc-b5b58175709d
+		summarizeBy: none
+		sourceColumn: tenure_band
+		sortByColumn: tenure_band_sort
+
+	column years_in_current_role
+		dataType: int64
+		lineageTag: af692ec1-8f2e-4aa7-bbc2-9dd6e57f3de0
+		summarizeBy: none
+		sourceColumn: years_in_current_role
+
+	column years_since_last_promotion
+		dataType: int64
+		lineageTag: 04b7dc3a-51c7-4d82-b648-923855a55657
+		summarizeBy: none
+		sourceColumn: years_since_last_promotion
+
+	column years_with_curr_manager
+		dataType: int64
+		lineageTag: 980f4be5-6678-4556-9707-bb2d60989a9f
+		summarizeBy: none
+		sourceColumn: years_with_curr_manager
+
+	column income_band
+		dataType: string
+		lineageTag: 8cfa900a-33cf-428d-80de-9a503d42c908
+		summarizeBy: none
+		sourceColumn: income_band
+		sortByColumn: income_band_sort
+
+	column environment_satisfaction
+		dataType: int64
+		lineageTag: d1c268b1-2714-4111-a797-c1485ee505b6
+		summarizeBy: none
+		sourceColumn: environment_satisfaction
+
+	column job_satisfaction
+		dataType: int64
+		lineageTag: dd3fac99-ce28-4625-9a3a-9e84daae2310
+		summarizeBy: none
+		sourceColumn: job_satisfaction
+
+	column relationship_satisfaction
+		dataType: int64
+		lineageTag: f9923fae-ac06-4e4c-95e3-6dce855f100e
+		summarizeBy: none
+		sourceColumn: relationship_satisfaction
+
+	column work_life_balance
+		dataType: int64
+		lineageTag: 60a13064-b446-4212-a9dd-91516713a11b
+		summarizeBy: none
+		sourceColumn: work_life_balance
+
+	column job_involvement
+		dataType: int64
+		lineageTag: 47886af1-f5b8-45ec-8ce6-9cf784de7333
+		summarizeBy: none
+		sourceColumn: job_involvement
+
+	column performance_rating
+		dataType: int64
+		lineageTag: e005909e-a825-4d2e-b5d3-83814aafd51e
+		summarizeBy: none
+		sourceColumn: performance_rating
+
+	column scd_policy_note
+		dataType: string
+		isHidden
+		lineageTag: 50be9a3f-d204-48ae-a6e6-2d67dc0ec43d
+		summarizeBy: none
+		sourceColumn: scd_policy_note
+
+	column tenure_band_sort
+		dataType: int64
+		isHidden
+		lineageTag: 98836844-e2ee-42c8-ba3c-124338bf3bac
+		summarizeBy: none
+		sourceColumn: tenure_band_sort
+
+	column income_band_sort
+		dataType: int64
+		isHidden
+		lineageTag: 0d76b9fb-b520-4560-8130-a3f1d6f4770e
+		summarizeBy: none
+		sourceColumn: income_band_sort
+
+	column age_band_sort
+		dataType: int64
+		isHidden
+		lineageTag: 91a1a408-d681-45d2-9b2b-d7cc5a4a9b65
+		summarizeBy: none
+		sourceColumn: age_band_sort
+
+	column job_level_sort
+		dataType: int64
+		isHidden
+		lineageTag: 4c5a3f11-88c4-4e3f-9d99-2d5f5b9e2c11
+		summarizeBy: none
+		sourceColumn: job_level_sort
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_employee.csv"), [Delimiter=",", Columns=34, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"employee_sk", Int64.Type}, {"employee_id", Int64.Type}, {"age", Int64.Type}, {"age_band", type text}, {"gender", type text}, {"marital_status", type text}, {"business_travel", type text}, {"over_time", type text}, {"over_time_flag", Int64.Type}, {"job_level", Int64.Type}, {"prior_job_level", Int64.Type}, {"job_level_label", type text}, {"stock_option_level", Int64.Type}, {"distance_from_home", Int64.Type}, {"num_companies_worked", Int64.Type}, {"total_working_years", Int64.Type}, {"training_times_last_year", Int64.Type}, {"years_at_company", Int64.Type}, {"tenure_band", type text}, {"years_in_current_role", Int64.Type}, {"years_since_last_promotion", Int64.Type}, {"years_with_curr_manager", Int64.Type}, {"income_band", type text}, {"environment_satisfaction", Int64.Type}, {"job_satisfaction", Int64.Type}, {"relationship_satisfaction", Int64.Type}, {"work_life_balance", Int64.Type}, {"job_involvement", Int64.Type}, {"performance_rating", Int64.Type}, {"scd_policy_note", type text}, {"tenure_band_sort", Int64.Type}, {"income_band_sort", Int64.Type}, {"age_band_sort", Int64.Type}, {"job_level_sort", Int64.Type}}, "en-US")
+				in
+				    ChangedTypes
+

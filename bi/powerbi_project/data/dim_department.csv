@@ -1,0 +1,5 @@
+department_sk,department_name,department_code,cost_center_category,scd_type
+-1,Unknown,UNK,Unknown,SCD Type 1
+1,Human Resources,HR,People & Operations,SCD Type 1
+2,Research & Development,R&D,Core R&D,SCD Type 1
+3,Sales,SLS,Commercial Revenue,SCD Type 1

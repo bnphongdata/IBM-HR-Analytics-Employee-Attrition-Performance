@@ -1,0 +1,35 @@
+relationship fact_to_dim_date
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_attrition.snapshot_date_sk
+	toColumn: dim_date.date_sk
+
+relationship fact_to_dim_department
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_attrition.department_sk
+	toColumn: dim_department.department_sk
+
+relationship fact_to_dim_job_role
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_attrition.job_role_sk
+	toColumn: dim_job_role.job_role_sk
+
+relationship fact_to_dim_education
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_attrition.education_sk
+	toColumn: dim_education.education_sk
+
+relationship fact_to_dim_employee
+	relyOnReferentialIntegrity
+	fromColumn: fact_employee_attrition.employee_sk
+	toColumn: dim_employee.employee_sk
+
+relationship 7255cd81-004a-41d0-91b7-d896f507b464
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_job_role.effective_from
+	toColumn: LocalDateTable_7f035eeb-3da7-440c-80d9-849d154e91cf.Date
+
+relationship 0b1f7c16-4f7f-4e14-9fa3-36501a9adb78
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_job_role.effective_to
+	toColumn: LocalDateTable_11c5e490-f835-4b77-a00d-a6e27d0112e6.Date
+

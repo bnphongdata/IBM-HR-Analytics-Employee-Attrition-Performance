@@ -1,0 +1,518 @@
+/// Fact table at 1 row = 1 employee snapshot grain (1,470 rows, canonical monthly_income & SHRM/Gallup replacement scenarios).
+table fact_employee_attrition
+	lineageTag: 1dce2f04-85e8-48f2-8fe1-262f09864591
+
+	/// Total snapshot employee headcount (Active + Leavers).
+	measure Headcount = COUNTROWS(fact_employee_attrition)
+		formatString: #,0
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: 1f4defba-8246-4edc-b925-e4743b258ce9
+
+	/// Count of retained/active employees (attrition_flag = 0).
+	measure 'Active Headcount' = CALCULATE(COUNTROWS(fact_employee_attrition), fact_employee_attrition[attrition_flag] = 0)
+		formatString: #,0
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: bde054f8-6b19-48de-8161-d5fc10686dde
+
+	/// Count of departed employees (attrition_flag = 1).
+	measure Leavers = SUM(fact_employee_attrition[attrition_flag])
+		formatString: #,0
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: 76e7e74e-1043-446c-b873-60df088c4443
+
+	/// Retained headcount computed as Headcount minus Leavers.
+	measure 'Retention Count' = [Headcount] - [Leavers]
+		formatString: #,0
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: 115df00b-6c48-458f-bdd3-41545a09cd05
+
+	/// Share of workforce who attrited using safe DIVIDE.
+	measure 'Attrition Rate %' = DIVIDE([Leavers], [Headcount], 0)
+		formatString: 0.00%
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: 4d9ebc18-7e9c-40f7-b0d4-f1d833a16654
+
+	/// Share of workforce retained using safe DIVIDE.
+	measure 'Retention Rate %' = DIVIDE([Retention Count], [Headcount], 0)
+		formatString: 0.00%
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: a29518aa-a91c-40ee-9dad-1e1e893f7804
+
+	/// Company-wide baseline attrition rate ignoring dimension slicers.
+	measure 'Company Baseline Attrition Rate %' = CALCULATE([Attrition Rate %], ALL(dim_department), ALL(dim_job_role), ALL(dim_education), ALL(dim_employee))
+		formatString: 0.00%
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: 8a3f43d2-d228-42f7-b97d-21f6d91621c1
+
+	/// Percentage-point spread relative to company baseline (in decimal format).
+	measure 'Attrition Rate vs Company Baseline (pp)' = [Attrition Rate %] - [Company Baseline Attrition Rate %]
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: b4d506e5-da31-4707-94fa-6345839b8035
+
+	/// Relative risk ratio of segment attrition rate vs company baseline.
+	measure 'Attrition Relative Risk Index' = DIVIDE([Attrition Rate %], [Company Baseline Attrition Rate %], 0)
+		formatString: 0.00"x"
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: fc00a737-5450-45d6-8827-e62126e1b872
+
+	/// Target annual attrition benchmark threshold (12.0%).
+	measure 'Target Attrition Benchmark %' = 0.12
+		formatString: 0.0%
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: 65228781-3fcb-47e1-abaa-458b671094c8
+
+	/// Variance between observed attrition rate and 12.0% target benchmark.
+	measure 'Attrition Variance vs Target (pp)' = [Attrition Rate %] - [Target Attrition Benchmark %]
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01. Core Headcount & Attrition
+		lineageTag: a5868536-0030-454a-b156-77eca0bcd663
+
+	/// Total monthly base payroll in USD using canonical monthly_income.
+	measure 'Total Monthly Payroll (USD)' = SUM(fact_employee_attrition[monthly_income])
+		formatString: $#,0
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: 4bace179-2b8d-4559-a5bc-68b3c1fd0ef2
+
+	/// Total annualized base payroll in USD (monthly_income * 12).
+	measure 'Total Annualized Payroll (USD)' = SUM(fact_employee_attrition[annual_income])
+		formatString: $#,0
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: 635ed490-1561-4938-8652-d6f9a8a9392b
+
+	/// Mean monthly income in USD.
+	measure 'Avg Monthly Income (USD)' = AVERAGE(fact_employee_attrition[monthly_income])
+		formatString: $#,0
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: a473c7ea-2429-4b2d-bee6-8c98215ed821
+
+	/// Median monthly income in USD (robust estimator for skewed pay).
+	measure 'Median Monthly Income (USD)' = MEDIAN(fact_employee_attrition[monthly_income])
+		formatString: $#,0
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: d6b07599-6565-48fc-812f-4666643b46d5
+
+	/// Median monthly income in USD for departed employees.
+	measure 'Leavers Median Monthly Income (USD)' = CALCULATE([Median Monthly Income (USD)], fact_employee_attrition[attrition_flag] = 1)
+		formatString: $#,0
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: b9d02084-f97a-464a-a9db-12a908a958f8
+
+	/// Median monthly income in USD for active retained employees.
+	measure 'Active Median Monthly Income (USD)' = CALCULATE([Median Monthly Income (USD)], fact_employee_attrition[attrition_flag] = 0)
+		formatString: $#,0
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: d71fcf1a-cc2f-4aa4-bf0a-a6475ca8cbc6
+
+	/// Dollar gap between Leavers and Active median monthly income.
+	measure 'Leaver vs Active Median Pay Gap (USD)' = [Leavers Median Monthly Income (USD)] - [Active Median Monthly Income (USD)]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: 36548260-7943-42b7-84ae-6f613cc502c9
+
+	/// Percentage gap between Leavers and Active median monthly income.
+	measure 'Leaver vs Active Median Pay Gap (%)' = DIVIDE([Leaver vs Active Median Pay Gap (USD)], [Active Median Monthly Income (USD)], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Compensation & Pay Equity
+		lineageTag: c836b075-8d4b-44b4-9d0b-4f662546f173
+
+	/// Conservative SHRM/Gallup assumed replacement exposure (0.5x leaver annual_income). Not observed accounting ledger spend.
+	measure 'Est. Replacement Cost Low (0.5x USD)' = CALCULATE(SUM(fact_employee_attrition[est_replacement_cost_low_usd]), fact_employee_attrition[attrition_flag] = 1)
+		formatString: $#,0
+		displayFolder: 03. Replacement Exposure (Benchmarks)
+		lineageTag: 341c08aa-c852-4ba5-a12b-42550fffc5c0
+
+	/// Mid-case SHRM/Gallup assumed replacement exposure (1.0x leaver annual_income). Not observed accounting ledger spend.
+	measure 'Est. Replacement Cost Mid (1.0x USD)' = CALCULATE(SUM(fact_employee_attrition[est_replacement_cost_mid_usd]), fact_employee_attrition[attrition_flag] = 1)
+		formatString: $#,0
+		displayFolder: 03. Replacement Exposure (Benchmarks)
+		lineageTag: c1447696-1b0c-404e-8725-d984d85ac7c4
+
+	/// High-skill SHRM/Gallup assumed replacement exposure (1.5x leaver annual_income). Not observed accounting ledger spend.
+	measure 'Est. Replacement Cost High (1.5x USD)' = CALCULATE(SUM(fact_employee_attrition[est_replacement_cost_high_usd]), fact_employee_attrition[attrition_flag] = 1)
+		formatString: $#,0
+		displayFolder: 03. Replacement Exposure (Benchmarks)
+		lineageTag: 7072f04d-d6fa-4345-8086-5e74d4006762
+
+	/// Dynamic CFO replacement exposure using Replacement Multiplier slider (default 1.00x).
+	measure 'Est. Replacement Cost Scenario (USD)' =
+			VAR _Mult = SELECTEDVALUE('Replacement Multiplier'[Multiplier Value], 1.0)
+			RETURN
+			CALCULATE(SUMX(fact_employee_attrition, fact_employee_attrition[annual_income] * _Mult), fact_employee_attrition[attrition_flag] = 1)
+		formatString: $#,0
+		displayFolder: 03. Replacement Exposure (Benchmarks)
+		lineageTag: b978dc3a-6253-47d7-90fe-a22838229998
+
+	/// Average Mid (1.0x) benchmark replacement exposure per departed employee.
+	measure 'Est. Replacement Cost per Leaver Mid (USD)' = DIVIDE([Est. Replacement Cost Mid (1.0x USD)], [Leavers], 0)
+		formatString: $#,0
+		displayFolder: 03. Replacement Exposure (Benchmarks)
+		lineageTag: 5d9e4b77-0a63-44b5-91ff-f6fe7143fa8a
+
+	/// Segment share of total company Mid (1.0x) replacement exposure.
+	measure 'Share of Total Replacement Cost Mid %' = DIVIDE([Est. Replacement Cost Mid (1.0x USD)], CALCULATE([Est. Replacement Cost Mid (1.0x USD)], ALL(fact_employee_attrition)), 0)
+		formatString: 0.0%
+		displayFolder: 03. Replacement Exposure (Benchmarks)
+		lineageTag: 8379805c-1f46-4f92-9c84-4b7feffdfd57
+
+	/// Employees with OverTime = Yes.
+	measure 'OverTime Headcount' = CALCULATE([Headcount], fact_employee_attrition[over_time_flag] = 1)
+		formatString: #,0
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: d49e4974-3c3c-4d95-a79b-93e331fec497
+
+	/// Share of workforce working overtime.
+	measure 'OverTime Share %' = DIVIDE([OverTime Headcount], [Headcount], 0)
+		formatString: 0.0%
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 2025b9dd-95c7-48ff-8888-6fef5dbad3e4
+
+	/// Attrition rate among OverTime = Yes employees.
+	measure 'OverTime Attrition Rate %' = CALCULATE([Attrition Rate %], fact_employee_attrition[over_time_flag] = 1)
+		formatString: 0.00%
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 534b5187-76d1-4fd9-8dcd-6831c5b7c8b0
+
+	/// Attrition rate among OverTime = No employees.
+	measure 'Non-OverTime Attrition Rate %' = CALCULATE([Attrition Rate %], fact_employee_attrition[over_time_flag] = 0)
+		formatString: 0.00%
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 4a1e8a69-8a4f-48c0-b64a-863e5f215f32
+
+	/// Attrition spread between OverTime=Yes and OverTime=No cohorts.
+	measure 'OverTime Risk Spread (pp)' = [OverTime Attrition Rate %] - [Non-OverTime Attrition Rate %]
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 3e8e5988-8a18-4d98-a96b-222d2c7bf128
+
+	/// Headcount with < 2 years company tenure (0-1 yrs).
+	measure 'Early-Tenure (<2y) Headcount' = CALCULATE([Headcount], fact_employee_attrition[years_at_company] < 2)
+		formatString: #,0
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: b24f748d-4d41-4ae7-9b14-5caa1d0218b4
+
+	/// Leavers with < 2 years company tenure.
+	measure 'Early-Tenure (<2y) Leavers' = CALCULATE([Leavers], fact_employee_attrition[years_at_company] < 2)
+		formatString: #,0
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 112996a4-e4e5-4381-914b-3d5f03554403
+
+	/// Attrition rate among employees in their first 2 years (< 2 yrs).
+	measure 'Early-Tenure (<2y) Attrition Risk %' = DIVIDE([Early-Tenure (<2y) Leavers], [Early-Tenure (<2y) Headcount], 0)
+		formatString: 0.00%
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 396f2b4a-a9f3-4618-98a4-1bdf2c8c6306
+
+	/// Attrition rate for Travel_Frequently segment.
+	measure 'Frequent Travel Attrition Rate %' = CALCULATE([Attrition Rate %], dim_employee[business_travel] = "Travel_Frequently")
+		formatString: 0.00%
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 1e25333b-51e9-474b-94b6-41fc37b6b32c
+
+	/// Attrition rate for employees with zero equity grants (StockOptionLevel = 0).
+	measure 'No Stock Option (Level 0) Attrition Rate %' = CALCULATE([Attrition Rate %], dim_employee[stock_option_level] = 0)
+		formatString: 0.00%
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: d47571ea-f325-4a42-a15a-8aa035a979a2
+
+	/// Median years at company (robust tenure metric).
+	measure 'Median Tenure (Years)' = MEDIAN(fact_employee_attrition[years_at_company])
+		formatString: 0.0" yrs"
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: 401b4610-10bf-45ed-9c9f-3e75f382b27f
+
+	/// Average Job Satisfaction survey score (1-4 scale).
+	measure 'Avg Job Satisfaction (1-4)' = AVERAGE(dim_employee[job_satisfaction])
+		formatString: 0.00
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: a4258e60-cb79-4af8-9bbd-deffcd52169b
+
+	/// Average Work-Life Balance survey score (1-4 scale).
+	measure 'Avg Work-Life Balance (1-4)' = AVERAGE(dim_employee[work_life_balance])
+		formatString: 0.00
+		displayFolder: 04. Overtime & Risk Drivers
+		lineageTag: ba6f890b-6f37-4ed7-8e5c-ac955d7ba221
+
+	/// Prior-year attrition rate via dim_date[full_date] (ready for multi-period snapshots).
+	measure 'Attrition Rate PY %' = CALCULATE([Attrition Rate %], SAMEPERIODLASTYEAR(dim_date[full_date]))
+		formatString: 0.00%
+		displayFolder: 05. Time Intelligence & Benchmarks
+		lineageTag: 58571680-f71b-4f47-9711-986bcf34cb9f
+
+	/// Year-over-year attrition spread when prior-period snapshot exists.
+	measure 'Attrition Rate YoY Change (pp)' =
+			VAR _Cur = [Attrition Rate %]
+			VAR _Pri = [Attrition Rate PY %]
+			RETURN IF(ISBLANK(_Pri), BLANK(), _Cur - _Pri)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 05. Time Intelligence & Benchmarks
+		lineageTag: 02d71f41-ea91-4627-94b9-d85cbee2a00b
+
+	/// Rolling 12-month leavers via dim_date[full_date].
+	measure 'Leavers R12M' = CALCULATE([Leavers], DATESINPERIOD(dim_date[full_date], MAX(dim_date[full_date]), -12, MONTH))
+		formatString: #,0
+		displayFolder: 05. Time Intelligence & Benchmarks
+		lineageTag: 8b50d4be-6675-4713-ba37-df9f93485123
+
+	/// Wilson Score 95% CI Lower Bound for Attrition Rate %.
+	measure 'Wilson 95% CI Lower' =
+			VAR _n = [Headcount]
+			VAR _p = [Attrition Rate %]
+			VAR _z = 1.96
+			VAR _denom = 1 + DIVIDE(_z * _z, _n, 0)
+			VAR _center = DIVIDE(_p + DIVIDE(_z * _z, 2 * _n, 0), _denom, 0)
+			VAR _half = DIVIDE(_z * SQRT(DIVIDE(_p * (1 - _p) + DIVIDE(_z * _z, 4 * _n, 0), _n, 0)), _denom, 0)
+			RETURN IF(_n > 0, MAX(0, _center - _half), BLANK())
+		formatString: 0.0%
+		displayFolder: 06. Statistical Rigor & Audit
+		lineageTag: 6e9c0fb6-ef1d-4ad7-8c9e-79fcd319c097
+
+	/// Wilson Score 95% CI Upper Bound for Attrition Rate %.
+	measure 'Wilson 95% CI Upper' =
+			VAR _n = [Headcount]
+			VAR _p = [Attrition Rate %]
+			VAR _z = 1.96
+			VAR _denom = 1 + DIVIDE(_z * _z, _n, 0)
+			VAR _center = DIVIDE(_p + DIVIDE(_z * _z, 2 * _n, 0), _denom, 0)
+			VAR _half = DIVIDE(_z * SQRT(DIVIDE(_p * (1 - _p) + DIVIDE(_z * _z, 4 * _n, 0), _n, 0)), _denom, 0)
+			RETURN IF(_n > 0, MIN(1, _center + _half), BLANK())
+		formatString: 0.0%
+		displayFolder: 06. Statistical Rigor & Audit
+		lineageTag: c2ab9307-8253-422c-8a0b-bf61884482ce
+
+	/// Small-sample guardrail status label (flags segments with n < 30).
+	measure 'Sample Size Status Label' = IF([Headcount] >= 30, "OK (n >= 30)", "Low n (< 30)")
+		formatString: @
+		displayFolder: 06. Statistical Rigor & Audit
+		lineageTag: 1347efa6-3889-401f-b5da-4b26f2cf46fd
+
+	/// Count of fact rows linked to any sk=-1 Unknown dimension sentinel row (must be 0).
+	measure 'Unknown Dimension Records' = CALCULATE([Headcount], dim_department[department_sk] = -1 || dim_job_role[job_role_sk] = -1 || dim_education[education_sk] = -1 || dim_employee[employee_sk] = -1)
+		formatString: #,0
+		displayFolder: 06. Statistical Rigor & Audit
+		lineageTag: d6c0303c-e9ba-4088-a69f-9f13bcc0d559
+
+	/// Dynamic BAN context subtitle for Total Headcount card.
+	measure 'BAN Headcount Context' = "Active: " & FORMAT([Active Headcount], "#,0") & " | OT Share: " & FORMAT([OverTime Share %], "0.0%")
+		formatString: @
+		displayFolder: 07. BAN Context Subtitles
+		lineageTag: 8515998a-cbe4-4836-8f95-3b96ea185df5
+
+	/// Dynamic BAN context subtitle comparing Attrition Rate vs 12.0% target.
+	measure 'BAN Attrition Context' =
+			VAR _Delta = ([Attrition Rate %] - [Target Attrition Benchmark %]) * 100
+			VAR _Arrow = IF(_Delta > 0, "▲ ", "▼ ")
+			RETURN _Arrow & FORMAT(_Delta, "+0.0;-0.0;0.0") & " pp vs 12.0% Target | n=" & FORMAT([Leavers], "#,0") & " exits"
+		formatString: @
+		displayFolder: 07. BAN Context Subtitles
+		lineageTag: 2d32b144-6276-477a-af8f-b2bfb4d33a58
+
+	/// Dynamic BAN context subtitle showing Low 0.5x to High 1.5x SHRM/Gallup benchmark range.
+	measure 'BAN Exposure Context' = "SHRM Bench: $" & FORMAT(DIVIDE([Est. Replacement Cost Low (0.5x USD)], 1000000, 0), "0.00") & "M–$" & FORMAT(DIVIDE([Est. Replacement Cost High (1.5x USD)], 1000000, 0), "0.00") & "M"
+		formatString: @
+		displayFolder: 07. BAN Context Subtitles
+		lineageTag: b1ccbb58-9e2a-481c-a03b-c8da2243b115
+
+	/// Dynamic BAN context subtitle contrasting OverTime=Yes vs No attrition spread.
+	measure 'BAN OverTime Context' = "vs " & FORMAT([Non-OverTime Attrition Rate %], "0.0%") & " No-OT (" & FORMAT([OverTime Risk Spread (pp)] * 100, "+0.0;-0.0;0.0") & " pp)"
+		formatString: @
+		displayFolder: 07. BAN Context Subtitles
+		lineageTag: f710d99b-186c-4ace-aa7b-c2cbcd225221
+
+	/// Dynamic BAN context subtitle showing Leaver vs Active median pay gap.
+	measure 'BAN Pay Gap Context' = "Leaver $" & FORMAT([Leavers Median Monthly Income (USD)], "#,0") & " vs Active $" & FORMAT([Active Median Monthly Income (USD)], "#,0")
+		formatString: @
+		displayFolder: 07. BAN Context Subtitles
+		lineageTag: 4e1a93c9-41e2-4424-a1c8-4b1b153c534a
+
+	/// Attrition rate for Research & Development department.
+	measure 'Dept R&D Attrition %' = CALCULATE([Attrition Rate %], dim_department[department_code] = "R&D")
+		formatString: 0.0%
+		displayFolder: 08. Bento Overview Cards
+		lineageTag: 823c9749-4b4e-4ff7-a20a-c6df56e57ddf
+
+	/// Attrition rate for Sales department.
+	measure 'Dept Sales Attrition %' = CALCULATE([Attrition Rate %], dim_department[department_code] = "SLS")
+		formatString: 0.0%
+		displayFolder: 08. Bento Overview Cards
+		lineageTag: bfa36f1e-dfd3-4da7-a2ff-345a9762bc79
+
+	/// Attrition rate for Human Resources department.
+	measure 'Dept HR Attrition %' = CALCULATE([Attrition Rate %], dim_department[department_code] = "HR")
+		formatString: 0.0%
+		displayFolder: 08. Bento Overview Cards
+		lineageTag: ec52e655-5a37-4b06-a189-d481c7d338ee
+
+	/// Attrition rate for compounding hotspot JobLevel=1 + OverTime=Yes (n=156).
+	measure 'L1 OverTime Attrition %' = CALCULATE([Attrition Rate %], fact_employee_attrition[job_level] = 1, fact_employee_attrition[over_time_flag] = 1)
+		formatString: 0.0%
+		displayFolder: 08. Bento Overview Cards
+		lineageTag: 0e0d1873-e5b6-400d-a4dc-77e3c15022ce
+
+	/// Attrition rate for compounding hotspot Tenure 0-1 yrs + OverTime=Yes (n=69).
+	measure 'Early Tenure OverTime Attrition %' = CALCULATE([Attrition Rate %], fact_employee_attrition[years_at_company] < 2, fact_employee_attrition[over_time_flag] = 1)
+		formatString: 0.0%
+		displayFolder: 08. Bento Overview Cards
+		lineageTag: 5f7cfd8b-a6b4-4a1a-9563-7e93c0d7e008
+
+	column attrition_fact_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 1a22a77b-ab7a-46df-ae9d-098c9f458e4f
+		summarizeBy: none
+		sourceColumn: attrition_fact_sk
+
+	column snapshot_date_sk
+		dataType: int64
+		isHidden
+		lineageTag: 9e0e8d2e-6c96-4e7e-ae12-258d9090fb34
+		summarizeBy: none
+		sourceColumn: snapshot_date_sk
+
+	column employee_sk
+		dataType: int64
+		isHidden
+		lineageTag: da519a7d-394f-4459-925d-3519438b9801
+		summarizeBy: none
+		sourceColumn: employee_sk
+
+	column department_sk
+		dataType: int64
+		isHidden
+		lineageTag: d2d4c613-caf1-462a-9b4a-53ffc57db3a4
+		summarizeBy: none
+		sourceColumn: department_sk
+
+	column job_role_sk
+		dataType: int64
+		isHidden
+		lineageTag: 4af3c758-bbfe-4329-b533-c986727e2d5e
+		summarizeBy: none
+		sourceColumn: job_role_sk
+
+	column education_sk
+		dataType: int64
+		isHidden
+		lineageTag: 07e5d15d-7437-405f-9410-72584cb35c94
+		summarizeBy: none
+		sourceColumn: education_sk
+
+	column employee_id
+		dataType: int64
+		lineageTag: 5edc99aa-0191-4b6b-ac42-9ce901b89773
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column headcount_unit
+		dataType: int64
+		isHidden
+		lineageTag: 97769188-800a-4561-bea8-0a05fa4b7ba2
+		summarizeBy: none
+		sourceColumn: headcount
+
+	column attrition_flag
+		dataType: int64
+		isHidden
+		lineageTag: a1788d37-f27a-40af-8eb6-3f8bafe490ab
+		summarizeBy: none
+		sourceColumn: attrition_flag
+
+	column over_time_flag
+		dataType: int64
+		isHidden
+		lineageTag: 3452257b-d7df-4452-aae2-81a0256c90ff
+		summarizeBy: none
+		sourceColumn: over_time_flag
+
+	column job_level
+		dataType: int64
+		lineageTag: c9d4266e-c632-4fef-a182-3763b680297a
+		summarizeBy: none
+		sourceColumn: job_level
+
+	column age
+		dataType: int64
+		lineageTag: 33adf06a-a7ae-4d62-8a43-921ee46535f9
+		summarizeBy: none
+		sourceColumn: age
+
+	column years_at_company
+		dataType: int64
+		lineageTag: 7405750a-0f3d-468a-8cae-fbb069eabd75
+		summarizeBy: none
+		sourceColumn: years_at_company
+
+	column total_working_years
+		dataType: int64
+		lineageTag: 8350fa2f-5c3f-4f7b-80a4-d6e3f5917b42
+		summarizeBy: none
+		sourceColumn: total_working_years
+
+	column distance_from_home
+		dataType: int64
+		lineageTag: 1bc8378f-0afc-4ace-8c36-51ca9e5d7aa1
+		summarizeBy: none
+		sourceColumn: distance_from_home
+
+	column percent_salary_hike
+		dataType: int64
+		lineageTag: b1a14740-20e1-4ee4-9406-08a0af911da5
+		summarizeBy: none
+		sourceColumn: percent_salary_hike
+
+	column monthly_income
+		dataType: double
+		formatString: $#,0
+		lineageTag: 2cdcbf44-e594-47f6-828b-dd4fe2d07f5e
+		summarizeBy: none
+		sourceColumn: monthly_income
+
+	column annual_income
+		dataType: double
+		formatString: $#,0
+		lineageTag: 189e6449-28aa-4cd7-81c4-519c2868af15
+		summarizeBy: none
+		sourceColumn: annual_income
+
+	column est_replacement_cost_low_usd
+		dataType: double
+		isHidden
+		formatString: $#,0
+		lineageTag: 4ac0109c-c249-4bd1-923a-da18e81c6e11
+		summarizeBy: none
+		sourceColumn: est_replacement_cost_low_usd
+
+	column est_replacement_cost_mid_usd
+		dataType: double
+		isHidden
+		formatString: $#,0
+		lineageTag: b12c128d-f493-4478-936d-e5fa78947f07
+		summarizeBy: none
+		sourceColumn: est_replacement_cost_mid_usd
+
+	column est_replacement_cost_high_usd
+		dataType: double
+		isHidden
+		formatString: $#,0
+		lineageTag: 22e7ab23-bf75-4e01-a995-dd36957dcb20
+		summarizeBy: none
+		sourceColumn: est_replacement_cost_high_usd
+
+	column replacement_cost_basis
+		dataType: string
+		isHidden
+		lineageTag: 41183935-bae3-4040-bff5-faf5a095bd60
+		summarizeBy: none
+		sourceColumn: replacement_cost_basis
+
+	partition fact_employee_attrition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_employee_attrition.csv"), [Delimiter=",", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"attrition_fact_sk", Int64.Type}, {"snapshot_date_sk", Int64.Type}, {"employee_sk", Int64.Type}, {"department_sk", Int64.Type}, {"job_role_sk", Int64.Type}, {"education_sk", Int64.Type}, {"employee_id", Int64.Type}, {"headcount", Int64.Type}, {"attrition_flag", Int64.Type}, {"over_time_flag", Int64.Type}, {"job_level", Int64.Type}, {"age", Int64.Type}, {"years_at_company", Int64.Type}, {"total_working_years", Int64.Type}, {"distance_from_home", Int64.Type}, {"percent_salary_hike", Int64.Type}, {"monthly_income", type number}, {"annual_income", type number}, {"est_replacement_cost_low_usd", type number}, {"est_replacement_cost_mid_usd", type number}, {"est_replacement_cost_high_usd", type number}, {"replacement_cost_basis", type text}}, "en-US")
+				in
+				    ChangedTypes
+

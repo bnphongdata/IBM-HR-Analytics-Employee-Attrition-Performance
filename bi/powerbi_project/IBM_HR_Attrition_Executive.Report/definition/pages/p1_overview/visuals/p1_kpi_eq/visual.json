@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p1_kpi_eq",
   "position": {
     "x": 408,
@@ -175,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Zero-Equity (L0) Risk'"
+                  "Value": "'Zero Equity (L0)'"
                 }
               }
             },
@@ -204,6 +204,13 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                }
+              }
+            },
             "titleWrap": {
               "expr": {
                 "Literal": {
@@ -227,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'n=631 with StockOption=0'"
+                  "Value": "'631 staff'"
                 }
               }
             },
@@ -249,20 +256,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                 }
               }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -274,23 +275,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5713add4ad54c6578c3e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "No Stock Option (Level 0) Attrition Rate %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

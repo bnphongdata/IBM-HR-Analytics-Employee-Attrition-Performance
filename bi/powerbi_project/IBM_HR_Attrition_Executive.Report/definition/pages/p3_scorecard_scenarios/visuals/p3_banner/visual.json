@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p3_banner",
   "position": {
-    "x": 16.25,
-    "y": 0,
+    "x": 16,
+    "y": 14,
     "z": 1,
-    "height": 70,
+    "height": 58,
     "width": 720,
     "tabOrder": 1
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "CFO SCENARIO SIMULATOR & WILSON 95% CI SCORECARD",
+                    "value": "CFO Cost Simulator & Role Audit",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
-                      "color": "#ffffff"
+                      "fontSize": "12pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Adjust Replacement Multiplier (0.50x-1.50x) & Inspect Sample Size Guardrails (n >= 30)",
+                    "value": "Adjust multiplier (0.50x–1.50x) to model replacement cost",
                     "textStyle": {
                       "fontSize": "8pt",
-                      "color": "#ffe4d6"
+                      "color": "#FFE4D6"
                     }
                   }
                 ]

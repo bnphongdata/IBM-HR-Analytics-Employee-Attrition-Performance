@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p1_kpi_pay",
   "position": {
     "x": 616,
@@ -204,6 +204,13 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                }
+              }
+            },
             "titleWrap": {
               "expr": {
                 "Literal": {
@@ -227,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'-$2,002/mo vs Active ($5,204)'"
+                  "Value": "'-$2,002 vs Active'"
                 }
               }
             },
@@ -249,20 +256,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                 }
               }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -274,23 +275,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "553a1618a806960f273b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Leavers Median Monthly Income (USD)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

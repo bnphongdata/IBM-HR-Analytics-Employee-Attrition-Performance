@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p3_chr_edu",
   "position": {
     "x": 648,
@@ -66,7 +66,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -273,7 +274,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'HR & Technical Fields Lead Attrition; Flag HR Field (n=27 < 30)'"
+                  "Value": "'Attrition by Education Field'"
                 }
               }
             },
@@ -302,6 +303,13 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                }
+              }
+            },
             "titleWrap": {
               "expr": {
                 "Literal": {
@@ -325,7 +333,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Attrition Rate % by EducationField (always inspect Wilson CI on low-n cells)'"
+                  "Value": "'HR field n=27 (<30)'"
                 }
               }
             },
@@ -347,20 +355,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                 }
               }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"

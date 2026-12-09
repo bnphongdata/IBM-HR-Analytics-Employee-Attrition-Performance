@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p3_ban2",
   "position": {
     "x": 332,
@@ -175,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cost per Leaver (Mid 1.0x)'"
+                  "Value": "'Cost per Exit (1.0x)'"
                 }
               }
             },
@@ -204,6 +204,13 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                }
+              }
+            },
             "titleWrap": {
               "expr": {
                 "Literal": {
@@ -227,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Benchmark replacement exposure per exit'"
+                  "Value": "'Mid benchmark'"
                 }
               }
             },
@@ -249,20 +256,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                 }
               }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_ban4",
   "position": {
     "x": 964,
@@ -175,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'OverTime Spread (pp)'"
+                  "Value": "'OverTime Spread'"
                 }
               }
             },
@@ -204,6 +204,13 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                }
+              }
+            },
             "titleWrap": {
               "expr": {
                 "Literal": {
@@ -227,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'30.53% OverTime vs 10.44% Non-OverTime'"
+                  "Value": "'30.5% vs 10.4% No-OT'"
                 }
               }
             },
@@ -246,6 +253,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                 }
               }
             },

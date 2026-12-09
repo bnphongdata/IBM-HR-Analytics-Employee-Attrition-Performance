@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_tbl_dept",
   "position": {
     "x": 648,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_department.department_name",
-              "nativeQueryRef": "department_name"
+              "nativeQueryRef": "department_name",
+              "displayName": "Department"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Headcount",
-              "nativeQueryRef": "Headcount"
+              "nativeQueryRef": "Headcount",
+              "displayName": "Staff"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Leavers",
-              "nativeQueryRef": "Leavers"
+              "nativeQueryRef": "Leavers",
+              "displayName": "Exits"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Attrition Rate %",
-              "nativeQueryRef": "Attrition Rate %"
+              "nativeQueryRef": "Attrition Rate %",
+              "displayName": "Attrition %"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.OverTime Share %",
-              "nativeQueryRef": "OverTime Share %"
+              "nativeQueryRef": "OverTime Share %",
+              "displayName": "OT %"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Leavers Median Monthly Income (USD)",
-              "nativeQueryRef": "Leavers Median Monthly Income (USD)"
+              "nativeQueryRef": "Leavers Median Monthly Income (USD)",
+              "displayName": "Leaver Pay"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Active Median Monthly Income (USD)",
-              "nativeQueryRef": "Active Median Monthly Income (USD)"
+              "nativeQueryRef": "Active Median Monthly Income (USD)",
+              "displayName": "Active Pay"
             },
             {
               "field": {
@@ -125,7 +132,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Est. Replacement Cost Mid (1.0x USD)",
-              "nativeQueryRef": "Est. Replacement Cost Mid (1.0x USD)"
+              "nativeQueryRef": "Est. Replacement Cost Mid (1.0x USD)",
+              "displayName": "Est. Cost"
             }
           ]
         }
@@ -145,7 +153,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -319,7 +328,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Department Pay Equity & Exposure Scorecard'"
+                  "Value": "'Department Pay & Exposure'"
                 }
               }
             },
@@ -348,65 +357,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Leaver vs Active Median Income & Mid (1.0x) Replacement Exposure'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B7280'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             },
             "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"

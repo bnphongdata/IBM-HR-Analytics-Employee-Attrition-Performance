@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_ban3",
   "position": {
     "x": 648,
@@ -175,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median Pay Gap (Leaver - Active)'"
+                  "Value": "'Median Pay Gap'"
                 }
               }
             },
@@ -204,6 +204,13 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                }
+              }
+            },
             "titleWrap": {
               "expr": {
                 "Literal": {
@@ -227,7 +234,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Leaver $3,202 vs Active $5,204 (Cliff d=-0.31)'"
+                  "Value": "'$3,202 vs $5,204 Active'"
                 }
               }
             },
@@ -249,20 +256,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                 }
               }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
+            },
+            "titleWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p1_chr_stack",
   "position": {
     "x": 828,
@@ -80,7 +80,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -297,7 +298,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Workforce Retention vs. Attrition by Job Level'"
+                  "Value": "'Active vs. Leavers by Job Level'"
                 }
               }
             },
@@ -326,65 +327,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Obsidian = Active Retained | Coral = Leavers (L1 Entry concentrates exits)'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B7280'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             },
             "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -396,51 +346,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cd214c70252259eb2b71",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_employee"
-              }
-            },
-            "Property": "job_level_label"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "aa090f6097b2061f01ec",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Active Headcount"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "1108065a9b3278f67dd2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Leavers"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

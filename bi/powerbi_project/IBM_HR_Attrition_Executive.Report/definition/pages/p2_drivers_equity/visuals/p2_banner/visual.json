@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_banner",
   "position": {
-    "x": 16.25,
-    "y": 8.75,
+    "x": 16,
+    "y": 14,
     "z": 1,
-    "height": 66.25,
-    "width": 721.25,
+    "height": 58,
+    "width": 720,
     "tabOrder": 1
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "WORKLOAD, TRAVEL & PAY EQUITY DRIVERS",
+                    "value": "Workload, Travel & Pay Equity",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
-                      "color": "#ffffff"
+                      "fontSize": "12pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "OverTime (OR=6.17) & Frequent Travel (OR=2.62) Compound Low-Pay Exits",
+                    "value": "Key attrition drivers by department, travel, and pay tier",
                     "textStyle": {
                       "fontSize": "8pt",
-                      "color": "#d1d5db"
+                      "color": "#D1D5DB"
                     }
                   }
                 ]

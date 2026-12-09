@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p1_tbl_roles",
   "position": {
     "x": 408,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_job_role.job_role",
-              "nativeQueryRef": "job_role"
+              "nativeQueryRef": "job_role",
+              "displayName": "Job Role"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Headcount",
-              "nativeQueryRef": "Headcount"
+              "nativeQueryRef": "Headcount",
+              "displayName": "Staff"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Leavers",
-              "nativeQueryRef": "Leavers"
+              "nativeQueryRef": "Leavers",
+              "displayName": "Exits"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Attrition Rate %",
-              "nativeQueryRef": "Attrition Rate %"
+              "nativeQueryRef": "Attrition Rate %",
+              "displayName": "Attrition %"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.OverTime Share %",
-              "nativeQueryRef": "OverTime Share %"
+              "nativeQueryRef": "OverTime Share %",
+              "displayName": "OT %"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Median Monthly Income (USD)",
-              "nativeQueryRef": "Median Monthly Income (USD)"
+              "nativeQueryRef": "Median Monthly Income (USD)",
+              "displayName": "Median Pay"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "fact_employee_attrition.Est. Replacement Cost Mid (1.0x USD)",
-              "nativeQueryRef": "Est. Replacement Cost Mid (1.0x USD)"
+              "nativeQueryRef": "Est. Replacement Cost Mid (1.0x USD)",
+              "displayName": "Est. Cost (1.0x)"
             }
           ]
         }
@@ -131,7 +138,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -305,7 +313,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Role Risk & Replacement Exposure Scorecard'"
+                  "Value": "'Role Risk Scorecard'"
                 }
               }
             },
@@ -334,65 +342,14 @@
                 }
               }
             },
-            "titleWrap": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Sorted by Mid (1.0x) SHRM/Gallup Exposure descending | All 9 roles meet n >= 30 guardrail'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B7280'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             },
             "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -462,91 +419,8 @@
               }
             }
           ]
-        }
-      },
-      {
-        "name": "86d08360ca80fc61e3f6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Headcount"
-          }
         },
-        "type": "Advanced"
-      },
-      {
-        "name": "af02be7f0613b3ff50ba",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Leavers"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "38402c9666d927787442",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Attrition Rate %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e20e9ac550f98e5cbd5f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "OverTime Share %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "213d7a8e6905a8b85770",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Median Monthly Income (USD)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "68394064015db07d1ef6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_employee_attrition"
-              }
-            },
-            "Property": "Est. Replacement Cost Mid (1.0x USD)"
-          }
-        },
-        "type": "Advanced"
+        "howCreated": "User"
       }
     ]
   }

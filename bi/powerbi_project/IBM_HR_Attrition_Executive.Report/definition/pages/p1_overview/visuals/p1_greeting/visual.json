@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "IBM HR Attrition Overview — 16.12% Exit Rate",
+                    "value": "IBM HR Attrition Overview",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monitor attrition hotspots, overtime load & exposure (N=1,470 | Bùi Nhất Phong)",
+                    "value": "1,470 Employees · 237 Exits (16.12%)",
                     "textStyle": {
                       "fontSize": "8pt",
                       "color": "#6B7280"

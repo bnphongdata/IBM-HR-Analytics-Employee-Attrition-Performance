@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p3_slc_mult",
   "position": {
     "x": 752,
-    "y": 16,
+    "y": 14,
     "z": 2,
-    "height": 54,
+    "height": 58,
     "width": 172,
     "tabOrder": 2
   },
@@ -158,7 +158,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Multiplier (0.5x-1.5x)'"
+                  "Value": "'Multiplier'"
                 }
               }
             },
@@ -184,6 +184,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             },
